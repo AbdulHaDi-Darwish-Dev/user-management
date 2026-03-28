@@ -1,0 +1,70 @@
+# ========================
+# Build folders
+# ========================
+bin/
+obj/
+
+# ========================
+# User-specific files
+# ========================
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ========================
+# Visual Studio
+# ========================
+.vs/
+
+# ========================
+# Rider / JetBrains
+# ========================
+.idea/
+
+# ========================
+# VS Code
+# ========================
+.vscode/
+
+# ========================
+# Logs
+# ========================
+*.log
+
+# ========================
+# Environment variables
+# ========================
+.env
+.env.*
+
+# ========================
+# Secrets (VERY IMPORTANT)
+# ========================
+appsettings.Development.json
+appsettings.Local.json
+
+# لو عندك JWT Key أو secrets داخل config
+**/secrets.json
+
+# ========================
+# EF Core
+# ========================
+Migrations/*Snapshot.cs
+
+# ========================
+# OS files
+# ========================
+.DS_Store
+Thumbs.db
+
+# ========================
+# Publish output
+# ========================
+publish/
+*.publishproj
+
+# ========================
+# Node (لو عندك frontend لاحقًا)
+# ========================
+node_modules/

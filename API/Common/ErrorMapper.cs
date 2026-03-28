@@ -1,0 +1,51 @@
+﻿using Shared;
+
+namespace API.Common
+{
+    public static class ErrorMapper
+    {
+        public static int MapToStatusCode(string? errorCode)
+        {
+            return errorCode switch
+            {
+                // 🔐 Authentication
+                ErrorCodes.InvalidCredentials => StatusCodes.Status401Unauthorized,
+                ErrorCodes.Unauthorized => StatusCodes.Status401Unauthorized,
+                ErrorCodes.AccessTokenExpired => StatusCodes.Status401Unauthorized,
+
+                // 🔁 Tokens
+                ErrorCodes.InvalidToken => StatusCodes.Status401Unauthorized,
+                ErrorCodes.RefreshTokenExpired => StatusCodes.Status401Unauthorized,
+                ErrorCodes.RefreshTokenRevoked => StatusCodes.Status401Unauthorized,
+                ErrorCodes.RefreshTokenNotFound => StatusCodes.Status404NotFound,
+
+                // 👤 User
+                ErrorCodes.UserNotFound => StatusCodes.Status404NotFound,
+                ErrorCodes.UsernameAlreadyExists => StatusCodes.Status409Conflict,
+                ErrorCodes.EmailAlreadyExists => StatusCodes.Status409Conflict,
+                ErrorCodes.UserInactive => StatusCodes.Status403Forbidden,
+
+                // 🔑 Roles
+                ErrorCodes.RoleNotFound => StatusCodes.Status404NotFound,
+                ErrorCodes.RoleAlreadyExists => StatusCodes.Status409Conflict,
+
+                // 🛡 Permissions
+                ErrorCodes.PermissionDenied => StatusCodes.Status403Forbidden,
+                ErrorCodes.Forbidden => StatusCodes.Status403Forbidden,
+
+                // 📦 Validation
+                ErrorCodes.ValidationError => StatusCodes.Status400BadRequest,
+                ErrorCodes.InvalidInput => StatusCodes.Status400BadRequest,
+
+                // 💾 Database
+                ErrorCodes.DatabaseError => StatusCodes.Status500InternalServerError,
+                ErrorCodes.ConcurrencyError => StatusCodes.Status409Conflict,
+
+                // ⚠️ General
+                ErrorCodes.UnexpectedError => StatusCodes.Status500InternalServerError,
+
+                _ => StatusCodes.Status500InternalServerError
+            };
+        }
+    }
+}

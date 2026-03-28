@@ -1,0 +1,104 @@
+﻿using Shared;
+using MediatR;
+using Domain.Entities;
+using Application.DTOs;
+using Domain.ValueObjects;
+using Application.Repositories;
+using Application.Services.Security;
+
+namespace Application.UseCases.Auth
+{
+    public sealed class RefreshTokenCommandHandler
+        : BaseHandler<RefreshTokenCommand, LoginResponseDto>,
+          IRequestHandler<RefreshTokenCommand, OutputResult<LoginResponseDto>>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly ITokenHasher _hasher;
+        private readonly IJwtTokenService _jwtService;
+
+        public RefreshTokenCommandHandler(
+            IUnitOfWork unitOfWork,
+            ITokenHasher hasher,
+            IJwtTokenService jwtService)
+        {
+            _unitOfWork = unitOfWork;
+            _hasher = hasher;
+            _jwtService = jwtService;
+        }
+
+        public async Task<OutputResult<LoginResponseDto>> Handle(
+            RefreshTokenCommand request,
+            CancellationToken cancellationToken)
+        {
+            return await HandleWithErrorHandlingAsync(request, async c =>
+            {
+                var tokenHash = _hasher.Hash(c.RefreshToken);
+
+                // 1️⃣ جلب التوكن من DB
+                var storedTokenResult = await _unitOfWork.RefreshTokens
+                    .GetByTokenAsync(new Token(tokenHash));
+
+                if (!storedTokenResult.Success)
+                {
+                    return OutputResult<LoginResponseDto>.Fail(
+                        "Invalid refresh token",
+                        ErrorCodes.InvalidToken
+                    );
+                }
+
+                var storedToken = storedTokenResult.Result;
+
+                // تحقق من الصلاحية
+                if (storedToken.IsRevoked)
+                {
+                    return OutputResult<LoginResponseDto>.Fail(
+                        "Refresh token revoked",
+                        ErrorCodes.InvalidToken
+                    );
+                }
+
+                if (storedToken.ExpiresAt < DateTime.UtcNow)
+                {
+                    return OutputResult<LoginResponseDto>.Fail(
+                        "Refresh token expired",
+                        ErrorCodes.RefreshTokenExpired
+                    );
+                }
+
+                // 3️⃣ Rotation → إلغاء القديم
+                storedToken.Revoke();
+
+                // 4️⃣ إنشاء Refresh Token جديد
+                var newRefreshTokenValue = _jwtService.GenerateRefreshToken();
+
+                var newRefreshToken = RefreshToken.Create(
+                    ID.New(),
+                    storedToken.UserId,
+                    new Token(_hasher.Hash(newRefreshTokenValue)),
+                    DateTime.UtcNow,
+                    false,
+                    DateTime.UtcNow.AddDays(7)
+                );
+
+                await _unitOfWork.RefreshTokens.RevokeAsync(storedToken);
+                await _unitOfWork.RefreshTokens.AddAsync(newRefreshToken);
+
+                // 5️⃣ إنشاء Access Token جديد
+                var user = storedToken.User;
+
+                var accessToken = _jwtService.GenerateAccessToken(
+                    user.Id.Value,
+                    user.Role.RoleName.Value
+                );
+
+                // 6️⃣ حفظ التغييرات
+                await _unitOfWork.CommitAsync();
+
+                // 7️⃣ إرجاع النتيجة
+                return OutputResult<LoginResponseDto>.Ok(
+                    new LoginResponseDto(accessToken, newRefreshTokenValue)
+                );
+            });
+        }
+    }
+}
