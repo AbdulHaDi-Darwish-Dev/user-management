@@ -1,7 +1,9 @@
 ﻿using Shared;
 using Domain.Entities;
 using Domain.ValueObjects;
+using System.Linq.Expressions;
 using Application.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace Persistence.Repositories
 {
@@ -24,12 +26,27 @@ namespace Persistence.Repositories
             throw new NotImplementedException();
         }
 
-        public Task<OutputResult<Permission>> GetByIdAsync(ID id)
+        public async Task<OutputResult<Permission>> GetAsync(Expression<Func<Permission, bool>> filter)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var role = await _context.Permissions
+                        .Include(p => p.RolePermissions)
+                            .ThenInclude(rp => rp.Role)
+                    .FirstOrDefaultAsync(filter);
+
+                if (role is null)
+                    return OutputResult<Permission>.Fail("Role not found", ErrorCodes.RoleNotFound);
+
+                return OutputResult<Permission>.Ok(role);
+            }
+            catch (Exception ex)
+            {
+                throw new PersistenceException("Error fetching role by id: " + ex.Message);
+            }
         }
 
-        public Task<OutputResult<Permission>> GetByNameAsync(string permissionName)
+        public Task<OutputResult<Permission>> GetByIdAsync(ID id)
         {
             throw new NotImplementedException();
         }

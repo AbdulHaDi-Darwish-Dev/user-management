@@ -7,7 +7,7 @@ namespace Domain.Entities
         public ID Id { get; private set; }
         public PermissionName PermissionName { get; private set; }
 
-        public ICollection<RolePermission> Roles { get; private set; }
+        public ICollection<RolePermission> RolePermissions { get; private set; }
 
         public Permission(ID id, PermissionName permissionName)
         {

@@ -7,9 +7,9 @@ using Application.Services.Security;
 
 namespace Application.UseCases.Users
 {
-    public sealed class CreateUserCommandHandler :
-        BaseHandler<CreateUserCommand, bool> ,
-        IRequestHandler<CreateUserCommand, OutputResult<bool>>
+    public sealed class CreateUserCommandHandler
+        : BaseHandler<CreateUserCommand, bool>,
+          IRequestHandler<CreateUserCommand, OutputResult<bool>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IPasswordHasher _passwordHasher;
@@ -33,13 +33,13 @@ namespace Application.UseCases.Users
                 var roleId = ID.From(c.RoleId);
 
                 // 1 تحقق من وجود Role
-                var role = await _unitOfWork.Roles.GetByIdAsync(roleId);
+                var role = await _unitOfWork.Roles.GetAsync(r => r.Id == roleId);
                 if (!role.Success)
                     return OutputResult<bool>.Fail("Invalid role", ErrorCodes.UserNotFound);
 
 
                 // 2 تحقق من التكرار في DB
-                var exists = await _unitOfWork.Users.ExistsByUsernameAsync(username);
+                var exists = await _unitOfWork.Users.ExistsAsync(u => u.Username == username);
                 if (exists.Success && exists.Result)
                     return OutputResult<bool>.Fail("Username already exists", ErrorCodes.UsernameAlreadyExists);
 
@@ -49,10 +49,12 @@ namespace Application.UseCases.Users
                     ID.New(),
                     username,
                     new PasswordHash(passwordHash),
-                    DateTime.UtcNow,
-                    role.Result.Id);
+                    DateTime.UtcNow);
 
-                // 4 حفظ
+                // 4️ إضافة Role للمستخدم
+                user.AssignRole(role.Result); // 🟢 هذا سيضيف UserRole تلقائيًا
+
+                // 5 حفظ
                 await _unitOfWork.Users.AddAsync(user);
                 await _unitOfWork.CommitAsync();
 

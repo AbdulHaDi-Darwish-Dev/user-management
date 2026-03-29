@@ -1,6 +1,7 @@
 ﻿using Shared;
 using Domain.Entities;
 using Domain.ValueObjects;
+using System.Linq.Expressions;
 
 namespace Application.Repositories
 {
@@ -8,7 +9,7 @@ namespace Application.Repositories
     {
         Task<OutputResult<Permission>> GetByIdAsync(ID id);
 
-        Task<OutputResult<Permission>> GetByNameAsync(string permissionName);
+        Task<OutputResult<Permission>> GetAsync(Expression<Func<Permission, bool>> filter);
 
         Task<OutputResult<Permission>> AddAsync(Permission permission);
 

@@ -1,6 +1,6 @@
 ﻿using Shared;
 using Domain.Entities;
-using Domain.ValueObjects;
+using System.Linq.Expressions;
 using Application.Repositories;
 using Microsoft.EntityFrameworkCore;
 
@@ -32,14 +32,33 @@ namespace Persistence.Repositories
             }
         }
 
-        public async Task<OutputResult<RefreshToken>> GetByTokenAsync(Token token)
+        public async Task<OutputResult<RefreshToken>> GetAsync(Expression<Func<RefreshToken, bool>> filter)
         {
             try
             {
                 var refreshToken = await _context.RefreshTokens
                     .Include(rt => rt.User)
-                        .ThenInclude(u => u.Role)
-                    .FirstOrDefaultAsync(rt => rt.Token == token);
+                        .ThenInclude(u => u.UserRoles)
+                            .ThenInclude(ur => ur.Role)
+                    .FirstOrDefaultAsync(filter);
+
+                if (refreshToken == null)
+                    return OutputResult<RefreshToken>.Fail("Refresh token not found", ErrorCodes.RefreshTokenNotFound);
+
+                return OutputResult<RefreshToken>.Ok(refreshToken);
+            }
+            catch (Exception ex)
+            {
+                throw new PersistenceException($"Failed to get refresh token {ex.Message}");
+            }
+        }
+
+        public async Task<OutputResult<RefreshToken>> GetForLogoutAsync(Expression<Func<RefreshToken, bool>> filter)
+        {
+            try
+            {
+                var refreshToken = await _context.RefreshTokens
+                    .FirstOrDefaultAsync(filter);
 
                 if (refreshToken == null)
                     return OutputResult<RefreshToken>.Fail("Refresh token not found", ErrorCodes.RefreshTokenNotFound);

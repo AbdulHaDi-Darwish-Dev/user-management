@@ -18,7 +18,7 @@ namespace Infrastructure.Services
             _options = options.Value;
         }
 
-        public string GenerateAccessToken(string userId, string role)
+        public string GenerateAccessToken(string userId, string[] permissions)
         {
             var key = Environment.GetEnvironmentVariable("JWT_KEY");
 
@@ -32,12 +32,16 @@ namespace Infrastructure.Services
             {
               new Claim(JwtRegisteredClaimNames.Sub, userId),
               new Claim(ClaimTypes.NameIdentifier, userId),
-              new Claim(ClaimTypes.Role, role)
             };
+
+            foreach (var permission in permissions)
+            {
+                claims.Add(new Claim("Permission", permission));
+            }
 
             var token = new JwtSecurityToken(
                 issuer: _options.Issuer,
-                audience: _options.Audience.First(), // أو تختار حسب السيناريو
+                audience: _options.Audience.First(), // أو نختار حسب السيناريو
                 claims: claims,
                 expires: DateTime.UtcNow.AddMinutes(_options.ExpireMinutes),
                 signingCredentials: creds

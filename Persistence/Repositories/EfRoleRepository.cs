@@ -1,6 +1,7 @@
 ﻿using Shared;
 using Domain.Entities;
 using Domain.ValueObjects;
+using System.Linq.Expressions;
 using Application.Repositories;
 using Microsoft.EntityFrameworkCore;
 
@@ -44,7 +45,10 @@ namespace Persistence.Repositories
         {
             try
             {
-                var roles = await _context.Roles.ToListAsync();
+                var roles = await _context.Roles
+                    .Include(r => r.RolePermissions)
+                            .ThenInclude(rp => rp.Permission)
+                    .ToListAsync();
 
                 if (roles is not null && roles.Count > 0)
                     return OutputResult<ICollection<Role>>.Ok(roles);
@@ -58,12 +62,14 @@ namespace Persistence.Repositories
             }
         }
 
-        public async Task<OutputResult<Role>> GetByIdAsync(ID id)
+        public async Task<OutputResult<Role>> GetAsync(Expression<Func<Role, bool>> filter)
         {
             try
             {
                 var role = await _context.Roles
-                    .FirstOrDefaultAsync(r => r.Id == id);
+                        .Include(r => r.RolePermissions)
+                            .ThenInclude(rp => rp.Permission)
+                    .FirstOrDefaultAsync(filter);
 
                 if (role is null)
                     return OutputResult<Role>.Fail("Role not found", ErrorCodes.RoleNotFound);
@@ -73,24 +79,6 @@ namespace Persistence.Repositories
             catch (Exception ex)
             {
                 throw new PersistenceException("Error fetching role by id: " + ex.Message);
-            }
-        }
-
-        public async Task<OutputResult<Role>> GetByNameAsync(RoleName roleName)
-        {
-            try
-            {
-                var role = await _context.Roles
-                    .FirstOrDefaultAsync(r => r.RoleName == roleName);
-
-                if (role is null)
-                    return OutputResult<Role>.Fail("Role not found", ErrorCodes.RoleNotFound);
-
-                return OutputResult<Role>.Ok(role);
-            }
-            catch (Exception ex)
-            {
-                throw new PersistenceException("Error fetching role by name: " + ex.Message);
             }
         }
 

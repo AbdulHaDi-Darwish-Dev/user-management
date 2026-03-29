@@ -32,7 +32,8 @@ namespace Application.UseCases.Roles
                         new RoleDto
                         {
                             Id = r.Id.Value,
-                            RoleName = r.RoleName.Value
+                            RoleName = r.RoleName.Value,
+                            Permissions = r.RolePermissions.Select(rp => rp.Permission.PermissionName.Value).ToArray(),
                         })
                     .ToList();
 

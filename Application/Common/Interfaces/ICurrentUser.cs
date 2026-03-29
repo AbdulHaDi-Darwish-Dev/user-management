@@ -3,6 +3,6 @@
     public interface ICurrentUser
     {
         string UserId { get; }
-        string Role { get; }
+        IReadOnlyCollection<string> Permissions { get; }
     }
 }

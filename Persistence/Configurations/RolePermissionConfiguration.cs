@@ -11,7 +11,6 @@ namespace Persistence.Persistence.Configurations
         {
             builder.ToTable("RolePermissions");
 
-            // Primary Key
             builder.HasKey(rp => rp.Id);
 
             builder.Property(rp => rp.Id)
@@ -19,29 +18,24 @@ namespace Persistence.Persistence.Configurations
                         id => id.Value,
                         value => ID.From(value)).HasMaxLength(26).IsFixedLength().IsRequired();
 
-            // RoleId
             builder.Property(rp => rp.RoleId)
                    .HasConversion(
                         id => id.Value,
                         value => ID.From(value)).HasMaxLength(26).IsFixedLength().IsRequired();
 
-            // PermissionId
             builder.Property(rp => rp.PermissionId)
                    .HasConversion(
                         id => id.Value,
                         value => ID.From(value)).HasMaxLength(26).IsFixedLength().IsRequired();
 
-            // العلاقة مع Role
             builder.HasOne(rp => rp.Role)
-                   .WithMany(r => r.Permissions)
+                   .WithMany(r => r.RolePermissions)
                    .HasForeignKey(rp => rp.RoleId);
 
-            // العلاقة مع Permission
             builder.HasOne(rp => rp.Permission)
-                   .WithMany(p => p.Roles)
+                   .WithMany(p => p.RolePermissions)
                    .HasForeignKey(rp => rp.PermissionId);
 
-            // منع تكرار نفس الصلاحية للدور
             builder.HasIndex(rp => new { rp.RoleId, rp.PermissionId }).IsUnique();
         }
     }

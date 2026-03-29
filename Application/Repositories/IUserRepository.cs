@@ -17,6 +17,6 @@ namespace Application.Repositories
 
         Task<OutputResult<bool>> DeleteAsync(ID id);
 
-        Task<OutputResult<bool>> ExistsByUsernameAsync(Username username);
+        Task<OutputResult<bool>> ExistsAsync(Expression<Func<User, bool>> filter);
     }
 }

@@ -1,6 +1,7 @@
 ﻿using Shared;
 using Domain.Entities;
 using Domain.ValueObjects;
+using System.Linq.Expressions;
 
 namespace Application.Repositories
 {
@@ -8,9 +9,7 @@ namespace Application.Repositories
     {
         Task<OutputResult<ICollection<Role>>> GetAllAsync();
 
-        Task<OutputResult<Role>> GetByIdAsync(ID id);
-
-        Task<OutputResult<Role>> GetByNameAsync(RoleName roleName);
+        Task<OutputResult<Role>> GetAsync(Expression<Func<Role, bool>> filter);
 
         Task<OutputResult<Role>> AddAsync(Role role);
 

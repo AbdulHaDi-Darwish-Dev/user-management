@@ -9,10 +9,8 @@ namespace Persistence.Persistence.Configurations
     {
         public void Configure(EntityTypeBuilder<User> builder)
         {
-            // اسم الجدول
             builder.ToTable("Users");
 
-            // المفتاح الأساسي
             builder.HasKey(u => u.Id);
 
             builder.Property(u => u.Id)
@@ -20,7 +18,6 @@ namespace Persistence.Persistence.Configurations
                         id => id.Value,
                         value => ID.From(value)).HasMaxLength(26).IsFixedLength();
 
-            // Username
             builder.Property(u => u.Username)
                    .HasConversion(
                         u => u.Value,
@@ -28,7 +25,6 @@ namespace Persistence.Persistence.Configurations
                    .HasMaxLength(100)
                    .IsRequired();
 
-            // PasswordHash
             builder.Property(u => u.PasswordHash)
                    .HasMaxLength(200)
                    .HasConversion(
@@ -36,25 +32,16 @@ namespace Persistence.Persistence.Configurations
                         value => new PasswordHash(value))
                    .IsRequired();
 
-            // CreatedAt
             builder.Property(u => u.CreatedAt)
                    .IsRequired();
 
-            // RoleId (Foreign Key)
-            builder.Property(u => u.RoleId)
-                   .HasConversion(
-                        id => id.Value,
-                        value => ID.From(value)).HasMaxLength(26).IsFixedLength().IsRequired();
-
-            // العلاقة مع Role (Many Users → One Role)
-            builder.HasOne(u => u.Role)
-                   .WithMany(r => r.Users)
-                   .HasForeignKey(u => u.RoleId);
-
-            // العلاقة مع SecurityProfile (One to One)
             builder.HasOne(u => u.SecurityProfile)
                    .WithOne(sp => sp.User)
                    .HasForeignKey<UserSecurityProfile>(sp => sp.UserId);
+
+            builder.HasMany(u => u.UserRoles)
+                   .WithOne(ur => ur.User)
+                   .HasForeignKey(ur => ur.UserId);
         }
     }
 }

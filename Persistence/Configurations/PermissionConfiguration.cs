@@ -23,9 +23,8 @@ namespace Persistence.Persistence.Configurations
                        r => r.Value,
                        value => new PermissionName(value)).HasMaxLength(100).IsRequired();
 
-            // Many-to-many via RolePermission
             builder
-                .HasMany(p => p.Roles)
+                .HasMany(p => p.RolePermissions)
                 .WithOne(rp => rp.Permission)
                 .HasForeignKey(rp => rp.PermissionId);
         }

@@ -20,15 +20,16 @@ namespace Application.UseCases.Auth
         }
 
         public async Task<OutputResult<bool>> Handle(
-            LogoutUserCommand request, 
+            LogoutUserCommand request,
             CancellationToken cancellationToken)
         {
             return await HandleWithErrorHandlingAsync(request, async c =>
             {
                 var tokenHash = _hasher.Hash(c.RefreshToken);
+                var token = new Token(tokenHash);
 
                 var storedTokenResult = await _unitOfWork.RefreshTokens
-                    .GetByTokenAsync(new Token(tokenHash));
+                    .GetForLogoutAsync(t => t.Token == token);
 
                 if (!storedTokenResult.Success)
                     return OutputResult<bool>.Fail("Invalid refresh token", ErrorCodes.InvalidToken);

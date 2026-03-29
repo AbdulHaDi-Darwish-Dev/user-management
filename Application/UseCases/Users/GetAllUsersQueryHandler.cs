@@ -33,7 +33,7 @@ namespace Application.UseCases.Users
                             {
                                 Id = r.Id.Value,
                                 Username = r.Username.Value,
-                                RoleName = r.Role.RoleName.Value,
+                                RoleName = r.UserRoles.Select(ur => ur.Role.RoleName.Value).ToArray(),
                                 CreatedAt = r.CreatedAt
                             })
                     .ToList();

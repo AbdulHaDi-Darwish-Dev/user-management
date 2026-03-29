@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using API.Common;
 using Microsoft.AspNetCore.Mvc;
+using Application.Authorization;
 using Application.UseCases.Users;
 using Microsoft.AspNetCore.Authorization;
 
@@ -18,7 +19,7 @@ namespace API.Controllers
         }
 
         [HttpPost("CreateUser")]
-        [Authorize(Policy = "SuperAdminOrAdmin")]
+        [Authorize(Policy = Permissions.Users_Create)]
         public async Task<IActionResult> CreateUser([FromBody] CreateUserCommand request)
         {
             var result = await _mediator.Send(request);
@@ -27,7 +28,7 @@ namespace API.Controllers
         }
 
         [HttpGet("All")]
-        [Authorize(Policy = "SuperAdminOnly")]
+        [Authorize(Policy = Permissions.Users_Read_All)]
         public async Task<IActionResult> GetAll()
         {
             var result = await _mediator.Send(new GetAllUsersQuery());
@@ -36,7 +37,7 @@ namespace API.Controllers
         }
 
         [HttpGet("{id}")]
-        [Authorize]
+        [Authorize(Policy = Permissions.Users_Read_Own)]
         public async Task<IActionResult> GetUser(string id)
         {
             var query = new GetUserQuery(id);

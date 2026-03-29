@@ -1,13 +1,14 @@
 ﻿using Shared;
 using Domain.Entities;
-using Domain.ValueObjects;
+using System.Linq.Expressions;
 
 namespace Application.Repositories
 {
     public interface IRefreshTokenRepository
     {
         Task<OutputResult<RefreshToken>> AddAsync(RefreshToken token);
-        Task<OutputResult<RefreshToken>> GetByTokenAsync(Token token);
+        Task<OutputResult<RefreshToken>> GetForLogoutAsync(Expression<Func<RefreshToken, bool>> filter);
+        Task<OutputResult<RefreshToken>> GetAsync(Expression<Func<RefreshToken, bool>> filter);
         Task<OutputResult<bool>> RevokeAsync(RefreshToken token);
     }
 }

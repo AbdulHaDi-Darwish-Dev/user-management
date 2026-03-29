@@ -33,10 +33,11 @@ namespace Application.UseCases.Auth
             return await HandleWithErrorHandlingAsync(request, async c =>
             {
                 var tokenHash = _hasher.Hash(c.RefreshToken);
+                var token = new Token(tokenHash);
 
                 // 1️⃣ جلب التوكن من DB
                 var storedTokenResult = await _unitOfWork.RefreshTokens
-                    .GetByTokenAsync(new Token(tokenHash));
+                    .GetAsync(t => t.Token == token);
 
                 if (!storedTokenResult.Success)
                 {
@@ -83,13 +84,12 @@ namespace Application.UseCases.Auth
                 await _unitOfWork.RefreshTokens.RevokeAsync(storedToken);
                 await _unitOfWork.RefreshTokens.AddAsync(newRefreshToken);
 
+
                 // 5️⃣ إنشاء Access Token جديد
                 var user = storedToken.User;
 
-                var accessToken = _jwtService.GenerateAccessToken(
-                    user.Id.Value,
-                    user.Role.RoleName.Value
-                );
+                var roles = user.UserRoles.Select(ur => ur.Role.RoleName.Value).ToArray();
+                var accessToken = _jwtService.GenerateAccessToken(user.Id.Value, roles);
 
                 // 6️⃣ حفظ التغييرات
                 await _unitOfWork.CommitAsync();

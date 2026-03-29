@@ -24,12 +24,6 @@
 
             Value = value;
         }
-
-        public bool IsElevated()
-        {
-            return Value == "Admin" || Value == "SuperAdmin";
-        }
-
         protected override IEnumerable<object> GetEqualityComponents()
         {
             yield return Value;

@@ -14,12 +14,18 @@ namespace Infrastructure.Services
             _httpContextAccessor = httpContextAccessor;
         }
 
-        public string UserId =>
-            _httpContextAccessor.HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier)?.Value
+        private ClaimsPrincipal User =>
+            _httpContextAccessor.HttpContext?.User
             ?? throw new InfrastructureException("User is not authenticated", ErrorCodes.Unauthorized);
 
-        public string Role =>
-            _httpContextAccessor.HttpContext?.User.FindFirst(ClaimTypes.Role)?.Value
-            ?? throw new InfrastructureException("User role not found", ErrorCodes.Unauthorized);
+        public string UserId =>
+            User.FindFirst(ClaimTypes.NameIdentifier)?.Value
+            ?? throw new InfrastructureException("UserId not found", ErrorCodes.Unauthorized);
+
+        public IReadOnlyCollection<string> Permissions =>
+            User.FindAll("Permission")
+                .Select(c => c.Value)
+                .Distinct()
+                .ToList();
     }
 }

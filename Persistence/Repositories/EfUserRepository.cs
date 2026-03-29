@@ -38,12 +38,12 @@ namespace Persistence.Repositories
             throw new NotImplementedException();
         }
 
-        public async Task<OutputResult<bool>> ExistsByUsernameAsync(Username username)
+        public async Task<OutputResult<bool>> ExistsAsync(Expression<Func<User, bool>> filter)
         {
             try
             {
                 var exists = await _context.Users
-                    .AnyAsync(u => u.Username == username);
+                    .AnyAsync(filter);
 
                 return OutputResult<bool>.Ok(exists);
             }
@@ -58,7 +58,8 @@ namespace Persistence.Repositories
             try
             {
                 var users = await _context.Users
-                     .Include(u => u.Role)
+                     .Include(u => u.UserRoles)
+                        .ThenInclude(u => u.Role)
                      .ToListAsync();
 
                 if (users is not null && users.Count > 0)
@@ -78,7 +79,10 @@ namespace Persistence.Repositories
             try
             {
                 var user = await _context.Users
-                    .Include(u => u.Role)
+                    .Include(u => u.UserRoles)
+                        .ThenInclude(u => u.Role)
+                             .ThenInclude(u => u.RolePermissions)
+                                .ThenInclude(u => u.Permission)
                     .FirstOrDefaultAsync(filter);
 
                 if (user == null)

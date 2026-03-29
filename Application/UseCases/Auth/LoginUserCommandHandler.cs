@@ -42,7 +42,14 @@ namespace Application.UseCases.Auth
                 if (!user.Success || !_passwordHasher.Verify(request.Password, user.Result.PasswordHash.Value))
                     return OutputResult<LoginResponseDto>.Fail("Invalid credentials", ErrorCodes.Unauthorized);
 
-                var accessToken = _jwtService.GenerateAccessToken(user.Result.Id.Value, user.Result.Role.RoleName.Value);
+
+                var permissions = user.Result.UserRoles
+                .SelectMany(ur => ur.Role.RolePermissions)
+                .Select(rp => rp.Permission.PermissionName.Value)
+                .Distinct()
+                .ToArray();
+
+                var accessToken = _jwtService.GenerateAccessToken(user.Result.Id.Value, permissions);
 
                 var refreshTokenValue = _jwtService.GenerateRefreshToken();
 

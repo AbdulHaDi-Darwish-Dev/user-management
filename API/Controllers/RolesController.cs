@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using API.Common;
 using Microsoft.AspNetCore.Mvc;
+using Application.Authorization;
 using Application.UseCases.Roles;
 using Microsoft.AspNetCore.Authorization;
 
@@ -18,8 +19,8 @@ namespace API.Controllers
         }
 
         [HttpGet("All")]
-        [Authorize(Policy = "SuperAdminOrAdmin")]
-        public async Task<IActionResult> GetRoles()
+        [Authorize(Policy = Permissions.Roles_Read_All)]
+        public async Task<IActionResult> GetAll()
         {
             var result = await _mediator.Send(new GetRolesQuery());
 

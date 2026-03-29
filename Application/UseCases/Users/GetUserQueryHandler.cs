@@ -3,6 +3,7 @@ using MediatR;
 using Application.DTOs;
 using Domain.ValueObjects;
 using Application.Repositories;
+using Application.Authorization;
 using Application.Common.Interfaces;
 
 namespace Application.UseCases.Users
@@ -28,7 +29,21 @@ namespace Application.UseCases.Users
             {
                 var targetUserId = ID.From(q.Id);
                 var currentUserId = ID.From(_currentUser.UserId);
-                var roleName = new RoleName(_currentUser.Role);
+
+                var canReadAll = _currentUser.Permissions
+                    .Contains(Permissions.Users_Read_All);
+
+                var canReadOwn = _currentUser.Permissions
+                    .Contains(Permissions.Users_Read_Own);
+
+                // ليس عنده أي صلاحية قراءة
+                if (!canReadAll && !canReadOwn)
+                    return OutputResult<UserDto>.Fail("Forbidden", ErrorCodes.Forbidden);
+
+                // عنده read.own فقط، ويحاول يقرأ شخص آخر
+                if (!canReadAll && canReadOwn && targetUserId != currentUserId)
+                    return OutputResult<UserDto>.Fail("Forbidden", ErrorCodes.Forbidden);
+
 
                 var usersResult = await _unitOfWork.Users.GetAsync(u => u.Id == targetUserId);
                 if (!usersResult.Success)
@@ -36,15 +51,22 @@ namespace Application.UseCases.Users
 
                 var user = usersResult.Result;
 
-                // Ownership check
-                if (!user.IsOwnedBy(currentUserId) && !roleName.IsElevated())
-                    return OutputResult<UserDto>.Fail("Forbidden", ErrorCodes.Forbidden);
-
                 var userDto = new UserDto
                 {
                     Id = user.Id.Value,
+
                     Username = user.Username.Value,
-                    RoleName = user.Role.RoleName.Value,
+
+                    RoleName = user.UserRoles
+                        .Select(ur => ur.Role.RoleName.Value)
+                        .ToArray(),
+
+                    Permissions = user.UserRoles
+                        .SelectMany(ur => ur.Role.RolePermissions)
+                        .Select(rp => rp.Permission.PermissionName.Value)
+                        .Distinct()
+                        .ToArray(),
+
                     CreatedAt = user.CreatedAt
                 };
 

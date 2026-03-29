@@ -26,8 +26,7 @@ namespace Persistence.Persistence.Configurations
 
             builder.HasOne(sp => sp.User)
                    .WithOne(u => u.SecurityProfile)
-                   .HasForeignKey<UserSecurityProfile>(sp => sp.UserId)
-                   .OnDelete(DeleteBehavior.Cascade);
+                   .HasForeignKey<UserSecurityProfile>(sp => sp.UserId);
         }
     }
 }
