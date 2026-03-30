@@ -88,8 +88,22 @@ namespace Application.UseCases.Auth
                 // 5️⃣ إنشاء Access Token جديد
                 var user = storedToken.User;
 
-                var roles = user.UserRoles.Select(ur => ur.Role.RoleName.Value).ToArray();
-                var accessToken = _jwtService.GenerateAccessToken(user.Id.Value, roles);
+                var permissions = user.UserRoles
+               .SelectMany(ur => ur.Role.RolePermissions)
+               .Select(rp => rp.Permission.PermissionName.Value)
+               .Distinct()
+               .ToArray();
+
+                var roleLevel = user.UserRoles
+                                    .Select(ur => ur.Role.RoleLevel.Value).Max();
+
+                var tokenRequest = new TokenRequest(
+                    user.Id.Value,
+                    permissions,
+                    roleLevel
+                );
+
+                var accessToken = _jwtService.GenerateAccessToken(tokenRequest);
 
                 // 6️⃣ حفظ التغييرات
                 await _unitOfWork.CommitAsync();

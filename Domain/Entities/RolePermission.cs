@@ -11,5 +11,12 @@ namespace Domain.Entities
 
         public ID PermissionId { get; private set; }
         public Permission Permission { get; private set; }
+
+        public RolePermission(ID id, ID roleId, ID permissionId)
+        {
+            Id = id;
+            RoleId = roleId;
+            PermissionId = permissionId;
+        }
     }
 }

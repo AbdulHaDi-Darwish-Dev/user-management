@@ -56,6 +56,12 @@ namespace Persistence.Repositories
                 else
                     return OutputResult<ICollection<Role>>.Fail("Roles not found", ErrorCodes.RoleNotFound);
             }
+
+            catch (AppException appEx)
+            {
+                throw new PersistenceException("Error fetching all roles: " + appEx.Message, appEx.ErrorCode);
+            }
+
             catch (Exception ex)
             {
                 throw new PersistenceException("Error fetching all roles: " + ex.Message);
@@ -76,6 +82,12 @@ namespace Persistence.Repositories
 
                 return OutputResult<Role>.Ok(role);
             }
+
+            catch (AppException appEx)
+            {
+                throw new PersistenceException("Error fetching role by filter: " + appEx.Message, appEx.ErrorCode);
+            }
+
             catch (Exception ex)
             {
                 throw new PersistenceException("Error fetching role by id: " + ex.Message);

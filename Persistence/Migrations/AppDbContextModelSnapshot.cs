@@ -80,6 +80,9 @@ namespace Persistence.Migrations
                         .HasColumnType("nchar(26)")
                         .IsFixedLength();
 
+                    b.Property<int>("RoleLevel")
+                        .HasColumnType("int");
+
                     b.Property<string>("RoleName")
                         .IsRequired()
                         .HasMaxLength(50)

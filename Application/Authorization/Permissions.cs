@@ -11,5 +11,6 @@
 
         // Roles
         public const string Roles_Read_All = "Roles.Read.All";
+        public const string Roles_Create = "Roles.Create";
     }
 }

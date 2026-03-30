@@ -1,4 +1,5 @@
-﻿using Domain.ValueObjects;
+﻿using Shared;
+using Domain.ValueObjects;
 
 namespace Domain.Entities
 {
@@ -11,8 +12,8 @@ namespace Domain.Entities
 
         public UserSecurityProfile SecurityProfile { get; private set; }
 
-        public ICollection<UserRole> UserRoles { get; private set; }
-        public ICollection<RefreshToken> RefreshTokens { get; private set; }
+        public ICollection<UserRole> UserRoles { get; private set; } = new List<UserRole>();
+        public ICollection<RefreshToken> RefreshTokens { get; private set; } = new List<RefreshToken>();
 
         private User(ID id, Username username, PasswordHash passwordHash, DateTime createdAt)
         {
@@ -30,15 +31,24 @@ namespace Domain.Entities
         public bool IsOwnedBy(ID userId) => Id == userId;
 
         // 🔥 Assign Role (Many-to-Many)
-        public void AssignRole(Role role)
+        public void AssignRole(Role role, RoleLevel currentUserRoleLevel)
         {
             if (role is null)
-                throw new DomainException("Role cannot be null.");
+                throw new DomainException("Role cannot be null.", ErrorCodes.InvalidInput);
+
+            if (role.RoleLevel >= currentUserRoleLevel)
+                throw new DomainException("Cannot assign role equal or higher than your own.", ErrorCodes.Forbidden);
 
             if (UserRoles.Any(x => x.RoleId == role.Id))
                 return; // already assigned
 
-            UserRoles.Add(new UserRole(Id, role.Id));
+            UserRoles.Add(
+                new UserRole(
+                    ID.New(),
+                    Id,
+                    role.Id
+                    )
+                );
         }
 
         public void RemoveRole(ID roleId)

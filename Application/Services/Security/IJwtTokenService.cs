@@ -1,8 +1,10 @@
-﻿namespace Application.Services.Security
+﻿using Application.DTOs;
+
+namespace Application.Services.Security
 {
     public interface IJwtTokenService
     {
-        string GenerateAccessToken(string userId, string[] permissions);
+        string GenerateAccessToken(TokenRequest tokenRequest);
         string GenerateRefreshToken();
     }
 }

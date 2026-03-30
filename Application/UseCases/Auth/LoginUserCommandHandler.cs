@@ -1,5 +1,6 @@
 ﻿using Shared;
 using MediatR;
+using System.Data;
 using Domain.Entities;
 using Application.DTOs;
 using Domain.ValueObjects;
@@ -49,7 +50,16 @@ namespace Application.UseCases.Auth
                 .Distinct()
                 .ToArray();
 
-                var accessToken = _jwtService.GenerateAccessToken(user.Result.Id.Value, permissions);
+                var roleLevel = user.Result.UserRoles
+                                    .Select(ur => ur.Role.RoleLevel.Value).Max();
+
+                var tokenRequest = new TokenRequest(
+                    user.Result.Id.Value,
+                    permissions,
+                    roleLevel
+                );
+
+                var accessToken = _jwtService.GenerateAccessToken(tokenRequest);
 
                 var refreshTokenValue = _jwtService.GenerateRefreshToken();
 

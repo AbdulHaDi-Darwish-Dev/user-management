@@ -3,7 +3,7 @@ using Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Persistence.Persistence.Configurations
+namespace Persistence.Configurations
 {
     internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
     {

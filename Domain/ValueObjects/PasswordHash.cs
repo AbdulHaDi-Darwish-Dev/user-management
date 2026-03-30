@@ -6,8 +6,8 @@
 
         public PasswordHash(string value)
         {
-            if (string.IsNullOrWhiteSpace(value))
-                throw new DomainException("Password hash cannot be empty.");
+            if (string.IsNullOrWhiteSpace(value) || value.Length < 8)
+                throw new DomainException("Password hash cannot be empty and Password must be at least 8 characters long.");
 
             Value = value;
         }

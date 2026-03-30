@@ -1,9 +1,10 @@
 ﻿using Domain.Entities;
 using Domain.ValueObjects;
+using Application.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Persistence.Persistence.Configurations
+namespace Persistence.Configurations
 {
     public class PermissionConfiguration : IEntityTypeConfiguration<Permission>
     {

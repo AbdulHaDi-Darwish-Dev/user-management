@@ -27,5 +27,18 @@ namespace Infrastructure.Services
                 .Select(c => c.Value)
                 .Distinct()
                 .ToList();
+
+        public int RoleLevel
+        {
+            get
+            {
+                var claim = User.FindFirst("RoleLevel")?.Value;
+
+                if (string.IsNullOrWhiteSpace(claim) || !int.TryParse(claim, out var level))
+                    throw new InfrastructureException("RoleLevel not found or invalid", ErrorCodes.Unauthorized);
+
+                return level;
+            }
+        }
     }
 }

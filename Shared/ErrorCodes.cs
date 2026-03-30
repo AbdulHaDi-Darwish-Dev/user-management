@@ -19,6 +19,7 @@
         public const string UsernameAlreadyExists = "USER_USERNAME_EXISTS";
         public const string EmailAlreadyExists = "USER_EMAIL_EXISTS";
         public const string UserInactive = "USER_INACTIVE";
+        public const string InvalidPassword = "PASSWORD_INVALID";
 
         // 🔑 Roles
         public const string RoleNotFound = "ROLE_NOT_FOUND";

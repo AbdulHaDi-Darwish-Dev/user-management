@@ -27,6 +27,12 @@ namespace Persistence.Repositories
 
                 return OutputResult<User>.Ok(user);
             }
+
+            catch (AppException appEx)
+            {
+                throw new PersistenceException($"Error adding user: {appEx.Message}", appEx.ErrorCode);
+            }
+
             catch (Exception ex)
             {
                 throw new PersistenceException($"Error adding user: {ex.Message}");

@@ -14,8 +14,9 @@ namespace Domain.Entities
 
         private UserRole() { } // EF
 
-        public UserRole(ID userId, ID roleId)
+        public UserRole(ID id, ID userId, ID roleId)
         {
+            Id = id;
             UserId = userId;
             RoleId = roleId;
         }

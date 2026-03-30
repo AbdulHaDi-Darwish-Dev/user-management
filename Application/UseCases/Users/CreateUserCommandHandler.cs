@@ -4,6 +4,7 @@ using Domain.Entities;
 using Domain.ValueObjects;
 using Application.Repositories;
 using Application.Services.Security;
+using Application.Common.Interfaces;
 
 namespace Application.UseCases.Users
 {
@@ -13,13 +14,16 @@ namespace Application.UseCases.Users
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IPasswordHasher _passwordHasher;
+        private readonly ICurrentUser _currentUser;
 
         public CreateUserCommandHandler(
             IUnitOfWork unitOfWork,
-            IPasswordHasher passwordHasher)
+            IPasswordHasher passwordHasher,
+            ICurrentUser currentUser)
         {
             _unitOfWork = unitOfWork;
             _passwordHasher = passwordHasher;
+            _currentUser = currentUser;
         }
 
         public async Task<OutputResult<bool>> Handle(
@@ -37,12 +41,12 @@ namespace Application.UseCases.Users
                 if (!role.Success)
                     return OutputResult<bool>.Fail("Invalid role", ErrorCodes.UserNotFound);
 
+                var currentUserRoleLevel = RoleLevel.Create(_currentUser.RoleLevel);
 
                 // 2 تحقق من التكرار في DB
                 var exists = await _unitOfWork.Users.ExistsAsync(u => u.Username == username);
                 if (exists.Success && exists.Result)
                     return OutputResult<bool>.Fail("Username already exists", ErrorCodes.UsernameAlreadyExists);
-
 
                 // 3 إنشاء الـ Domain
                 var user = User.Create(
@@ -52,7 +56,7 @@ namespace Application.UseCases.Users
                     DateTime.UtcNow);
 
                 // 4️ إضافة Role للمستخدم
-                user.AssignRole(role.Result); // 🟢 هذا سيضيف UserRole تلقائيًا
+                user.AssignRole(role.Result, currentUserRoleLevel); // 🟢 هذا سيضيف UserRole تلقائيًا
 
                 // 5 حفظ
                 await _unitOfWork.Users.AddAsync(user);

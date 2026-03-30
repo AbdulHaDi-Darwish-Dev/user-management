@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using Application.DTOs;
 using System.Security.Claims;
 using Microsoft.Extensions.Options;
 using System.Security.Cryptography;
@@ -18,7 +19,7 @@ namespace Infrastructure.Services
             _options = options.Value;
         }
 
-        public string GenerateAccessToken(string userId, string[] permissions)
+        public string GenerateAccessToken(TokenRequest tokenRequest)
         {
             var key = Environment.GetEnvironmentVariable("JWT_KEY");
 
@@ -30,11 +31,12 @@ namespace Infrastructure.Services
 
             var claims = new List<Claim>
             {
-              new Claim(JwtRegisteredClaimNames.Sub, userId),
-              new Claim(ClaimTypes.NameIdentifier, userId),
+              new Claim(JwtRegisteredClaimNames.Sub, tokenRequest.UserId),
+              new Claim(ClaimTypes.NameIdentifier, tokenRequest.UserId),
+              new Claim("RoleLevel", tokenRequest.RoleLevel.ToString())
             };
 
-            foreach (var permission in permissions)
+            foreach (var permission in tokenRequest.Permissions)
             {
                 claims.Add(new Claim("Permission", permission));
             }
@@ -60,4 +62,4 @@ namespace Infrastructure.Services
             return Convert.ToBase64String(randomBytes);
         }
     }
-}
+}   

@@ -3,7 +3,7 @@ using Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Persistence.Persistence.Configurations
+namespace Persistence.Configurations
 {
     internal sealed class RoleConfiguration : IEntityTypeConfiguration<Role>
     {
@@ -22,6 +22,12 @@ namespace Persistence.Persistence.Configurations
                    .HasConversion(
                         r => r.Value,
                         value => new RoleName(value)).HasMaxLength(50).IsRequired();
+
+            builder.Property(r => r.RoleLevel)
+                  .HasConversion(
+                       r => r.Value,
+                       value => RoleLevel.Create(value));
+
 
             builder.HasIndex(r => r.RoleName).IsUnique();
 
