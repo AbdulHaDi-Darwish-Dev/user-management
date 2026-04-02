@@ -1,4 +1,4 @@
 ﻿namespace Application.DTOs
 {
-    public sealed record TokenRequest(string UserId, IReadOnlyCollection<string> Permissions, int RoleLevel);
+    public sealed record TokenRequest(string UserId, int RoleLevel);
 }

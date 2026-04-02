@@ -1,8 +1,7 @@
-using Persistence;
 using Application;
+using Persistence;
 using API.Extensions;
 using Infrastructure;
-using Application.UseCases.Users;
 using Infrastructure.Authentication.Jwt;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,11 +13,6 @@ builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddJwtAuthentication(builder.Configuration);
 builder.Services.AddAuthorizationPolicies();
-
-builder.Services.AddMediatR(cfg =>
-{
-    cfg.RegisterServicesFromAssemblies(typeof(GetUserQueryHandler).Assembly);
-});
 
 // Layers
 builder.Services

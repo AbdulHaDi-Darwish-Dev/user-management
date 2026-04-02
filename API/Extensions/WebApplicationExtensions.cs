@@ -5,11 +5,11 @@
         public static WebApplication UsePresentation(this WebApplication app)
         {
             app.UseHttpsRedirection();
- 
+
             app.UseCorsPolicy();
-            
+
             app.UseSecurity();
-            
+
             app.MapControllers();
 
             return app;

@@ -22,12 +22,6 @@ namespace Infrastructure.Services
             User.FindFirst(ClaimTypes.NameIdentifier)?.Value
             ?? throw new InfrastructureException("UserId not found", ErrorCodes.Unauthorized);
 
-        public IReadOnlyCollection<string> Permissions =>
-            User.FindAll("Permission")
-                .Select(c => c.Value)
-                .Distinct()
-                .ToList();
-
         public int RoleLevel
         {
             get

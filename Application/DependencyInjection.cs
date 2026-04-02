@@ -1,6 +1,8 @@
 ﻿using Application.UseCases.Auth;
 using Application.UseCases.Roles;
 using Application.UseCases.Users;
+using Application.Services.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Application
@@ -15,6 +17,8 @@ namespace Application
             services.AddScoped<RefreshTokenCommandHandler>();
             services.AddScoped<LogoutUserCommandHandler>();
             services.AddScoped<GetAllUsersQueryHandler>();
+
+            services.AddScoped<IAuthorizationHandler, PermissionHandler>();
 
             return services;
         }

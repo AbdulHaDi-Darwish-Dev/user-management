@@ -14,11 +14,16 @@ namespace Application.UseCases.Users
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentUser _currentUser;
+        private readonly IPermissionService _permissionService;
 
-        public GetUserQueryHandler(IUnitOfWork unitOfWork, ICurrentUser currentUser)
+        public GetUserQueryHandler(
+            IUnitOfWork unitOfWork,
+            ICurrentUser currentUser,
+            IPermissionService permissionService)
         {
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
+            _permissionService = permissionService;
         }
 
         public async Task<OutputResult<UserDto>> Handle(
@@ -30,11 +35,10 @@ namespace Application.UseCases.Users
                 var targetUserId = ID.From(q.Id);
                 var currentUserId = ID.From(_currentUser.UserId);
 
-                var canReadAll = _currentUser.Permissions
-                    .Contains(Permissions.Users_Read_All);
+                var permissions = await _permissionService.GetPermissionsAsync(_currentUser.UserId);
 
-                var canReadOwn = _currentUser.Permissions
-                    .Contains(Permissions.Users_Read_Own);
+                var canReadAll = permissions.Contains(Permissions.Users_Read_All);
+                var canReadOwn = permissions.Contains(Permissions.Users_Read_Own);
 
                 // ليس عنده أي صلاحية قراءة
                 if (!canReadAll && !canReadOwn)

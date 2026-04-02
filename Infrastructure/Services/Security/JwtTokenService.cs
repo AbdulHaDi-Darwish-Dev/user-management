@@ -36,11 +36,6 @@ namespace Infrastructure.Services
               new Claim("RoleLevel", tokenRequest.RoleLevel.ToString())
             };
 
-            foreach (var permission in tokenRequest.Permissions)
-            {
-                claims.Add(new Claim("Permission", permission));
-            }
-
             var token = new JwtSecurityToken(
                 issuer: _options.Issuer,
                 audience: _options.Audience.First(), // أو نختار حسب السيناريو

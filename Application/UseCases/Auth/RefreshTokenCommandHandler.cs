@@ -5,6 +5,7 @@ using Application.DTOs;
 using Domain.ValueObjects;
 using Application.Repositories;
 using Application.Services.Security;
+using Application.Common.Interfaces;
 
 namespace Application.UseCases.Auth
 {
@@ -12,23 +13,26 @@ namespace Application.UseCases.Auth
         : BaseHandler<RefreshTokenCommand, LoginResponseDto>,
           IRequestHandler<RefreshTokenCommand, OutputResult<LoginResponseDto>>
     {
+        private readonly ICacheService _cache;
         private readonly IUnitOfWork _unitOfWork;
         private readonly ITokenHasher _hasher;
         private readonly IJwtTokenService _jwtService;
 
         public RefreshTokenCommandHandler(
+            ICacheService cache,
             IUnitOfWork unitOfWork,
             ITokenHasher hasher,
             IJwtTokenService jwtService)
         {
+            _cache = cache;
             _unitOfWork = unitOfWork;
             _hasher = hasher;
             _jwtService = jwtService;
         }
 
         public async Task<OutputResult<LoginResponseDto>> Handle(
-            RefreshTokenCommand request,
-            CancellationToken cancellationToken)
+    RefreshTokenCommand request,
+    CancellationToken cancellationToken)
         {
             return await HandleWithErrorHandlingAsync(request, async c =>
             {
@@ -40,36 +44,30 @@ namespace Application.UseCases.Auth
                     .GetAsync(t => t.Token == token);
 
                 if (!storedTokenResult.Success)
-                {
                     return OutputResult<LoginResponseDto>.Fail(
                         "Invalid refresh token",
                         ErrorCodes.InvalidToken
                     );
-                }
 
                 var storedToken = storedTokenResult.Result;
 
                 // تحقق من الصلاحية
                 if (storedToken.IsRevoked)
-                {
                     return OutputResult<LoginResponseDto>.Fail(
                         "Refresh token revoked",
                         ErrorCodes.InvalidToken
                     );
-                }
 
                 if (storedToken.ExpiresAt < DateTime.UtcNow)
-                {
                     return OutputResult<LoginResponseDto>.Fail(
                         "Refresh token expired",
                         ErrorCodes.RefreshTokenExpired
                     );
-                }
 
-                // 3️⃣ Rotation → إلغاء القديم
+                // 2️⃣ Rotation → إلغاء القديم
                 storedToken.Revoke();
 
-                // 4️⃣ إنشاء Refresh Token جديد
+                // 3️⃣ إنشاء Refresh Token جديد
                 var newRefreshTokenValue = _jwtService.GenerateRefreshToken();
 
                 var newRefreshToken = RefreshToken.Create(
@@ -84,28 +82,33 @@ namespace Application.UseCases.Auth
                 await _unitOfWork.RefreshTokens.RevokeAsync(storedToken);
                 await _unitOfWork.RefreshTokens.AddAsync(newRefreshToken);
 
-
-                // 5️⃣ إنشاء Access Token جديد
+                // 4️⃣ إنشاء Access Token جديد خفيف
                 var user = storedToken.User;
-
-                var permissions = user.UserRoles
-               .SelectMany(ur => ur.Role.RolePermissions)
-               .Select(rp => rp.Permission.PermissionName.Value)
-               .Distinct()
-               .ToArray();
-
                 var roleLevel = user.UserRoles
-                                    .Select(ur => ur.Role.RoleLevel.Value).Max();
+                                    .Select(ur => ur.Role.RoleLevel.Value)
+                                    .Max();
 
                 var tokenRequest = new TokenRequest(
                     user.Id.Value,
-                    permissions,
-                    roleLevel
+                    roleLevel // الآن JWT لا يحتوي Permissions
                 );
 
                 var accessToken = _jwtService.GenerateAccessToken(tokenRequest);
 
-                // 6️⃣ حفظ التغييرات
+                // 5️⃣ تحديث Cache للصلاحيات
+                var cacheKey = $"UserPermissions:{user.Id}";
+
+                var permissions = user.UserRoles
+                    .SelectMany(ur => ur.Role.RolePermissions)
+                    .Select(rp => rp.Permission.PermissionName.Value)
+                    .Distinct()
+                    .ToList();
+
+                var cacheValue = new { Permissions = permissions };
+
+                await _cache.SetAsync(cacheKey, cacheValue, TimeSpan.FromHours(1));
+
+                // 6️⃣ حفظ التغييرات في DB
                 await _unitOfWork.CommitAsync();
 
                 // 7️⃣ إرجاع النتيجة

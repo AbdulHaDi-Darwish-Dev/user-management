@@ -6,6 +6,7 @@ using Application.DTOs;
 using Domain.ValueObjects;
 using Application.Repositories;
 using Application.Services.Security;
+using Application.Common.Interfaces;
 
 namespace Application.UseCases.Auth
 {
@@ -13,17 +14,20 @@ namespace Application.UseCases.Auth
         : BaseHandler<LoginUserCommand, LoginResponseDto>,
           IRequestHandler<LoginUserCommand, OutputResult<LoginResponseDto>>
     {
+        private readonly ICacheService _cache;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IPasswordHasher _passwordHasher;
         private readonly ITokenHasher _tokenHasher;
         private readonly IJwtTokenService _jwtService;
 
         public LoginUserCommandHandler(
+            ICacheService cache,
             IUnitOfWork unitOfWork,
             IPasswordHasher passwordHasher,
             ITokenHasher tokenHasher,
             IJwtTokenService jwtService)
         {
+            _cache = cache;
             _unitOfWork = unitOfWork;
             _passwordHasher = passwordHasher;
             _tokenHasher = tokenHasher;
@@ -55,7 +59,6 @@ namespace Application.UseCases.Auth
 
                 var tokenRequest = new TokenRequest(
                     user.Result.Id.Value,
-                    permissions,
                     roleLevel
                 );
 
@@ -71,10 +74,13 @@ namespace Application.UseCases.Auth
                     false,
                     DateTime.UtcNow.AddDays(7));
 
-
-
                 await _unitOfWork.RefreshTokens.AddAsync(refreshToken);
                 await _unitOfWork.CommitAsync();
+
+                var cacheKey = $"UserPermissions:{user.Result.Id}";
+                var cacheValue = new { Permissions = permissions };
+
+                await _cache.SetAsync(cacheKey, cacheValue, TimeSpan.FromHours(1));
 
                 var dto = new LoginResponseDto(accessToken, refreshTokenValue);
 

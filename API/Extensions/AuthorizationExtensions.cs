@@ -1,4 +1,5 @@
 ﻿using Application.Authorization;
+using Application.Common.Authorization;
 
 namespace API.Extensions
 {
@@ -9,22 +10,22 @@ namespace API.Extensions
             services.AddAuthorization(options =>
             {
                 options.AddPolicy(Permissions.Users_Read_All, policy =>
-                    policy.RequireClaim("Permission", Permissions.Users_Read_All));
+                    policy.Requirements.Add(new PermissionRequirement(Permissions.Users_Read_All)));
 
                 options.AddPolicy(Permissions.Users_Read_Own, policy =>
-                    policy.RequireClaim("Permission", Permissions.Users_Read_Own));
+                    policy.Requirements.Add(new PermissionRequirement(Permissions.Users_Read_Own)));
 
                 options.AddPolicy(Permissions.Users_Create, policy =>
-                    policy.RequireClaim("Permission", Permissions.Users_Create));
+                    policy.Requirements.Add(new PermissionRequirement(Permissions.Users_Create)));
 
                 options.AddPolicy(Permissions.Users_Update_Own, policy =>
-                    policy.RequireClaim("Permission", Permissions.Users_Update_Own));
+                    policy.Requirements.Add(new PermissionRequirement(Permissions.Users_Update_Own)));
 
                 options.AddPolicy(Permissions.Users_Delete, policy =>
-                    policy.RequireClaim("Permission", Permissions.Users_Delete));
+                    policy.Requirements.Add(new PermissionRequirement(Permissions.Users_Delete)));
 
                 options.AddPolicy(Permissions.Roles_Read_All, policy =>
-                   policy.RequireClaim("Permission", Permissions.Roles_Read_All));
+                   policy.Requirements.Add(new PermissionRequirement(Permissions.Roles_Read_All)));
             });
 
             return services;

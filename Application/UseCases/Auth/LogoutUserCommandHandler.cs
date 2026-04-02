@@ -36,11 +36,12 @@ namespace Application.UseCases.Auth
 
                 var storedToken = storedTokenResult.Result;
 
-                storedToken.Revoke();
-
-                await _unitOfWork.RefreshTokens.RevokeAsync(storedToken);
-
-                await _unitOfWork.CommitAsync();
+                if (!storedToken.IsRevoked)
+                {
+                    storedToken.Revoke();
+                    await _unitOfWork.RefreshTokens.RevokeAsync(storedToken);
+                    await _unitOfWork.CommitAsync();
+                }
 
                 return OutputResult<bool>.Ok(true);
             });
