@@ -6,8 +6,8 @@ using Application.Repositories;
 namespace Application.UseCases.Roles
 {
     public sealed class GetRolesQueryHandler
-        : BaseHandler<GetRolesQuery, ICollection<RoleDto>>,
-          IRequestHandler<GetRolesQuery, OutputResult<ICollection<RoleDto>>>
+        : BaseHandler<GetPermissionsQuery, ICollection<RoleDto>>,
+          IRequestHandler<GetPermissionsQuery, OutputResult<ICollection<RoleDto>>>
     {
         private readonly IUnitOfWork _unitOfWork;
 
@@ -16,9 +16,7 @@ namespace Application.UseCases.Roles
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<OutputResult<ICollection<RoleDto>>> Handle(
-            GetRolesQuery request,
-            CancellationToken cancellationToken)
+        public async Task<OutputResult<ICollection<RoleDto>>> Handle(GetPermissionsQuery request, CancellationToken cancellationToken)
         {
             return await HandleWithErrorHandlingAsync(request, async q =>
             {

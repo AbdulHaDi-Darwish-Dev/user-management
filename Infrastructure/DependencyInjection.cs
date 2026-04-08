@@ -7,6 +7,7 @@ using Infrastructure.Services.Security;
 using Infrastructure.Authentication.Jwt;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Application.Services;
 
 namespace Infrastructure
 {
@@ -19,8 +20,9 @@ namespace Infrastructure
             services.AddSingleton<IJwtTokenService, JwtTokenService>();
             services.AddSingleton<ITokenHasher, TokenHasher>();
 
-            // Permission & CurrentUser
+            // Permission & User
             services.AddScoped<IPermissionService, PermissionService>();
+            services.AddScoped<IUserService, UserService>();
             services.AddScoped<ICurrentUser, CurrentUser>();
 
             // Redis Cache Service

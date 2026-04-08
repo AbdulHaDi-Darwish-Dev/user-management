@@ -10,6 +10,7 @@ namespace Persistence.UnitOfWork
         public IUserRepository Users { get; }
         public IRoleRepository Roles { get; }
         public IPermissionRepository Permissions { get; }
+        public IRolePermissionsRepository RolePermissions { get; }
         public IRefreshTokenRepository RefreshTokens { get; }
 
         public EfUnitOfWork(
@@ -17,13 +18,15 @@ namespace Persistence.UnitOfWork
             IUserRepository users,
             IRoleRepository roles,
             IPermissionRepository permissions,
-            IRefreshTokenRepository refreshTokens)
+            IRefreshTokenRepository refreshTokens,
+            IRolePermissionsRepository rolePermissions)
         {
             _context = context;
             Users = users;
             Roles = roles;
             Permissions = permissions;
             RefreshTokens = refreshTokens;
+            RolePermissions = rolePermissions;
         }
 
         public async Task<OutputResult<bool>> CommitAsync()
@@ -41,7 +44,10 @@ namespace Persistence.UnitOfWork
             {
                 await transaction.RollbackAsync();
 
-                throw new PersistenceException(ex.Message);
+                var inner = ex.InnerException?.Message;
+                var full = ex.ToString(); // هذا أهم شي
+
+                throw new PersistenceException(full); // مؤقتًا
             }
         }
     }

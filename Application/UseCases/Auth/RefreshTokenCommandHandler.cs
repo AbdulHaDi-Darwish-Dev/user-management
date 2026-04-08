@@ -1,6 +1,7 @@
 ﻿using Shared;
 using MediatR;
 using Domain.Entities;
+using System.Text.Json;
 using Application.DTOs;
 using Domain.ValueObjects;
 using Application.Repositories;
@@ -30,9 +31,7 @@ namespace Application.UseCases.Auth
             _jwtService = jwtService;
         }
 
-        public async Task<OutputResult<LoginResponseDto>> Handle(
-    RefreshTokenCommand request,
-    CancellationToken cancellationToken)
+        public async Task<OutputResult<LoginResponseDto>> Handle(RefreshTokenCommand request, CancellationToken cancellationToken)
         {
             return await HandleWithErrorHandlingAsync(request, async c =>
             {
@@ -69,7 +68,6 @@ namespace Application.UseCases.Auth
 
                 // 3️⃣ إنشاء Refresh Token جديد
                 var newRefreshTokenValue = _jwtService.GenerateRefreshToken();
-
                 var newRefreshToken = RefreshToken.Create(
                     ID.New(),
                     storedToken.UserId,
@@ -82,31 +80,40 @@ namespace Application.UseCases.Auth
                 await _unitOfWork.RefreshTokens.RevokeAsync(storedToken);
                 await _unitOfWork.RefreshTokens.AddAsync(newRefreshToken);
 
-                // 4️⃣ إنشاء Access Token جديد خفيف
+                // 4️⃣ جلب بيانات User + Roles + Permissions إذا لم تكن موجودة في الكاش
                 var user = storedToken.User;
-                var roleLevel = user.UserRoles
-                                    .Select(ur => ur.Role.RoleLevel.Value)
-                                    .Max();
 
-                var tokenRequest = new TokenRequest(
+                var cacheKey = await _cache.BuildUserPermissionsKeyAsync(
                     user.Id.Value,
-                    roleLevel // الآن JWT لا يحتوي Permissions
+                    user.UserRoles.Select(ur => ur.Role.Id.Value).ToList()
                 );
 
+                var cachedPermissions = await _cache.GetAsync<object>(cacheKey);
+
+                string[] permissions;
+                if (cachedPermissions != null)
+                {
+                    permissions = ((JsonElement)cachedPermissions).GetProperty("Permissions")
+                                 .EnumerateArray()
+                                 .Select(x => x.GetString()!)
+                                 .ToArray();
+                }
+                else
+                {
+                    // جلب الصلاحيات من DB
+                    permissions = user.UserRoles
+                        .SelectMany(ur => ur.Role.RolePermissions)
+                        .Select(rp => rp.Permission.PermissionName.Value)
+                        .Distinct()
+                        .ToArray();
+
+                    await _cache.SetAsync(cacheKey, new { Permissions = permissions }, TimeSpan.FromHours(1));
+                }
+
+                // 5️⃣ إنشاء Access Token
+                var roleLevel = user.UserRoles.Select(ur => ur.Role.RoleLevel.Value).Max();
+                var tokenRequest = new TokenRequest(user.Id.Value, roleLevel);
                 var accessToken = _jwtService.GenerateAccessToken(tokenRequest);
-
-                // 5️⃣ تحديث Cache للصلاحيات
-                var cacheKey = $"UserPermissions:{user.Id}";
-
-                var permissions = user.UserRoles
-                    .SelectMany(ur => ur.Role.RolePermissions)
-                    .Select(rp => rp.Permission.PermissionName.Value)
-                    .Distinct()
-                    .ToList();
-
-                var cacheValue = new { Permissions = permissions };
-
-                await _cache.SetAsync(cacheKey, cacheValue, TimeSpan.FromHours(1));
 
                 // 6️⃣ حفظ التغييرات في DB
                 await _unitOfWork.CommitAsync();

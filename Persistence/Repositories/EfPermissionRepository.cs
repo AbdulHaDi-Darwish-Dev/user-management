@@ -1,6 +1,5 @@
 ﻿using Shared;
 using Domain.Entities;
-using Domain.ValueObjects;
 using System.Linq.Expressions;
 using Application.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -16,14 +15,44 @@ namespace Persistence.Repositories
             _context = context;
         }
 
-        public Task<OutputResult<Permission>> AddAsync(Permission permission)
+        public async Task<OutputResult<ICollection<Permission>>> GetAllAsync()
         {
-            throw new NotImplementedException();
+            try
+            {
+                var permissions = await _context.Permissions
+                    .ToListAsync();
+
+                if (permissions is not null && permissions.Count > 0)
+                    return OutputResult<ICollection<Permission>>.Ok(permissions);
+
+                else
+                    return OutputResult<ICollection<Permission>>.Fail("Permissions not found", ErrorCodes.PermissionNotFound);
+            }
+
+            catch (AppException appEx)
+            {
+                throw new PersistenceException("Error fetching all permissions: " + appEx.Message, appEx.ErrorCode);
+            }
+
+            catch (Exception ex)
+            {
+                throw new PersistenceException("Error fetching all permissions: " + ex.Message);
+            }
         }
 
-        public Task<OutputResult<bool>> DeleteAsync(ID id)
+        public async Task<OutputResult<bool>> ExistsAsync(Expression<Func<Permission, bool>> filter)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var exists = await _context.Permissions
+                    .AnyAsync(filter);
+
+                return OutputResult<bool>.Ok(exists);
+            }
+            catch (Exception ex)
+            {
+                throw new PersistenceException("Error checking permission existence: " + ex.Message);
+            }
         }
 
         public async Task<OutputResult<Permission>> GetAsync(Expression<Func<Permission, bool>> filter)
@@ -46,14 +75,26 @@ namespace Persistence.Repositories
             }
         }
 
-        public Task<OutputResult<Permission>> GetByIdAsync(ID id)
+        public async Task<OutputResult<ICollection<Permission>>> GetAllAsync(Expression<Func<Permission, bool>> filter)
         {
-            throw new NotImplementedException();
-        }
+            try
+            {
+                var permissions = await _context.Permissions
+                    .Where(filter)
+                    .ToListAsync();
 
-        public Task<OutputResult<Permission>> UpdateAsync(Permission permission)
-        {
-            throw new NotImplementedException();
+                return OutputResult<ICollection<Permission>>.Ok(permissions);
+            }
+
+            catch (AppException appEx)
+            {
+                throw new PersistenceException("Error fetching all permissions: " + appEx.Message, appEx.ErrorCode);
+            }
+
+            catch (Exception ex)
+            {
+                throw new PersistenceException("Error fetching all permissions: " + ex.Message);
+            }
         }
     }
 }

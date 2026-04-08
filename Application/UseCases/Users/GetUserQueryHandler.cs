@@ -37,6 +37,7 @@ namespace Application.UseCases.Users
 
                 var permissions = await _permissionService.GetPermissionsAsync(_currentUser.UserId);
 
+
                 var canReadAll = permissions.Contains(Permissions.Users_Read_All);
                 var canReadOwn = permissions.Contains(Permissions.Users_Read_Own);
 

@@ -2,6 +2,9 @@
 {
     public static class ErrorCodes
     {
+        // Common & Shared
+        public const string Conflict = "CONFLICT";
+
         // 🔐 Authentication
         public const string InvalidCredentials = "AUTH_INVALID_CREDENTIALS";
         public const string Unauthorized = "AUTH_UNAUTHORIZED";
@@ -27,6 +30,7 @@
 
         // 🛡 Permissions (للمستقبل)
         public const string PermissionDenied = "PERMISSION_DENIED";
+        public const string PermissionNotFound = "PERMISSION_NOT_FOUND";
 
         // 📦 Validation
         public const string ValidationError = "VALIDATION_ERROR";

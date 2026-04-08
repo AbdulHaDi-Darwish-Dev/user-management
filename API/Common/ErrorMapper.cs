@@ -8,6 +8,9 @@ namespace API.Common
         {
             return errorCode switch
             {
+                // Common & Shared
+                ErrorCodes.Conflict => StatusCodes.Status409Conflict,
+
                 // 🔐 Authentication
                 ErrorCodes.InvalidCredentials => StatusCodes.Status401Unauthorized,
                 ErrorCodes.Unauthorized => StatusCodes.Status401Unauthorized,
@@ -31,6 +34,7 @@ namespace API.Common
 
                 // 🛡 Permissions
                 ErrorCodes.PermissionDenied => StatusCodes.Status403Forbidden,
+                ErrorCodes.PermissionNotFound => StatusCodes.Status404NotFound,
                 ErrorCodes.Forbidden => StatusCodes.Status403Forbidden,
 
                 // 📦 Validation

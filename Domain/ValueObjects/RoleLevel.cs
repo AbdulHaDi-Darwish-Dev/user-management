@@ -6,7 +6,7 @@ namespace Domain.ValueObjects
     {
         public int Value { get; }
 
-        private RoleLevel(int value)
+        public RoleLevel(int value)
         {
             if (value < 1)
                 throw new DomainException("Role level must be greater than 0", ErrorCodes.InvalidInput);

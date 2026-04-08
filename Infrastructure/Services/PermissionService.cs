@@ -1,5 +1,7 @@
-﻿using System.Text.Json;
+﻿using Shared;
+using Application.DTOs;
 using Domain.ValueObjects;
+using Application.Services;
 using Application.Repositories;
 using Application.Common.Interfaces;
 
@@ -9,55 +11,41 @@ namespace Infrastructure.Services
     {
         private readonly ICacheService _cache;
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IUserService _userService;
 
-        public PermissionService(ICacheService cache, IUnitOfWork unitOfWork)
+        public PermissionService(ICacheService cache, IUnitOfWork unitOfWork, IUserService userService)
         {
             _cache = cache;
             _unitOfWork = unitOfWork;
+            _userService = userService;
         }
 
         public async Task<IReadOnlyCollection<string>> GetPermissionsAsync(string userId)
         {
-            var cacheKey = $"UserPermissions:{userId}";
-
-            // جلب البيانات من Cache
-            var cached = await _cache.GetAsync<JsonElement?>(cacheKey);
-
-            if (cached.HasValue && cached.Value.ValueKind != JsonValueKind.Null && cached.Value.TryGetProperty("Permissions", out var permsElement))
-            {
-                // تحويل JsonElement إلى List<string>
-                var cachedPermissions = permsElement
-                    .EnumerateArray()
-                    .Select(x => x.GetString()!)
-                    .ToList();
-
-                if (cachedPermissions.Count > 0)
-                    return cachedPermissions;
-            }
-
-            // 🔥 fallback للـ DB
             var userIdObj = ID.From(userId);
-            var userResult = await _unitOfWork.Users.GetAsync(u => u.Id == userIdObj);
 
-            if (userResult.Result == null)
-                return new List<string>(); // المستخدم غير موجود → رجع قائمة فارغة
+            var roleIds = await _userService.GetUserRoleIdsAsync(userId);
 
-            var permissions = userResult.Result.UserRoles
-                .SelectMany(ur => ur.Role.RolePermissions)
-                .Select(rp => rp.Permission.PermissionName.Value)
-                .Distinct()
-                .ToList();
+            var cacheKey = await _cache.BuildUserPermissionsKeyAsync(userId, roleIds);
 
-            var roleLevel = userResult.Result.UserRoles
-                .Select(ur => ur.Role.RoleLevel.Value)
-                .DefaultIfEmpty(0)
-                .Max();
+            // 3️⃣ محاولة جلب الكاش
+            var cached = await _cache.GetAsync<PermissionsCacheDto>(cacheKey);
 
-            // حفظ البيانات في Cache لمدة ساعة
+            if (cached != null)
+                return cached.Permissions;
+
+            // 4️⃣ fallback للـ DB
+            var permissionsResult = await _unitOfWork.Users.GetUserPermissionsAsync(userIdObj);
+
+            if (!permissionsResult.Success)
+                throw new InfrastructureException("Error fetching permissions", ErrorCodes.PermissionNotFound);
+
+            var permissions = permissionsResult.Result.ToList();
+
+            // 5️⃣ تخزين في الكاش
             await _cache.SetAsync(cacheKey, new
             {
-                Permissions = permissions,
-                RoleLevel = roleLevel
+                Permissions = permissions
             }, TimeSpan.FromHours(1));
 
             return permissions;

@@ -1,0 +1,53 @@
+﻿using Shared;
+using MediatR;
+using Domain.Entities;
+using Domain.ValueObjects;
+using Application.Repositories;
+using Application.Common.Interfaces;
+
+namespace Application.UseCases.Roles
+{
+    public sealed class CreateRoleHandler
+        : BaseHandler<CreateRoleCommand, bool>,
+          IRequestHandler<CreateRoleCommand, OutputResult<bool>>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly ICurrentUser _currentUser;
+
+        public CreateRoleHandler(IUnitOfWork unitOfWork, ICurrentUser currentUser)
+        {
+            _unitOfWork = unitOfWork;
+            _currentUser = currentUser;
+        }
+
+
+        public async Task<OutputResult<bool>> Handle(CreateRoleCommand request, CancellationToken ct)
+        {
+            return await HandleWithErrorHandlingAsync(request, async c =>
+            {
+                var roleName = new RoleName(c.Name);
+                var roleLevel = new RoleLevel(c.Level);
+                var currentUserRoleLevel = new RoleLevel(_currentUser.RoleLevel);
+
+                // 1️⃣ Check duplicate name
+                var exists = await _unitOfWork.Roles.ExistsAsync(r => r.RoleName == roleName);
+                if (exists.Success && exists.Result)
+                    return OutputResult<bool>.Fail("Role name already exists", ErrorCodes.RoleAlreadyExists);
+
+                // 2️⃣ Check level
+                if (currentUserRoleLevel <= roleLevel)
+                    return OutputResult<bool>.Fail("You cannot create role with equal or higher level", ErrorCodes.Forbidden);
+
+                // 3️⃣ Create role
+                var role = new Role(ID.New(), roleName, roleLevel);
+
+                // 4️⃣ Save
+                await _unitOfWork.Roles.AddAsync(role);
+                await _unitOfWork.CommitAsync();
+
+                // 5️⃣ Return
+                return OutputResult<bool>.Ok(true, StatusCode.Created);
+            });
+        }
+    }
+}

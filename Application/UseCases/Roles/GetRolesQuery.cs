@@ -4,6 +4,6 @@ using Application.DTOs;
 
 namespace Application.UseCases.Roles
 {
-    public sealed record GetRolesQuery()
+    public sealed record GetPermissionsQuery()
         : IRequest<OutputResult<ICollection<RoleDto>>>;
 }

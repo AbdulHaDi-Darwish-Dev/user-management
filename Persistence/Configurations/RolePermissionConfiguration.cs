@@ -30,7 +30,8 @@ namespace Persistence.Configurations
 
             builder.HasOne(rp => rp.Role)
                    .WithMany(r => r.RolePermissions)
-                   .HasForeignKey(rp => rp.RoleId);
+                   .HasForeignKey(rp => rp.RoleId)
+                   .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasOne(rp => rp.Permission)
                    .WithMany(p => p.RolePermissions)

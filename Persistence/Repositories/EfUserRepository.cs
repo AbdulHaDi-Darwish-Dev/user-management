@@ -102,6 +102,117 @@ namespace Persistence.Repositories
             }
         }
 
+        public async Task<OutputResult<ICollection<ID>>> GetUserIdsByRoleIdAsync(ID roleId)
+        {
+            try
+            {
+                var userIds = await _context.UserRoles
+                    .Where(ur => ur.RoleId == roleId)
+                    .Select(ur => ur.UserId)
+                    .ToListAsync();
+
+                if (userIds == null || userIds.Count == 0)
+                    return OutputResult<ICollection<ID>>.Ok(new List<ID>());
+
+                return OutputResult<ICollection<ID>>.Ok(userIds);
+            }
+            catch (Exception ex)
+            {
+                throw new PersistenceException($"Failed to retrieve users IDs {ex.Message}");
+            }
+        }
+
+        public async Task<OutputResult<ICollection<string>>> GetUserPermissionsAsync(ID userId)
+        {
+            try
+            {
+                var permissions = await _context.Users
+                    .Where(u => u.Id == userId)
+                    .SelectMany(u => u.UserRoles)
+                    .SelectMany(ur => ur.Role.RolePermissions)
+                    .Select(rp => rp.Permission.PermissionName.Value)
+                    .Distinct()
+                    .ToListAsync();
+
+                return OutputResult<ICollection<string>>.Ok(permissions);
+            }
+            catch (Exception ex)
+            {
+                throw new PersistenceException($"Failed to fetch user permissions {ex.Message}");
+            }
+        }
+
+        public async Task<OutputResult<ICollection<ID>>> GetUserRoleIdsAsync(ID userId)
+        {
+            try
+            {
+                var roleIds = await _context.Users
+                    .Where(u => u.Id == userId)
+                    .Select(u => u.UserRoles.Select(ur => ur.Role.Id)
+                    .ToList())
+                    .FirstOrDefaultAsync();
+
+                return OutputResult<ICollection<ID>>.Ok(roleIds);
+            }
+            catch (Exception ex)
+            {
+                throw new PersistenceException($"Failed to retrieve roleIds {ex.Message}");
+            }
+        }
+
+        public async Task<OutputResult<User>> GetUserWithRolesAsync(ID userId)
+        {
+            try
+            {
+                var user = await _context.Users
+                    .Include(u => u.UserRoles)
+                    .AsTracking()
+                    .FirstOrDefaultAsync(u => u.Id == userId);
+
+                if (user is null)
+                    return OutputResult<User>.Fail("User not found", ErrorCodes.UserNotFound);
+
+                return OutputResult<User>.Ok(user);
+            }
+
+            catch (AppException appEx)
+            {
+                throw new PersistenceException("Error fetching user by filter: " + appEx.Message, appEx.ErrorCode);
+            }
+
+            catch (Exception ex)
+            {
+                throw new PersistenceException("Error fetching user by id: " + ex.Message);
+            }
+        }
+
+        public async Task<OutputResult<User>> GetUserWithRolesForRemoveAsync(ID userId)
+        {
+            try
+            {
+                var user = await _context.Users
+                    .Include(u => u.UserRoles)
+                     .ThenInclude(ur => ur.Role)
+                    .AsTracking()
+                    .FirstOrDefaultAsync(u => u.Id == userId);
+
+                if (user is null)
+                    return OutputResult<User>.Fail("User not found", ErrorCodes.UserNotFound);
+
+                return OutputResult<User>.Ok(user);
+            }
+
+            catch (AppException appEx)
+            {
+                throw new PersistenceException("Error fetching user by filter: " + appEx.Message, appEx.ErrorCode);
+            }
+
+            catch (Exception ex)
+            {
+                throw new PersistenceException("Error fetching user by id: " + ex.Message);
+            }
+        }
+
         public Task<OutputResult<User>> UpdateAsync(User user)
         {
             throw new NotImplementedException();

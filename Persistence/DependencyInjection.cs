@@ -27,6 +27,7 @@ namespace Persistence
             services.AddScoped<IRoleRepository, EfRoleRepository>();
             services.AddScoped<IPermissionRepository, EfPermissionRepository>();
             services.AddScoped<IRefreshTokenRepository, EfRefreshTokenRepository>();
+            services.AddScoped<IRolePermissionsRepository, EfRolePermissionsRepository>();
 
             services.AddScoped<IUnitOfWork, EfUnitOfWork>();
 

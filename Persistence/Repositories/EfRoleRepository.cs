@@ -1,6 +1,5 @@
 ﻿using Shared;
 using Domain.Entities;
-using Domain.ValueObjects;
 using System.Linq.Expressions;
 using Application.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -16,28 +15,41 @@ namespace Persistence.Repositories
             _context = context;
         }
 
-        public Task<OutputResult<Role>> AddAsync(Role role)
+        public async Task<OutputResult<Role>> AddAsync(Role role)
         {
-            throw new NotImplementedException();
+            try
+            {
+                if (role == null)
+                    throw new PersistenceException("Role object can not to be null");
+
+                await _context.Roles.AddAsync(role);
+
+                return OutputResult<Role>.Ok(role);
+            }
+
+            catch (AppException appEx)
+            {
+                throw new PersistenceException($"Error adding role: {appEx.Message}", appEx.ErrorCode);
+            }
+
+            catch (Exception ex)
+            {
+                throw new PersistenceException($"Error adding role: {ex.Message}");
+            }
         }
 
-        public Task<OutputResult<bool>> DeleteAsync(ID id)
-        {
-            throw new NotImplementedException();
-        }
-
-        public async Task<OutputResult<bool>> ExistsByIdAsync(ID id)
+        public async Task<OutputResult<bool>> ExistsAsync(Expression<Func<Role, bool>> filter)
         {
             try
             {
                 var exists = await _context.Roles
-                    .AnyAsync(r => r.Id == id);
+                    .AnyAsync(filter);
 
                 return OutputResult<bool>.Ok(exists);
             }
             catch (Exception ex)
             {
-                throw new PersistenceException($"Error checking existence by Id: {ex.Message}");
+                throw new PersistenceException("Error checking role existence: " + ex.Message);
             }
         }
 
@@ -94,9 +106,106 @@ namespace Persistence.Repositories
             }
         }
 
-        public Task<OutputResult<Role>> UpdateAsync(Role role)
+        public async Task<OutputResult<Role>> GetRoleAsync(Expression<Func<Role, bool>> filter)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var role = await _context.Roles
+                    .FirstOrDefaultAsync(filter);
+
+                if (role is null)
+                    return OutputResult<Role>.Fail("Role not found", ErrorCodes.RoleNotFound);
+
+                return OutputResult<Role>.Ok(role);
+            }
+
+            catch (AppException appEx)
+            {
+                throw new PersistenceException("Error fetching role by filter: " + appEx.Message, appEx.ErrorCode);
+            }
+
+            catch (Exception ex)
+            {
+                throw new PersistenceException("Error fetching role by id: " + ex.Message);
+            }
+        }
+
+        public async Task<OutputResult<Role>> GetForUpdateAsync(Expression<Func<Role, bool>> filter)
+        {
+            try
+            {
+                var role = await _context.Roles
+                        .Include(r => r.RolePermissions)
+                        .AsTracking()
+                    .FirstOrDefaultAsync(filter);
+
+                if (role is null)
+                    return OutputResult<Role>.Fail("Role not found", ErrorCodes.RoleNotFound);
+
+                return OutputResult<Role>.Ok(role);
+            }
+
+            catch (AppException appEx)
+            {
+                throw new PersistenceException("Error fetching role by filter: " + appEx.Message, appEx.ErrorCode);
+            }
+
+            catch (Exception ex)
+            {
+                throw new PersistenceException("Error fetching role by id: " + ex.Message);
+            }
+        }
+
+        public async Task<OutputResult<Role>> GetForRemovePermissionAsync(Expression<Func<Role, bool>> filter)
+        {
+            try
+            {
+                var role = await _context.Roles
+                        .Include(r => r.RolePermissions)
+                        .AsTracking()
+                    .FirstOrDefaultAsync(filter);
+
+                if (role is null)
+                    return OutputResult<Role>.Fail("Role not found", ErrorCodes.RoleNotFound);
+
+                return OutputResult<Role>.Ok(role);
+            }
+
+            catch (AppException appEx)
+            {
+                throw new PersistenceException("Error fetching role by filter: " + appEx.Message, appEx.ErrorCode);
+            }
+
+            catch (Exception ex)
+            {
+                throw new PersistenceException("Error fetching role by id: " + ex.Message);
+            }
+        }
+
+        public async Task<OutputResult<ICollection<Role>>> GetAllAsync(Expression<Func<Role, bool>> filter)
+        {
+            try
+            {
+                var roles = await _context.Roles
+                    .Where(filter)
+                    .ToListAsync();
+
+                if (roles is not null && roles.Count > 0)
+                    return OutputResult<ICollection<Role>>.Ok(roles);
+
+                else
+                    return OutputResult<ICollection<Role>>.Fail("Roles not found", ErrorCodes.RoleNotFound);
+            }
+
+            catch (AppException appEx)
+            {
+                throw new PersistenceException("Error fetching all roles: " + appEx.Message, appEx.ErrorCode);
+            }
+
+            catch (Exception ex)
+            {
+                throw new PersistenceException("Error fetching all roles: " + ex.Message);
+            }
         }
     }
 }

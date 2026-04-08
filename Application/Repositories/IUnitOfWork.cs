@@ -7,6 +7,7 @@ namespace Application.Repositories
         IUserRepository Users { get; }
         IRoleRepository Roles { get; }
         IPermissionRepository Permissions { get; }
+        IRolePermissionsRepository RolePermissions { get; }
         IRefreshTokenRepository RefreshTokens { get; }
 
         Task<OutputResult<bool>> CommitAsync();

@@ -59,6 +59,16 @@ namespace Domain.Entities
                 UserRoles.Remove(userRole);
         }
 
+        public void AddRole(ID roleId)
+        {
+            if (UserRoles.Any(x => x.RoleId == roleId))
+                throw new DomainException("User already has this role", ErrorCodes.RoleAlreadyExists);
+
+            var userRole = new UserRole(ID.New(), this.Id, roleId);
+
+            UserRoles.Add(userRole);
+        }
+
         public void RegisterSuccessfulLogin() => SecurityProfile.RegisterSuccessfulLogin();
         public void RegisterFailedLogin() => SecurityProfile.RegisterFailedLogin();
         public bool IsLocked() => SecurityProfile.IsLocked();

@@ -9,7 +9,17 @@ namespace Application.Repositories
     {
         Task<OutputResult<ICollection<User>>> GetAllAsync();
 
+        Task<OutputResult<ICollection<ID>>> GetUserIdsByRoleIdAsync(ID roleId);
+
         Task<OutputResult<User>> GetAsync(Expression<Func<User, bool>> filter);
+
+        Task<OutputResult<User>> GetUserWithRolesAsync(ID userId);
+
+        Task<OutputResult<User>> GetUserWithRolesForRemoveAsync(ID userId);
+
+        Task<OutputResult<ICollection<string>>> GetUserPermissionsAsync(ID userId);
+
+        Task<OutputResult<ICollection<ID>>> GetUserRoleIdsAsync(ID userId);
 
         Task<OutputResult<User>> AddAsync(User user);
 
