@@ -1,5 +1,6 @@
 ﻿using Shared;
 using Domain.ValueObjects;
+using System.Runtime.Serialization;
 
 namespace Domain.Entities
 {
@@ -8,6 +9,8 @@ namespace Domain.Entities
         public ID Id { get; private set; }
         public Username Username { get; private set; }
         public PasswordHash PasswordHash { get; private set; }
+        public Email Email { get; private set; }
+        public bool IsEmailVerified { get; private set; }
         public DateTime CreatedAt { get; private set; }
 
         public UserSecurityProfile SecurityProfile { get; private set; }
@@ -15,18 +18,25 @@ namespace Domain.Entities
         public ICollection<UserRole> UserRoles { get; private set; } = new List<UserRole>();
         public ICollection<RefreshToken> RefreshTokens { get; private set; } = new List<RefreshToken>();
 
-        private User(ID id, Username username, PasswordHash passwordHash, DateTime createdAt)
+        private User(ID id, Username username, PasswordHash passwordHash, Email email, bool isEmailVerified, DateTime createdAt)
         {
             Id = id;
             Username = username;
             PasswordHash = passwordHash;
+            Email = email;
+            IsEmailVerified = isEmailVerified;
             CreatedAt = createdAt;
 
             SecurityProfile = new UserSecurityProfile(Id);
         }
 
-        public static User Create(ID id, Username username, PasswordHash passwordHash, DateTime createdAt)
-            => new User(id, username, passwordHash, createdAt);
+        public static User Create(ID id, Username username, PasswordHash passwordHash, Email email, bool isEmailVerified, DateTime createdAt)
+            => new User(id, username, passwordHash, email, isEmailVerified, createdAt);
+
+        public void SetEmailVerified(bool isEmailVerified)
+        {
+            IsEmailVerified = isEmailVerified;
+        }
 
         public bool IsOwnedBy(ID userId) => Id == userId;
 
@@ -36,8 +46,8 @@ namespace Domain.Entities
             if (role is null)
                 throw new DomainException("Role cannot be null.", ErrorCodes.InvalidInput);
 
-            if (role.RoleLevel >= currentUserRoleLevel)
-                throw new DomainException("Cannot assign role equal or higher than your own.", ErrorCodes.Forbidden);
+            if (role.RoleLevel > currentUserRoleLevel)
+                throw new DomainException("Cannot assign role higher than your own.", ErrorCodes.Forbidden);
 
             if (UserRoles.Any(x => x.RoleId == role.Id))
                 return; // already assigned

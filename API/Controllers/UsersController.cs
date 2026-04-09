@@ -19,23 +19,22 @@ namespace API.Controllers
             _mediator = mediator;
         }
 
-        [HttpPost("CreateUser")]
-        [Authorize(Policy = Permissions.Users_Create)]
-        public async Task<IActionResult> CreateUser([FromBody] CreateUserDto dto)
+        [HttpPost]
+        public async Task<IActionResult> Register([FromBody] RegisterDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.UserName) ||
                 string.IsNullOrWhiteSpace(dto.Password) ||
-                string.IsNullOrWhiteSpace(dto.RoleId))
+                string.IsNullOrWhiteSpace(dto.Email))
                 return BadRequest("Please Check your input Request");
 
-            var command = new CreateUserCommand(dto.UserName, dto.Password, dto.RoleId);
+            var command = new RegisterUserCommand(dto.UserName, dto.Password, dto.Email);
 
             var result = await _mediator.Send(command);
 
             return result.ToActionResult();
         }
 
-        [HttpGet("All")]
+        [HttpGet]
         [Authorize(Policy = Permissions.Users_Read_All)]
         public async Task<IActionResult> GetAll()
         {

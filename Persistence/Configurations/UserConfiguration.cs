@@ -32,6 +32,17 @@ namespace Persistence.Configurations
                         value => new PasswordHash(value))
                    .IsRequired();
 
+            builder.Property(u => u.Email)
+                   .HasConversion(
+                        u => u.Value,
+                        value => new Email(value))
+                   .HasMaxLength(255)
+                   .IsRequired(false);
+
+            builder.Property(u => u.IsEmailVerified)
+                   .HasDefaultValue(false)
+                   .IsRequired();
+
             builder.Property(u => u.CreatedAt)
                    .IsRequired();
 
@@ -42,6 +53,10 @@ namespace Persistence.Configurations
             builder.HasMany(u => u.UserRoles)
                    .WithOne(ur => ur.User)
                    .HasForeignKey(ur => ur.UserId);
+
+            builder.HasIndex(u => u.Email)
+                   .IsUnique()
+                   .HasFilter("[Email] IS NOT NULL");
         }
     }
 }
