@@ -5,13 +5,13 @@ using Application.Repositories;
 
 namespace Application.UseCases.Users
 {
-    public sealed class GetAllUsersQueryHandler
+    public sealed class GetAllUsersHandler
         : BaseHandler<GetAllUsersQuery, ICollection<UsersDto>>,
           IRequestHandler<GetAllUsersQuery, OutputResult<ICollection<UsersDto>>>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public GetAllUsersQueryHandler(IUnitOfWork unitOfWork)
+        public GetAllUsersHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
         }

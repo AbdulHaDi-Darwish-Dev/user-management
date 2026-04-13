@@ -5,13 +5,13 @@ using Application.Repositories;
 
 namespace Application.UseCases.Permission
 {
-    public sealed class GetPermissionsQueryHandler
+    public sealed class GetPermissionsHandler
         : BaseHandler<GetPermissionsQuery, ICollection<PermissionDto>>,
           IRequestHandler<GetPermissionsQuery, OutputResult<ICollection<PermissionDto>>>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public GetPermissionsQueryHandler(IUnitOfWork unitOfWork)
+        public GetPermissionsHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
         }

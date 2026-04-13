@@ -36,9 +36,11 @@ public class OtpService : IOtpService
         var rateKey = $"EmailVerify:Rate:{email}";
 
         if (await _cache.ExistsAsync(rateKey))
-            throw new InfrastructureException("Too many requests", ErrorCodes.TooManyRequests);
+            throw new InfrastructureException(
+                "You’ve requested too many codes. Please wait 2 minutes before trying again.",
+                ErrorCodes.TooManyRequests);
 
-        await _cache.SetAsync(rateKey, true, TimeSpan.FromMinutes(1));
+        await _cache.SetAsync(rateKey, true, TimeSpan.FromMinutes(2));
 
         var key = $"EmailVerify:Otp:{email}";
 
@@ -74,9 +76,11 @@ public class OtpService : IOtpService
         var rateKey = $"EmailVerify:Rate:{user.Id.Value}";
 
         if (await _cache.ExistsAsync(rateKey))
-            throw new InfrastructureException("Too many requests", ErrorCodes.TooManyRequests);
+            throw new InfrastructureException(
+                "You’ve requested too many codes. Please wait 2 minutes before trying again.",
+                ErrorCodes.TooManyRequests);
 
-        await _cache.SetAsync(rateKey, true, TimeSpan.FromMinutes(1));
+        await _cache.SetAsync(rateKey, true, TimeSpan.FromMinutes(2));
 
         var token = GenerateToken();
         var hashed = HashToken(token);

@@ -7,7 +7,7 @@ using Application.Common.Interfaces;
 
 namespace Application.UseCases.Users
 {
-    public sealed class RemoveRoleFromUserCommandHandler
+    public sealed class RemoveRoleFromUserHandler
         : BaseHandler<RemoveRoleFromUserCommand, bool>,
           IRequestHandler<RemoveRoleFromUserCommand, OutputResult<bool>>
     {
@@ -15,7 +15,7 @@ namespace Application.UseCases.Users
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentUser _currentUser;
 
-        public RemoveRoleFromUserCommandHandler(
+        public RemoveRoleFromUserHandler(
             ICacheService cache,
             IUnitOfWork unitOfWork,
             ICurrentUser currentUser)

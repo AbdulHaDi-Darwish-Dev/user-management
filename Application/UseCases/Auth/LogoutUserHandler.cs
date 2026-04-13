@@ -6,14 +6,14 @@ using Application.Services.Security;
 
 namespace Application.UseCases.Auth
 {
-    public sealed class LogoutUserCommandHandler
+    public sealed class LogoutUserHandler
         : BaseHandler<LogoutUserCommand, bool>,
           IRequestHandler<LogoutUserCommand, OutputResult<bool>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly ITokenHasher _hasher;
 
-        public LogoutUserCommandHandler(IUnitOfWork unitOfWork, ITokenHasher hasher)
+        public LogoutUserHandler(IUnitOfWork unitOfWork, ITokenHasher hasher)
         {
             _unitOfWork = unitOfWork;
             _hasher = hasher;

@@ -10,7 +10,7 @@ using Application.Common.Interfaces;
 
 namespace Application.UseCases.Auth
 {
-    public sealed class RefreshTokenCommandHandler
+    public sealed class RefreshTokenHandler
         : BaseHandler<RefreshTokenCommand, RefreshTokenDto>,
           IRequestHandler<RefreshTokenCommand, OutputResult<RefreshTokenDto>>
     {
@@ -19,7 +19,7 @@ namespace Application.UseCases.Auth
         private readonly ITokenHasher _hasher;
         private readonly IJwtTokenService _jwtService;
 
-        public RefreshTokenCommandHandler(
+        public RefreshTokenHandler(
             ICacheService cache,
             IUnitOfWork unitOfWork,
             ITokenHasher hasher,

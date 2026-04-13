@@ -8,7 +8,7 @@ using Application.Common.Interfaces;
 
 namespace Application.UseCases.Users
 {
-    public sealed class GetUserQueryHandler
+    public sealed class GetUserHandler
         : BaseHandler<GetUserQuery, UserDto>,
           IRequestHandler<GetUserQuery, OutputResult<UserDto>>
     {
@@ -16,7 +16,7 @@ namespace Application.UseCases.Users
         private readonly ICurrentUser _currentUser;
         private readonly IPermissionService _permissionService;
 
-        public GetUserQueryHandler(
+        public GetUserHandler(
             IUnitOfWork unitOfWork,
             ICurrentUser currentUser,
             IPermissionService permissionService)

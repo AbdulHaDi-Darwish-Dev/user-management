@@ -46,7 +46,8 @@ namespace API.Controllers
         [HttpGet("verify-email/token")]
         public async Task<IActionResult> VerifyEmailByToken([FromQuery] string token)
         {
-            var result = await _mediator.Send(new VerifyEmailByTokenCommand(token));
+            var result = await _mediator.Send(
+                new VerifyEmailByTokenCommand(token));
 
             return result.ToActionResult();
         }
@@ -54,7 +55,26 @@ namespace API.Controllers
         [HttpPost("verify-email/otp")]
         public async Task<IActionResult> VerifyEmailByOtp([FromBody] VerifyEmailOtpDto dto)
         {
-            var result = await _mediator.Send(new VerifyEmailByOtpCommand(dto.Email, dto.Code));
+            var result = await _mediator.Send(
+                new VerifyEmailByOtpCommand(dto.Email, dto.Code));
+
+            return result.ToActionResult();
+        }
+
+        [HttpPost("resend-verification/token")]
+        public async Task<IActionResult> ResendVerificationByToken([FromBody] ResendEmailDto dto)
+        {
+            var result = await _mediator.Send(
+                new ResendEmailVerificationCommand(dto.Email, ResendType.Token));
+
+            return result.ToActionResult();
+        }
+
+        [HttpPost("resend-verification/otp")]
+        public async Task<IActionResult> ResendVerificationByOtp([FromBody] ResendEmailDto dto)
+        {
+            var result = await _mediator.Send(
+                new ResendEmailVerificationCommand(dto.Email, ResendType.Otp));
 
             return result.ToActionResult();
         }

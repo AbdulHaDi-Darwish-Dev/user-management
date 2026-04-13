@@ -36,7 +36,7 @@ namespace Infrastructure
             // MediatR
             services.AddMediatR(cfg =>
             {
-                cfg.RegisterServicesFromAssemblies(typeof(GetUserQueryHandler).Assembly);
+                cfg.RegisterServicesFromAssemblies(typeof(GetUserHandler).Assembly);
             });
 
             // Redis Connection

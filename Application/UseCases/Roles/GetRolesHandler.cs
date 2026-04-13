@@ -5,13 +5,13 @@ using Application.Repositories;
 
 namespace Application.UseCases.Roles
 {
-    public sealed class GetRolesQueryHandler
+    public sealed class GetRolesHandler
         : BaseHandler<GetPermissionsQuery, ICollection<RoleDto>>,
           IRequestHandler<GetPermissionsQuery, OutputResult<ICollection<RoleDto>>>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public GetRolesQueryHandler(IUnitOfWork unitOfWork)
+        public GetRolesHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
         }

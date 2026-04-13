@@ -11,7 +11,7 @@ using Application.Common.Interfaces;
 
 namespace Application.UseCases.Auth
 {
-    public sealed class LoginUserCommandHandler
+    public sealed class LoginUserHandler
         : BaseHandler<LoginUserCommand, LoginResponseDto>,
           IRequestHandler<LoginUserCommand, OutputResult<LoginResponseDto>>
     {
@@ -22,7 +22,7 @@ namespace Application.UseCases.Auth
         private readonly IJwtTokenService _jwtService;
         private readonly IPasswordHasher _passwordHasher;
 
-        public LoginUserCommandHandler(
+        public LoginUserHandler(
             ICacheService cache,
             IUnitOfWork unitOfWork,
             IOtpService otpService,

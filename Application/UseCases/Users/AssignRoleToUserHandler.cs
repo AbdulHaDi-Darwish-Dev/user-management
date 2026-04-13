@@ -6,7 +6,7 @@ using Application.Common.Interfaces;
 
 namespace Application.UseCases.Users
 {
-    public sealed class AssignRoleToUserCommandHandler
+    public sealed class AssignRoleToUserHandler
         : BaseHandler<AssignRoleToUserCommand, bool>,
           IRequestHandler<AssignRoleToUserCommand, OutputResult<bool>>
     {
@@ -14,7 +14,7 @@ namespace Application.UseCases.Users
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentUser _currentUser;
 
-        public AssignRoleToUserCommandHandler(
+        public AssignRoleToUserHandler(
             ICacheService cache,
             IUnitOfWork unitOfWork,
             ICurrentUser currentUser)
