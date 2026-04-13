@@ -2,9 +2,9 @@
 using MediatR;
 using System.Data;
 using Domain.Entities;
-using System.Text.Json;
 using Application.DTOs;
 using Domain.ValueObjects;
+using Application.Services;
 using Application.Repositories;
 using Application.Services.Security;
 using Application.Common.Interfaces;
@@ -17,70 +17,82 @@ namespace Application.UseCases.Auth
     {
         private readonly ICacheService _cache;
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IPasswordHasher _passwordHasher;
+        private readonly IOtpService _otpService;
         private readonly ITokenHasher _tokenHasher;
         private readonly IJwtTokenService _jwtService;
+        private readonly IPasswordHasher _passwordHasher;
 
         public LoginUserCommandHandler(
             ICacheService cache,
             IUnitOfWork unitOfWork,
-            IPasswordHasher passwordHasher,
+            IOtpService otpService,
             ITokenHasher tokenHasher,
-            IJwtTokenService jwtService)
+            IJwtTokenService jwtService,
+            IPasswordHasher passwordHasher)
         {
             _cache = cache;
             _unitOfWork = unitOfWork;
             _passwordHasher = passwordHasher;
             _tokenHasher = tokenHasher;
             _jwtService = jwtService;
+            _otpService = otpService;
         }
 
         public async Task<OutputResult<LoginResponseDto>> Handle(LoginUserCommand request, CancellationToken cancellationToken)
         {
             return await HandleWithErrorHandlingAsync(request, async c =>
             {
-                // 1️⃣ تحقق المستخدم وكلمة السر
-                var username = new Username(c.Username);
+                User? user = null;
 
-                var userResult = await _unitOfWork.Users.GetAsync(u => u.Username == username);
-                if (!userResult.Success || !_passwordHasher.Verify(c.Password, userResult.Result.PasswordHash.Value))
+                // 1️⃣ تحديد Email أو Username
+                try
+                {
+                    var email = new Email(c.Identifier);
+                    var result = await _unitOfWork.Users.GetAsync(u => u.Email == email);
+                    user = result.Result;
+                }
+                catch
+                {
+                    var username = new Username(c.Identifier);
+                    var result = await _unitOfWork.Users.GetAsync(u => u.Username == username);
+                    user = result.Result;
+                }
+
+                // 2️⃣ تحقق من المستخدم والباسورد
+                if (user is null || !_passwordHasher.Verify(c.Password, user.PasswordHash.Value))
                     return OutputResult<LoginResponseDto>.Fail("Invalid credentials", ErrorCodes.Unauthorized);
 
-                var user = userResult.Result;
+                // 🔥 3️⃣ تحقق من تفعيل الإيميل
+                if (!user.IsEmailVerified)
+                {
+                    await _otpService.GenerateAndSendEmailVerificationOtpAsync(user);
 
-                // 2️⃣ الحصول على كل Role IDs للمستخدم
+                    return OutputResult<LoginResponseDto>.Ok(new LoginResponseDto
+                    {
+                        RequiresVerification = true,
+                        Message = "Email not verified. Verification code sent."
+                    });
+                }
+
+                // 4️⃣ الحصول على Role IDs
                 var roleIds = user.UserRoles.Select(ur => ur.Role.Id.Value).ToList();
 
-                // 3️⃣ توليد مفتاح الكاش الديناميكي مع Version لكل Role
+                // 5️⃣ Cache Key
                 var cacheKey = await _cache.BuildUserPermissionsKeyAsync(user.Id.Value, roleIds);
 
-                // 4️⃣ حاول الحصول على الصلاحيات من الكاش أولاً
-                var cachedPermissions = await _cache.GetAsync<object>(cacheKey);
-                string[] permissions;
-                if (cachedPermissions != null)
-                {
-                    permissions = ((JsonElement)cachedPermissions).GetProperty("Permissions")
-                                 .EnumerateArray()
-                                 .Select(x => x.GetString()!)
-                                 .ToArray();
-                }
-                else
-                {
-                    // إذا لم تكن موجودة بالكاش، استخرجها من قاعدة البيانات
-                    permissions = user.UserRoles
-                        .SelectMany(ur => ur.Role.RolePermissions)
-                        .Select(rp => rp.Permission.PermissionName.Value)
-                        .Distinct()
-                        .ToArray();
+                // 6️⃣ تحديث الصلاحيات في الكاش
+                var permissions = user.UserRoles
+                     .SelectMany(ur => ur.Role.RolePermissions)
+                     .Select(rp => rp.Permission.PermissionName.Value)
+                     .Distinct()
+                     .ToArray();
 
-                    // خزّنها في الكاش مع صلاحية انتهاء
-                    await _cache.SetAsync(cacheKey, new { Permissions = permissions }, TimeSpan.FromHours(1));
-                }
+                await _cache.SetAsync(cacheKey, new { Permissions = permissions }, TimeSpan.FromHours(1));
 
-                // 5️⃣ تحديد أعلى RoleLevel للمستخدم
+                // 7️⃣ أعلى RoleLevel
                 var roleLevel = user.UserRoles.Select(ur => ur.Role.RoleLevel.Value).Max();
 
-                // 6️⃣ إنشاء Access Token و Refresh Token
+                // 8️⃣ Tokens
                 var tokenRequest = new TokenRequest(user.Id.Value, roleLevel);
 
                 var accessToken = _jwtService.GenerateAccessToken(tokenRequest);
@@ -97,10 +109,11 @@ namespace Application.UseCases.Auth
                 await _unitOfWork.RefreshTokens.AddAsync(refreshToken);
                 await _unitOfWork.CommitAsync();
 
-                // 7️⃣ بناء DTO للإرجاع
-                var dto = new LoginResponseDto(accessToken, refreshTokenValue);
-
-                return OutputResult<LoginResponseDto>.Ok(dto);
+                return OutputResult<LoginResponseDto>.Ok(new LoginResponseDto
+                {
+                    AccessToken = accessToken,
+                    RefreshToken = refreshTokenValue
+                });
             });
         }
     }

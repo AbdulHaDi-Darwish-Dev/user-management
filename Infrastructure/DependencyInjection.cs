@@ -1,13 +1,15 @@
-﻿using StackExchange.Redis;
+﻿using Resend;
+using StackExchange.Redis;
+using Application.Services;
+using Infrastructure.Email;
 using Infrastructure.Services;
 using Application.UseCases.Users;
-using Application.Services.Security;
 using Application.Common.Interfaces;
+using Application.Services.Security;
 using Infrastructure.Services.Security;
 using Infrastructure.Authentication.Jwt;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Application.Services;
 
 namespace Infrastructure
 {
@@ -59,6 +61,19 @@ namespace Infrastructure
 
                 return ConnectionMultiplexer.Connect(options);
             });
+
+            services.AddScoped<IOtpService, OtpService>();
+            services.AddScoped<IEmailService, ResendEmailService>();
+
+            services.AddOptions();
+            services.AddHttpClient<ResendClient>();
+            services.Configure<ResendClientOptions>(o =>
+            {
+                o.ApiToken = config["Resend:ApiKey"]!;
+            });
+            services.AddTransient<IResend, ResendClient>();
+            services.Configure<ResendOptions>(config.GetSection("Resend"));
+
 
             return services;
         }

@@ -4,6 +4,8 @@
     {
         // Common & Shared
         public const string Conflict = "CONFLICT";
+        public const string NotFound = "NOT_FOUND";
+        public const string TooManyRequests = "TOO_MANY_REQUESTS";
 
         // 🔐 Authentication
         public const string InvalidCredentials = "AUTH_INVALID_CREDENTIALS";

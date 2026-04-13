@@ -57,4 +57,4 @@ namespace Infrastructure.Services
             return Convert.ToBase64String(randomBytes);
         }
     }
-}   
+}

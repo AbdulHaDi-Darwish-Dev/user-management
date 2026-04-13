@@ -11,8 +11,8 @@ using Application.Common.Interfaces;
 namespace Application.UseCases.Auth
 {
     public sealed class RefreshTokenCommandHandler
-        : BaseHandler<RefreshTokenCommand, LoginResponseDto>,
-          IRequestHandler<RefreshTokenCommand, OutputResult<LoginResponseDto>>
+        : BaseHandler<RefreshTokenCommand, RefreshTokenDto>,
+          IRequestHandler<RefreshTokenCommand, OutputResult<RefreshTokenDto>>
     {
         private readonly ICacheService _cache;
         private readonly IUnitOfWork _unitOfWork;
@@ -31,7 +31,7 @@ namespace Application.UseCases.Auth
             _jwtService = jwtService;
         }
 
-        public async Task<OutputResult<LoginResponseDto>> Handle(RefreshTokenCommand request, CancellationToken cancellationToken)
+        public async Task<OutputResult<RefreshTokenDto>> Handle(RefreshTokenCommand request, CancellationToken cancellationToken)
         {
             return await HandleWithErrorHandlingAsync(request, async c =>
             {
@@ -43,7 +43,7 @@ namespace Application.UseCases.Auth
                     .GetAsync(t => t.Token == token);
 
                 if (!storedTokenResult.Success)
-                    return OutputResult<LoginResponseDto>.Fail(
+                    return OutputResult<RefreshTokenDto>.Fail(
                         "Invalid refresh token",
                         ErrorCodes.InvalidToken
                     );
@@ -52,13 +52,13 @@ namespace Application.UseCases.Auth
 
                 // تحقق من الصلاحية
                 if (storedToken.IsRevoked)
-                    return OutputResult<LoginResponseDto>.Fail(
+                    return OutputResult<RefreshTokenDto>.Fail(
                         "Refresh token revoked",
                         ErrorCodes.InvalidToken
                     );
 
                 if (storedToken.ExpiresAt < DateTime.UtcNow)
-                    return OutputResult<LoginResponseDto>.Fail(
+                    return OutputResult<RefreshTokenDto>.Fail(
                         "Refresh token expired",
                         ErrorCodes.RefreshTokenExpired
                     );
@@ -119,8 +119,8 @@ namespace Application.UseCases.Auth
                 await _unitOfWork.CommitAsync();
 
                 // 7️⃣ إرجاع النتيجة
-                return OutputResult<LoginResponseDto>.Ok(
-                    new LoginResponseDto(accessToken, newRefreshTokenValue)
+                return OutputResult<RefreshTokenDto>.Ok(
+                    new RefreshTokenDto(accessToken, newRefreshTokenValue)
                 );
             });
         }

@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using API.Common;
+using Application.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using Application.UseCases.Auth;
 using Microsoft.AspNetCore.Authorization;
@@ -38,6 +39,22 @@ namespace API.Controllers
         public async Task<IActionResult> Logout([FromBody] LogoutUserCommand command)
         {
             var result = await _mediator.Send(command);
+
+            return result.ToActionResult();
+        }
+
+        [HttpGet("verify-email/token")]
+        public async Task<IActionResult> VerifyEmailByToken([FromQuery] string token)
+        {
+            var result = await _mediator.Send(new VerifyEmailByTokenCommand(token));
+
+            return result.ToActionResult();
+        }
+
+        [HttpPost("verify-email/otp")]
+        public async Task<IActionResult> VerifyEmailByOtp([FromBody] VerifyEmailOtpDto dto)
+        {
+            var result = await _mediator.Send(new VerifyEmailByOtpCommand(dto.Email, dto.Code));
 
             return result.ToActionResult();
         }

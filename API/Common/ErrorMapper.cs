@@ -10,6 +10,8 @@ namespace API.Common
             {
                 // Common & Shared
                 ErrorCodes.Conflict => StatusCodes.Status409Conflict,
+                ErrorCodes.NotFound => StatusCodes.Status404NotFound,
+                ErrorCodes.TooManyRequests => StatusCodes.Status429TooManyRequests,
 
                 // 🔐 Authentication
                 ErrorCodes.InvalidCredentials => StatusCodes.Status401Unauthorized,

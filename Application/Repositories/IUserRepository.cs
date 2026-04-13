@@ -9,6 +9,8 @@ namespace Application.Repositories
     {
         Task<OutputResult<ICollection<User>>> GetAllAsync();
 
+        Task<OutputResult<User>> GetUserForVerificationEmailAsync(Expression<Func<User, bool>> filter);
+
         Task<OutputResult<ICollection<ID>>> GetUserIdsByRoleIdAsync(ID roleId);
 
         Task<OutputResult<User>> GetAsync(Expression<Func<User, bool>> filter);

@@ -1,4 +1,11 @@
 ﻿namespace Application.DTOs
 {
-    public record LoginResponseDto(string AccessToken, string RefreshToken);
+    public sealed class LoginResponseDto
+    {
+        public bool RequiresVerification { get; set; }
+        public string? Message { get; set; }
+
+        public string? AccessToken { get; set; }
+        public string? RefreshToken { get; set; }
+    }
 }

@@ -1,6 +1,5 @@
 ﻿using Shared;
 using Domain.ValueObjects;
-using System.Runtime.Serialization;
 
 namespace Domain.Entities
 {
@@ -33,9 +32,9 @@ namespace Domain.Entities
         public static User Create(ID id, Username username, PasswordHash passwordHash, Email email, bool isEmailVerified, DateTime createdAt)
             => new User(id, username, passwordHash, email, isEmailVerified, createdAt);
 
-        public void SetEmailVerified(bool isEmailVerified)
+        public void VerifyEmail()
         {
-            IsEmailVerified = isEmailVerified;
+            IsEmailVerified = true;
         }
 
         public bool IsOwnedBy(ID userId) => Id == userId;
