@@ -59,7 +59,7 @@ namespace Application.UseCases.Users
                 // 3. Assign
                 foreach (var role in roles)
                 {
-                    if (currentUserRoleLevel < role.RoleLevel.Value)
+                    if (currentUserRoleLevel <= role.RoleLevel.Value)
                         return OutputResult<bool>.Fail(
                             "You cannot assign a higher role than yours",
                             ErrorCodes.Forbidden);

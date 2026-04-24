@@ -13,7 +13,8 @@ namespace API.Common
                 ErrorCodes.NotFound => StatusCodes.Status404NotFound,
                 ErrorCodes.TooManyRequests => StatusCodes.Status429TooManyRequests,
 
-                // 🔐 Authentication
+                // 🔐 Authentication & Email Verification
+                ErrorCodes.InvalidTokenVerification => StatusCodes.Status400BadRequest,
                 ErrorCodes.InvalidCredentials => StatusCodes.Status401Unauthorized,
                 ErrorCodes.Unauthorized => StatusCodes.Status401Unauthorized,
                 ErrorCodes.AccessTokenExpired => StatusCodes.Status401Unauthorized,

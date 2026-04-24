@@ -7,7 +7,8 @@
         public const string NotFound = "NOT_FOUND";
         public const string TooManyRequests = "TOO_MANY_REQUESTS";
 
-        // 🔐 Authentication
+        // 🔐 Authentication & Email Verification
+        public const string InvalidTokenVerification = "TOKEN_VERIFICATION_INVALID";
         public const string InvalidCredentials = "AUTH_INVALID_CREDENTIALS";
         public const string Unauthorized = "AUTH_UNAUTHORIZED";
         public const string AccessTokenExpired = "AUTH_ACCESS_TOKEN_EXPIRED";
