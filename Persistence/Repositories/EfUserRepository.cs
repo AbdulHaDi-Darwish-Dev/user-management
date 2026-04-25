@@ -273,5 +273,8 @@ namespace Persistence.Repositories
                 throw new PersistenceException($"Failed to retrieve user {ex.Message}");
             }
         }
+
+        public async Task<OutputResult<User>> GetUserForChangePasswordAsync(Expression<Func<User, bool>> filter)
+            => await GetUserForResetPasswordAsync(filter);
     }
 }

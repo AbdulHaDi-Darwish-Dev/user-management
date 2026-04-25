@@ -1,10 +1,11 @@
-﻿using MediatR;
-using API.Common;
-using Application.DTOs;
-using Microsoft.AspNetCore.Mvc;
+﻿using API.Common;
+using API.Extensions;
 using Application.Authorization;
+using Application.DTOs;
 using Application.UseCases.Users;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
@@ -147,10 +148,7 @@ namespace API.Controllers
                string.IsNullOrWhiteSpace(dto.NewPassword))
                 return BadRequest();
 
-            var command = new ResetPasswordByOtpCommand(
-                dto.Email,
-                dto.Otp,
-                dto.NewPassword);
+            var command = new ResetPasswordByOtpCommand(dto.Email, dto.Otp, dto.NewPassword);
 
             var result = await _mediator.Send(command);
 
@@ -164,9 +162,22 @@ namespace API.Controllers
                string.IsNullOrWhiteSpace(dto.NewPassword))
                 return BadRequest();
 
-            var command = new ResetPasswordByTokenCommand(
-                dto.Token,
-                dto.NewPassword);
+            var command = new ResetPasswordByTokenCommand(dto.Token, dto.NewPassword);
+
+            var result = await _mediator.Send(command);
+
+            return result.ToActionResult();
+        }
+
+        [HttpPost("change-password")]
+        [Authorize]
+        public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.CurrentPassword) ||
+                string.IsNullOrWhiteSpace(dto.NewPassword))
+                return BadRequest();
+
+            var command = new ChangePasswordCommand(dto.CurrentPassword, dto.NewPassword);
 
             var result = await _mediator.Send(command);
 

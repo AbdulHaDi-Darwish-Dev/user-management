@@ -30,6 +30,7 @@ namespace API.Common
                 ErrorCodes.UsernameAlreadyExists => StatusCodes.Status409Conflict,
                 ErrorCodes.EmailAlreadyExists => StatusCodes.Status409Conflict,
                 ErrorCodes.UserInactive => StatusCodes.Status403Forbidden,
+                ErrorCodes.InvalidPassword => StatusCodes.Status400BadRequest,
 
                 // 🔑 Roles
                 ErrorCodes.RoleNotFound => StatusCodes.Status404NotFound,
