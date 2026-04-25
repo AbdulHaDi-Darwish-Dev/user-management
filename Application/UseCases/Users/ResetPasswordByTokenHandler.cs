@@ -1,0 +1,74 @@
+﻿using Shared;
+using MediatR;
+using Domain.ValueObjects;
+using Application.Repositories;
+using Application.Services.Security;
+using Application.Services;
+
+namespace Application.UseCases.Users
+{
+    public class ResetPasswordByTokenHandler
+     : BaseHandler<ResetPasswordByTokenCommand, bool>,
+       IRequestHandler<ResetPasswordByTokenCommand, OutputResult<bool>>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly ISecurityCodeService _otpService;
+        private readonly IPasswordHasher _passwordHasher;
+
+        public ResetPasswordByTokenHandler(
+            IUnitOfWork unitOfWork,
+            ISecurityCodeService otpService,
+            IPasswordHasher passwordHasher)
+        {
+            _unitOfWork = unitOfWork;
+            _otpService = otpService;
+            _passwordHasher = passwordHasher;
+        }
+
+        public async Task<OutputResult<bool>> Handle(
+            ResetPasswordByTokenCommand request,
+            CancellationToken cancellationToken)
+        {
+            return await HandleWithErrorHandlingAsync(request, async _ =>
+            {
+                // 1️⃣ تحقق من التوكن أولاً (Security gate)
+                var tokenResult = await _otpService.VerifyTokenAsync(request.Token);
+
+                if (!tokenResult.IsValid || tokenResult.UserId is null)
+                    return OutputResult<bool>.Fail("Invalid or expired token", ErrorCodes.InvalidToken);
+
+                // 2️⃣ جلب المستخدم مباشرة من الـ UserId (بدون email)
+                var userResult = await _unitOfWork.Users
+                    .GetUserForResetPasswordAsync(u => u.Id == tokenResult.UserId);
+
+                if (!userResult.Success || userResult.Result == null)
+                    return OutputResult<bool>.Fail("User not found", ErrorCodes.UserNotFound);
+
+                var user = userResult.Result;
+
+                // 3️⃣ تغيير كلمة المرور
+                var passwordHash = new PasswordHash(
+                    _passwordHasher.Hash(request.NewPassword));
+
+                user.ChangePassword(passwordHash);
+
+                // 4️⃣ revoke كل الجلسات (security critical)
+                var refreshTokensResult = await _unitOfWork.RefreshTokens
+                    .GetActiveTokensAsync(r => r.UserId == user.Id && !r.IsRevoked);
+
+                if (refreshTokensResult.Success && refreshTokensResult.Result != null)
+                {
+                    foreach (var token in refreshTokensResult.Result)
+                    {
+                        token.Revoke();
+                    }
+                }
+
+                // 5️⃣ commit
+                await _unitOfWork.CommitAsync();
+
+                return OutputResult<bool>.Ok(true);
+            });
+        }
+    }
+}

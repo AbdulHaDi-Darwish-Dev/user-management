@@ -9,7 +9,7 @@ using Microsoft.Extensions.Options;
 using System.Security.Cryptography;
 using Application.Common.Interfaces;
 
-public class OtpService : IOtpService
+public class OtpService : ISecurityCodeService
 {
     private readonly ICacheService _cache;
     private readonly ResendOptions _options;
@@ -37,7 +37,7 @@ public class OtpService : IOtpService
 
         if (await _cache.ExistsAsync(rateKey))
             throw new InfrastructureException(
-                "You’ve requested too many codes. Please wait 2 minutes before trying again.",
+                "You’ve requested too many codes.",
                 ErrorCodes.TooManyRequests);
 
         await _cache.SetAsync(rateKey, true, TimeSpan.FromMinutes(2));
@@ -77,7 +77,7 @@ public class OtpService : IOtpService
 
         if (await _cache.ExistsAsync(rateKey))
             throw new InfrastructureException(
-                "You’ve requested too many codes. Please wait 2 minutes before trying again.",
+                "You’ve requested too many codes.",
                 ErrorCodes.TooManyRequests);
 
         await _cache.SetAsync(rateKey, true, TimeSpan.FromMinutes(2));

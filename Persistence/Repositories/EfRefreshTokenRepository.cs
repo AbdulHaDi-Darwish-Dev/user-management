@@ -32,6 +32,23 @@ namespace Persistence.Repositories
             }
         }
 
+        public async Task<OutputResult<ICollection<RefreshToken>>> GetActiveTokensAsync(Expression<Func<RefreshToken, bool>> filter)
+        {
+            try
+            {
+                var refreshTokens = await _context.RefreshTokens
+                    .Where(filter)
+                    .AsTracking()
+                    .ToListAsync();
+
+                return OutputResult<ICollection<RefreshToken>>.Ok(refreshTokens);
+            }
+            catch (Exception ex)
+            {
+                throw new PersistenceException($"Failed to get refresh tokens {ex.Message}");
+            }
+        }
+
         public async Task<OutputResult<RefreshToken>> GetAsync(Expression<Func<RefreshToken, bool>> filter)
         {
             try

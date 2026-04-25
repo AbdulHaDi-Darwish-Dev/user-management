@@ -1,0 +1,69 @@
+﻿using Shared;
+using MediatR;
+using Domain.ValueObjects;
+using Application.Services;
+using Application.Repositories;
+using Application.Services.Security;
+
+namespace Application.UseCases.Users
+{
+    public class ResetPasswordByOtpHandler
+    : BaseHandler<ResetPasswordByOtpCommand, bool>,
+      IRequestHandler<ResetPasswordByOtpCommand, OutputResult<bool>>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly ISecurityCodeService _otpService;
+        private readonly IPasswordHasher _passwordHasher;
+
+        public ResetPasswordByOtpHandler(
+            IUnitOfWork unitOfWork,
+            ISecurityCodeService otpService,
+            IPasswordHasher passwordHasher)
+        {
+            _unitOfWork = unitOfWork;
+            _otpService = otpService;
+            _passwordHasher = passwordHasher;
+        }
+
+        public async Task<OutputResult<bool>> Handle(ResetPasswordByOtpCommand request, CancellationToken cancellationToken)
+        {
+            return await HandleWithErrorHandlingAsync(request, async _ =>
+            {
+                var email = new Email(request.Email);
+
+                var isValid = await _otpService.VerifyOtpAsync(email.Value, request.Otp);
+
+                if (!isValid)
+                    return OutputResult<bool>.Fail("Invalid or expired OTP", ErrorCodes.InvalidToken);
+
+                var userResult = await _unitOfWork.Users
+                    .GetUserForResetPasswordAsync(u => u.Email == email);
+
+                if (!userResult.Success || userResult.Result == null)
+                    return OutputResult<bool>.Fail("User not found", ErrorCodes.UserNotFound);
+
+                var user = userResult.Result;
+
+                var passwordHash = new PasswordHash(
+                    _passwordHasher.Hash(request.NewPassword));
+
+                user.ChangePassword(passwordHash);
+
+                var refreshTokensResult = await _unitOfWork.RefreshTokens
+                    .GetActiveTokensAsync(r => r.UserId == user.Id && !r.IsRevoked);
+
+                if (refreshTokensResult.Success && refreshTokensResult.Result != null)
+                {
+                    foreach (var token in refreshTokensResult.Result)
+                    {
+                        token.Revoke();
+                    }
+                }
+
+                await _unitOfWork.CommitAsync();
+
+                return OutputResult<bool>.Ok(true);
+            });
+        }
+    }
+}

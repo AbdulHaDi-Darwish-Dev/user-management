@@ -12,9 +12,9 @@ namespace Application.UseCases.Auth
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        private readonly IOtpService _otpService;
+        private readonly ISecurityCodeService _otpService;
 
-        public VerifyEmailByOtpHandler(IUnitOfWork unitOfWork, IOtpService otpService)
+        public VerifyEmailByOtpHandler(IUnitOfWork unitOfWork, ISecurityCodeService otpService)
         {
             _unitOfWork = unitOfWork;
             _otpService = otpService;
@@ -31,7 +31,7 @@ namespace Application.UseCases.Auth
 
                 var email = new Email(request.Email);
 
-                var user = await _unitOfWork.Users.GetUserForVerificationEmailAsync(u => u.Email == email);
+                var user = await _unitOfWork.Users.GetTrackingWithoutRolesAsync(u => u.Email == email);
 
                 if (!user.Success || user.Result == null)
                     return OutputResult<bool>.Fail("Email not Found", ErrorCodes.NotFound);

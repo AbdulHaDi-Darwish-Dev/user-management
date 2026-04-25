@@ -11,11 +11,11 @@ namespace Application.UseCases.Auth
       IRequestHandler<ResendEmailVerificationCommand, OutputResult<bool>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IOtpService _otpService;
+        private readonly ISecurityCodeService _otpService;
 
         public ResendEmailVerificationHandler(
             IUnitOfWork unitOfWork,
-            IOtpService otpService)
+            ISecurityCodeService otpService)
         {
             _unitOfWork = unitOfWork;
             _otpService = otpService;
@@ -30,7 +30,7 @@ namespace Application.UseCases.Auth
                 var email = new Email(request.Email);
 
                 var user = await _unitOfWork.Users
-                    .GetUserForVerificationEmailAsync(u => u.Email == email);
+                    .GetTrackingWithoutRolesAsync(u => u.Email == email);
 
                 if (!user.Success || user.Result == null)
                     return OutputResult<bool>.Fail("Email not found", ErrorCodes.NotFound);

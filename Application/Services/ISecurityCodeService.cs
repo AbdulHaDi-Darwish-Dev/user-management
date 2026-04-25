@@ -3,7 +3,7 @@ using Domain.ValueObjects;
 
 namespace Application.Services
 {
-    public interface IOtpService
+    public interface ISecurityCodeService
     {
         Task GenerateAndSendEmailVerificationOtpAsync(User user);
         Task GenerateAndSendEmailVerificationUrlAsync(User user);

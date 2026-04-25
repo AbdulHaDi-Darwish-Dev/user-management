@@ -17,7 +17,7 @@ namespace Application.UseCases.Auth
     {
         private readonly ICacheService _cache;
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IOtpService _otpService;
+        private readonly ISecurityCodeService _otpService;
         private readonly ITokenHasher _tokenHasher;
         private readonly IJwtTokenService _jwtService;
         private readonly IPasswordHasher _passwordHasher;
@@ -25,7 +25,7 @@ namespace Application.UseCases.Auth
         public LoginUserHandler(
             ICacheService cache,
             IUnitOfWork unitOfWork,
-            IOtpService otpService,
+            ISecurityCodeService otpService,
             ITokenHasher tokenHasher,
             IJwtTokenService jwtService,
             IPasswordHasher passwordHasher)

@@ -11,9 +11,9 @@ namespace Application.UseCases.Auth
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        private readonly IOtpService _otpService;
+        private readonly ISecurityCodeService _otpService;
 
-        public VerifyEmailByTokenHandler(IUnitOfWork unitOfWork, IOtpService otpService)
+        public VerifyEmailByTokenHandler(IUnitOfWork unitOfWork, ISecurityCodeService otpService)
         {
             _unitOfWork = unitOfWork;
             _otpService = otpService;
@@ -28,7 +28,7 @@ namespace Application.UseCases.Auth
                 if (!isValid)
                     return OutputResult<bool>.Fail("Invalid or expired token", ErrorCodes.InvalidTokenVerification);
 
-                var user = await _unitOfWork.Users.GetUserForVerificationEmailAsync(u => u.Id == userId);
+                var user = await _unitOfWork.Users.GetTrackingWithoutRolesAsync(u => u.Id == userId);
 
                 user.Result.VerifyEmail();
 

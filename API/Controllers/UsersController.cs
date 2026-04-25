@@ -112,5 +112,65 @@ namespace API.Controllers
 
             return result.ToActionResult();
         }
+
+        [HttpPost("forgot-password/otp")]
+        public async Task<IActionResult> RequestPasswordResetByOtp([FromBody] ForgotPasswordDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.Email))
+                return BadRequest();
+
+            var command = new RequestPasswordResetByOtpCommand(dto.Email);
+
+            var result = await _mediator.Send(command);
+
+            return result.ToActionResult();
+        }
+
+        [HttpPost("forgot-password/token")]
+        public async Task<IActionResult> RequestPasswordResetByToken([FromBody] ForgotPasswordDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.Email))
+                return BadRequest();
+
+            var command = new RequestPasswordResetByTokenCommand(dto.Email);
+
+            var result = await _mediator.Send(command);
+
+            return result.ToActionResult();
+        }
+
+        [HttpPost("reset-password/otp")]
+        public async Task<IActionResult> ResetPasswordByOtp([FromBody] ResetPasswordOtpDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.Email) ||
+               string.IsNullOrWhiteSpace(dto.Otp) ||
+               string.IsNullOrWhiteSpace(dto.NewPassword))
+                return BadRequest();
+
+            var command = new ResetPasswordByOtpCommand(
+                dto.Email,
+                dto.Otp,
+                dto.NewPassword);
+
+            var result = await _mediator.Send(command);
+
+            return result.ToActionResult();
+        }
+
+        [HttpPost("reset-password/token")]
+        public async Task<IActionResult> ResetByToken([FromBody] ResetPasswordTokenDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.Token) ||
+               string.IsNullOrWhiteSpace(dto.NewPassword))
+                return BadRequest();
+
+            var command = new ResetPasswordByTokenCommand(
+                dto.Token,
+                dto.NewPassword);
+
+            var result = await _mediator.Send(command);
+
+            return result.ToActionResult();
+        }
     }
 }

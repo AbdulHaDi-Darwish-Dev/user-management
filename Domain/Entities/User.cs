@@ -60,6 +60,17 @@ namespace Domain.Entities
                 );
         }
 
+        public void ChangePassword(PasswordHash newPassword)
+        {
+            PasswordHash = newPassword;
+        }
+
+        public void RefreshTokensRevokeAll()
+        {
+            foreach (var token in RefreshTokens)
+                token.Revoke();
+        }
+
         public void RemoveRole(ID roleId)
         {
             var userRole = UserRoles.FirstOrDefault(x => x.RoleId == roleId);

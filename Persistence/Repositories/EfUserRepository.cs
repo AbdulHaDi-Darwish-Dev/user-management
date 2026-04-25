@@ -213,7 +213,7 @@ namespace Persistence.Repositories
             }
         }
 
-        public async Task<OutputResult<User>> GetUserForVerificationEmailAsync(Expression<Func<User, bool>> filter)
+        public async Task<OutputResult<User>> GetTrackingWithoutRolesAsync(Expression<Func<User, bool>> filter)
         {
             try
             {
@@ -235,6 +235,43 @@ namespace Persistence.Repositories
         public Task<OutputResult<User>> UpdateAsync(User user)
         {
             throw new NotImplementedException();
+        }
+
+        public async Task<OutputResult<User>> GetWithoutRolesAsync(Expression<Func<User, bool>> filter)
+        {
+            try
+            {
+                var user = await _context.Users
+                    .FirstOrDefaultAsync(filter);
+
+                if (user == null)
+                    return OutputResult<User>.Fail("User not found", ErrorCodes.UserNotFound);
+
+                return OutputResult<User>.Ok(user);
+            }
+            catch (Exception ex)
+            {
+                throw new PersistenceException($"Failed to retrieve user {ex.Message}");
+            }
+        }
+
+        public async Task<OutputResult<User>> GetUserForResetPasswordAsync(Expression<Func<User, bool>> filter)
+        {
+            try
+            {
+                var user = await _context.Users
+                    .AsTracking()
+                    .FirstOrDefaultAsync(filter);
+
+                if (user == null)
+                    return OutputResult<User>.Fail("User not found", ErrorCodes.UserNotFound);
+
+                return OutputResult<User>.Ok(user);
+            }
+            catch (Exception ex)
+            {
+                throw new PersistenceException($"Failed to retrieve user {ex.Message}");
+            }
         }
     }
 }
