@@ -1,9 +1,9 @@
 ﻿using Shared;
 using MediatR;
 using Domain.ValueObjects;
+using Application.Services;
 using Application.Repositories;
 using Application.Services.Security;
-using Application.Services;
 
 namespace Application.UseCases.Users
 {

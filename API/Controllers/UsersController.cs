@@ -1,11 +1,10 @@
-﻿using API.Common;
-using API.Extensions;
-using Application.Authorization;
+﻿using MediatR;
+using API.Common;
 using Application.DTOs;
-using Application.UseCases.Users;
-using MediatR;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Application.Authorization;
+using Application.UseCases.Users;
+using Microsoft.AspNetCore.Authorization;
 
 namespace API.Controllers
 {
@@ -54,6 +53,25 @@ namespace API.Controllers
             var query = new GetUserQuery(id);
 
             var result = await _mediator.Send(query);
+
+            return result.ToActionResult();
+        }
+
+        [HttpPut]
+        [Authorize]
+        public async Task<IActionResult> UpdateProfile([FromBody] UpdateProfileDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.Username))
+                return BadRequest();
+
+            var data = new UpdateProfileData
+            {
+                Username = dto.Username
+            };
+
+            var command = new UpdateProfileCommand(data);
+
+            var result = await _mediator.Send(command);
 
             return result.ToActionResult();
         }
@@ -120,7 +138,7 @@ namespace API.Controllers
             if (string.IsNullOrWhiteSpace(dto.Email))
                 return BadRequest();
 
-            var command = new RequestPasswordResetByOtpCommand(dto.Email);
+            var command = new RequestPasswordResetCommand(dto.Email, TypeVerification.Otp);
 
             var result = await _mediator.Send(command);
 
@@ -133,7 +151,7 @@ namespace API.Controllers
             if (string.IsNullOrWhiteSpace(dto.Email))
                 return BadRequest();
 
-            var command = new RequestPasswordResetByTokenCommand(dto.Email);
+            var command = new RequestPasswordResetCommand(dto.Email, TypeVerification.Token);
 
             var result = await _mediator.Send(command);
 
@@ -144,8 +162,8 @@ namespace API.Controllers
         public async Task<IActionResult> ResetPasswordByOtp([FromBody] ResetPasswordOtpDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.Email) ||
-               string.IsNullOrWhiteSpace(dto.Otp) ||
-               string.IsNullOrWhiteSpace(dto.NewPassword))
+                string.IsNullOrWhiteSpace(dto.Otp) ||
+                string.IsNullOrWhiteSpace(dto.NewPassword))
                 return BadRequest();
 
             var command = new ResetPasswordByOtpCommand(dto.Email, dto.Otp, dto.NewPassword);
@@ -156,7 +174,7 @@ namespace API.Controllers
         }
 
         [HttpPost("reset-password/token")]
-        public async Task<IActionResult> ResetByToken([FromBody] ResetPasswordTokenDto dto)
+        public async Task<IActionResult> ResetPasswordByToken([FromBody] ResetPasswordTokenDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.Token) ||
                string.IsNullOrWhiteSpace(dto.NewPassword))
@@ -178,6 +196,68 @@ namespace API.Controllers
                 return BadRequest();
 
             var command = new ChangePasswordCommand(dto.CurrentPassword, dto.NewPassword);
+
+            var result = await _mediator.Send(command);
+
+            return result.ToActionResult();
+        }
+
+        [HttpPost("change-email/request/otp")]
+        [Authorize]
+        public async Task<IActionResult> RequestEmailChangeByOtp([FromBody] RequestEmailChangeDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.CurrentPassword) ||
+                string.IsNullOrWhiteSpace(dto.NewEmail))
+                return BadRequest();
+
+            var command = new RequestEmailChangeCommand(dto.CurrentPassword, dto.NewEmail, EmailChangeTypeVerification.Otp);
+
+            var result = await _mediator.Send(command);
+
+            return result.ToActionResult();
+        }
+
+        [HttpPost("change-email/request/token")]
+        [Authorize]
+        public async Task<IActionResult> RequestEmailChangeByToken([FromBody] RequestEmailChangeDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.CurrentPassword) ||
+                string.IsNullOrWhiteSpace(dto.NewEmail))
+                return BadRequest();
+
+            var command = new RequestEmailChangeCommand(dto.CurrentPassword, dto.NewEmail, EmailChangeTypeVerification.Token);
+
+            var result = await _mediator.Send(command);
+
+            return result.ToActionResult();
+        }
+
+        [HttpPost("change-email/confirm/otp")]
+        [Authorize]
+        public async Task<IActionResult> ConfirmEmailChangeByOtp([FromBody] ConfirmEmailChangeOtpDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.Otp))
+                return BadRequest();
+
+            var command = new ConfirmEmailChangeCommand(
+                EmailChangeVerificationType.Otp,
+                dto.Otp);
+
+            var result = await _mediator.Send(command);
+
+            return result.ToActionResult();
+        }
+
+        [HttpGet("change-email/confirm/token")]
+        [Authorize]
+        public async Task<IActionResult> ConfirmEmailChangeByToken([FromQuery] string token)
+        {
+            if (string.IsNullOrWhiteSpace(token))
+                return BadRequest();
+
+            var command = new ConfirmEmailChangeCommand(
+                EmailChangeVerificationType.Token,
+                token);
 
             var result = await _mediator.Send(command);
 

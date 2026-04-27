@@ -62,7 +62,7 @@ namespace Infrastructure
                 return ConnectionMultiplexer.Connect(options);
             });
 
-            services.AddScoped<ISecurityCodeService, OtpService>();
+            services.AddScoped<ISecurityCodeService, SecurityCodeService>();
             services.AddScoped<IEmailService, ResendEmailService>();
 
             services.AddOptions();

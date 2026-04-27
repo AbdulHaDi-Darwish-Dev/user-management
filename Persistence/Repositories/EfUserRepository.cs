@@ -276,5 +276,8 @@ namespace Persistence.Repositories
 
         public async Task<OutputResult<User>> GetUserForChangePasswordAsync(Expression<Func<User, bool>> filter)
             => await GetUserForResetPasswordAsync(filter);
+
+        public async Task<OutputResult<User>> GetUserForChangeEmailAsync(Expression<Func<User, bool>> filter)
+            => await GetUserForResetPasswordAsync(filter);
     }
 }

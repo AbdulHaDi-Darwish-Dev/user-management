@@ -6,14 +6,14 @@ using Application.Repositories;
 
 namespace Application.UseCases.Users
 {
-    public sealed class RequestPasswordResetByOtpHandler
-        : BaseHandler<RequestPasswordResetByOtpCommand, bool>,
-          IRequestHandler<RequestPasswordResetByOtpCommand, OutputResult<bool>>
+    public sealed class RequestPasswordResetHandler
+        : BaseHandler<RequestPasswordResetCommand, bool>,
+          IRequestHandler<RequestPasswordResetCommand, OutputResult<bool>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly ISecurityCodeService _otpService;
 
-        public RequestPasswordResetByOtpHandler(
+        public RequestPasswordResetHandler(
             IUnitOfWork unitOfWork,
             ISecurityCodeService otpService)
         {
@@ -22,7 +22,7 @@ namespace Application.UseCases.Users
         }
 
         public async Task<OutputResult<bool>> Handle(
-            RequestPasswordResetByOtpCommand request,
+            RequestPasswordResetCommand request,
             CancellationToken cancellationToken)
         {
             return await HandleWithErrorHandlingAsync(request, async _ =>
@@ -36,8 +36,16 @@ namespace Application.UseCases.Users
                 if (!user.Success || user.Result == null)
                     return OutputResult<bool>.Ok(true);
 
-                // 🔐 إرسال OTP
-                await _otpService.GenerateAndSendEmailVerificationOtpAsync(user.Result);
+                switch (request.TypeVerification)
+                {
+                    case TypeVerification.Otp:
+                        await _otpService.GenerateAndSendEmailVerificationOtpAsync(user.Result);
+                        break;
+
+                    case TypeVerification.Token:
+                        await _otpService.GenerateAndSendEmailVerificationUrlAsync(user.Result);
+                        break;
+                }
 
                 return OutputResult<bool>.Ok(true);
             });

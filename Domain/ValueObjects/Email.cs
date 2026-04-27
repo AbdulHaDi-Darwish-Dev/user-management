@@ -13,9 +13,10 @@ namespace Domain.ValueObjects
             if (string.IsNullOrWhiteSpace(value))
                 throw new DomainException("Email cannot be null, empty, or whitespace.", ErrorCodes.InvalidInput);
 
+            value = value.Trim();
+
             if (!IsValidEmail(value))
                 throw new DomainException("Email format is invalid.", ErrorCodes.InvalidInput);
-
 
             Value = value;
         }

@@ -13,7 +13,9 @@ namespace Application.Repositories
 
         Task<OutputResult<User>> GetUserForResetPasswordAsync(Expression<Func<User, bool>> filter);
 
-        Task<OutputResult<User>> GetUserForChangePasswordAsync(Expression<Func<User, bool>> filter);
+        Task<OutputResult<User>> GetUserForChangeEmailAsync(Expression<Func<User, bool>> filter);
+
+        Task <OutputResult<User>> GetUserForChangePasswordAsync(Expression<Func<User, bool>> filter);
 
         Task<OutputResult<ICollection<ID>>> GetUserIdsByRoleIdAsync(ID roleId);
 

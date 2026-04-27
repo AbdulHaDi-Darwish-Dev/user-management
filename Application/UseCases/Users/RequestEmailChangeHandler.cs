@@ -1,0 +1,94 @@
+﻿using Shared;
+using MediatR;
+using Domain.ValueObjects;
+using Application.Services;
+using Application.Repositories;
+using Application.Common.Interfaces;
+using Application.Services.Security;
+
+namespace Application.UseCases.Users
+{
+    public class RequestEmailChangeHandler
+    : BaseHandler<RequestEmailChangeCommand, bool>,
+      IRequestHandler<RequestEmailChangeCommand, OutputResult<bool>>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly ICurrentUser _currentUser;
+        private readonly IPasswordHasher _passwordHasher;
+        private readonly ISecurityCodeService _otpService;
+
+        public RequestEmailChangeHandler(
+            IUnitOfWork unitOfWork,
+            ICurrentUser currentUser,
+            IPasswordHasher passwordHasher,
+            ISecurityCodeService otpService)
+        {
+            _otpService = otpService;
+            _unitOfWork = unitOfWork;
+            _currentUser = currentUser;
+            _passwordHasher = passwordHasher;
+        }
+
+        public async Task<OutputResult<bool>> Handle(
+            RequestEmailChangeCommand request,
+            CancellationToken cancellationToken)
+        {
+            return await HandleWithErrorHandlingAsync(request, async _ =>
+            {
+                var currentUserId = ID.From(_currentUser.UserId);
+
+                // 1️⃣ جلب المستخدم الحالي
+                var userResult = await _unitOfWork.Users
+                    .GetUserForChangeEmailAsync(u => u.Id == currentUserId);
+
+                if (!userResult.Success || userResult.Result == null)
+                    return OutputResult<bool>.Fail(
+                        "User not found",
+                        ErrorCodes.UserNotFound);
+
+                var user = userResult.Result;
+
+                // 2️⃣ تحقق من كلمة المرور الحالية
+                var isValidPassword = _passwordHasher.Verify(
+                    request.CurrentPassword,
+                    user.PasswordHash.Value);
+
+                if (!isValidPassword)
+                    return OutputResult<bool>.Fail(
+                        "Current password is incorrect",
+                        ErrorCodes.InvalidPassword);
+
+                // 3️⃣ منع نفس الإيميل
+                var newEmail = new Email(request.NewEmail);
+
+                if (user.Email == newEmail)
+                    return OutputResult<bool>.Fail(
+                        "New email must be different",
+                        ErrorCodes.InvalidInput);
+
+                // 4️⃣ تحقق من uniqueness
+                var existingUser = await _unitOfWork.Users
+                    .ExistsAsync(u => u.Email == newEmail);
+
+                if (existingUser.Success && existingUser.Result)
+                    return OutputResult<bool>.Fail(
+                        "Email is already in use",
+                        ErrorCodes.EmailAlreadyExists);
+
+                // 5️⃣ إرسال verification للإيميل الجديد
+                switch (request.TypeVerification)
+                {
+                    case EmailChangeTypeVerification.Otp:
+                        await _otpService.GenerateAndSendEmailChangeVerificationOtpAsync(user, newEmail);
+                        break;
+
+                    case EmailChangeTypeVerification.Token:
+                        await _otpService.GenerateAndSendEmailChangeVerificationUrlAsync(user, newEmail);
+                        break;
+                }
+
+                return OutputResult<bool>.Ok(true);
+            });
+        }
+    }
+}

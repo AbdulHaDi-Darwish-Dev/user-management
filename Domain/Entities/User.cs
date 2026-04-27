@@ -32,9 +32,19 @@ namespace Domain.Entities
         public static User Create(ID id, Username username, PasswordHash passwordHash, Email email, bool isEmailVerified, DateTime createdAt)
             => new User(id, username, passwordHash, email, isEmailVerified, createdAt);
 
+        public void ChangeUsername(Username newUsername)
+        {
+            Username = newUsername;
+        }
+
         public void VerifyEmail()
         {
             IsEmailVerified = true;
+        }
+
+        public void ChangeEmail(Email newEmail)
+        {
+            Email = newEmail;
         }
 
         public bool IsOwnedBy(ID userId) => Id == userId;

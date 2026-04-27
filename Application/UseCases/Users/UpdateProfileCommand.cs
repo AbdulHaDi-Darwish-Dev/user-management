@@ -3,6 +3,6 @@ using MediatR;
 
 namespace Application.UseCases.Users
 {
-    public sealed record RequestPasswordResetByTokenCommand(string Email)
+    public sealed record UpdateProfileCommand(UpdateProfileData Data)
         : IRequest<OutputResult<bool>>;
 }

@@ -1,0 +1,99 @@
+﻿using Shared;
+using MediatR;
+using Domain.ValueObjects;
+using Application.Services;
+using Application.Repositories;
+using Application.Common.Interfaces;
+
+namespace Application.UseCases.Users
+{
+    public sealed class ConfirmEmailChangeHandler
+    : BaseHandler<ConfirmEmailChangeCommand, bool>,
+      IRequestHandler<ConfirmEmailChangeCommand, OutputResult<bool>>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly ICurrentUser _currentUser;
+        private readonly ISecurityCodeService _otpService;
+
+        public ConfirmEmailChangeHandler(
+            IUnitOfWork unitOfWork,
+            ICurrentUser currentUser,
+            ISecurityCodeService otpService)
+        {
+            _unitOfWork = unitOfWork;
+            _currentUser = currentUser;
+            _otpService = otpService;
+        }
+
+        public async Task<OutputResult<bool>> Handle(
+            ConfirmEmailChangeCommand request,
+            CancellationToken cancellationToken)
+        {
+            return await HandleWithErrorHandlingAsync(request, async _ =>
+            {
+                var currentUserId = ID.From(_currentUser.UserId);
+
+                var userResult = await _unitOfWork.Users
+                    .GetUserForChangeEmailAsync(u => u.Id == currentUserId);
+
+                if (!userResult.Success || userResult.Result is null)
+                    return OutputResult<bool>.Fail(
+                        "User not found",
+                        ErrorCodes.UserNotFound);
+
+                var user = userResult.Result;
+
+                bool isValid = false;
+                Email? newEmail = null;
+
+                switch (request.Type)
+                {
+                    case EmailChangeVerificationType.Otp:
+                        {
+                            var result = await _otpService
+                                .VerifyEmailChangeOtpAsync(user, request.Value);
+
+                            isValid = result.IsValid;
+                            newEmail = result.NewEmail;
+                            break;
+                        }
+
+                    case EmailChangeVerificationType.Token:
+                        {
+                            var result = await _otpService
+                                .VerifyEmailChangeTokenAsync(request.Value);
+
+                            isValid = result.IsValid;
+                            newEmail = result.NewEmail;
+
+                            break;
+                        }
+                }
+
+                if (!isValid)
+                    return OutputResult<bool>.Fail(
+                        "Invalid or expired verification.",
+                        ErrorCodes.InvalidInput);
+
+                // 🔐 تحقق إضافي لو صار الإيميل مستخدم خلال الوقت
+                var exists = await _unitOfWork.Users
+                    .ExistsAsync(u => u.Email == newEmail && u.Id != user.Id);
+
+                if (exists.Success && exists.Result)
+                    return OutputResult<bool>.Fail(
+                        "Email is already in use.",
+                        ErrorCodes.EmailAlreadyExists);
+
+                // 🔥 التغيير الحقيقي
+                user.ChangeEmail(newEmail);
+
+                // لأن الإيميل الجديد verified عبر OTP/Token
+                user.VerifyEmail();
+
+                await _unitOfWork.CommitAsync();
+
+                return OutputResult<bool>.Ok(true);
+            });
+        }
+    }
+}
