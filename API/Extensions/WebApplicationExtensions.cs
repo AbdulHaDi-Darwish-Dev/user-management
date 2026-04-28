@@ -8,6 +8,8 @@
 
             app.UseCorsPolicy();
 
+            app.UseRateLimiting();
+
             app.UseSecurity();
 
             app.MapControllers();

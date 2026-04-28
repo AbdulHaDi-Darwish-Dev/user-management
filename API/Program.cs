@@ -8,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddCorsPolicy();
 builder.Services.AddControllers();
+builder.Services.AddRateLimiting();
 builder.Services.AddAuthorization();
 builder.Services.AddHttpContextAccessor();
 

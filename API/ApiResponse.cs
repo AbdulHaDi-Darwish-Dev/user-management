@@ -4,7 +4,7 @@
     {
         public bool Success { get; init; }
         public T? Data { get; init; }
-        public ApiError? Error { get; init; }
+        public ApiErrorResponse? Error { get; init; }
 
         public static ApiResponse<T> Ok(T data)
             => new ApiResponse<T>
@@ -19,7 +19,7 @@
             {
                 Success = false,
                 Data = default,
-                Error = new ApiError
+                Error = new ApiErrorResponse
                 {
                     Code = code,
                     Message = message
@@ -27,7 +27,7 @@
             };
     }
 
-    public sealed class ApiError
+    public sealed class ApiErrorResponse
     {
         public string? Code { get; init; }
         public string? Message { get; init; }

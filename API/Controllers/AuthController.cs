@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using API.Common;
+using API.Attributes;
 using Application.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using Application.UseCases.Auth;
@@ -19,6 +20,7 @@ namespace API.Controllers
         }
 
         [HttpPost("login")]
+        [RateLimit(5, "1m")]
         public async Task<IActionResult> Login([FromBody] LoginUserCommand command)
         {
             var result = await _mediator.Send(command);
