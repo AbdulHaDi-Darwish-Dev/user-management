@@ -3,11 +3,11 @@ using Application.Common.Interfaces;
 
 namespace Infrastructure.Services
 {
-    public class RateLimitService : IRateLimitService
+    public class SlidingRateLimitService : ISlidingRateLimitService
     {
         private readonly IDatabase _db;
 
-        public RateLimitService(IConnectionMultiplexer redis)
+        public SlidingRateLimitService(IConnectionMultiplexer redis)
         {
             _db = redis.GetDatabase();
         }

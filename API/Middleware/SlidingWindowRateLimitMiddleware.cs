@@ -3,19 +3,19 @@ using Application.Common.Interfaces;
 
 namespace API.Middleware
 {
-    public class RateLimitMiddleware
+    public class SlidingWindowRateLimitMiddleware
     {
         private readonly RequestDelegate _next;
 
-        public RateLimitMiddleware(RequestDelegate next)
+        public SlidingWindowRateLimitMiddleware(RequestDelegate next)
         {
             _next = next;
         }
 
-        public async Task InvokeAsync(HttpContext context, IRateLimitService rateLimit)
+        public async Task InvokeAsync(HttpContext context, ISlidingRateLimitService rateLimit)
         {
             var endpoint = context.GetEndpoint();
-            var attribute = endpoint?.Metadata.GetMetadata<RateLimitAttribute>();
+            var attribute = endpoint?.Metadata.GetMetadata<SlidingWindowRateLimitAttribute>();
 
             if (attribute == null)
             {

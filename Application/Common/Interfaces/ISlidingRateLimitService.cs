@@ -1,6 +1,6 @@
 ﻿namespace Application.Common.Interfaces
 {
-    public interface IRateLimitService
+    public interface ISlidingRateLimitService
     {
         Task<bool> IsAllowedAsync(string key, int limit, TimeSpan window);
     }

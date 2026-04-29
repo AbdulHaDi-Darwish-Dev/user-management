@@ -1,9 +1,12 @@
 ﻿using MediatR;
 using API.Common;
+using API.Attributes;
 using Application.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using Application.Authorization;
+using API.RateLimiting.Constants;
 using Application.UseCases.Users;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Authorization;
 
 namespace API.Controllers
@@ -20,6 +23,7 @@ namespace API.Controllers
         }
 
         [HttpPost]
+        [EnableRateLimiting(RateLimitPolicies.Register_3)]
         public async Task<IActionResult> Register([FromBody] RegisterDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.UserName) ||
@@ -36,6 +40,7 @@ namespace API.Controllers
 
         [HttpGet]
         [Authorize(Policy = Permissions.Users_Read_All)]
+        [EnableRateLimiting(RateLimitPolicies.Default_150)]
         public async Task<IActionResult> GetAll()
         {
             var result = await _mediator.Send(new GetAllUsersQuery());
@@ -45,6 +50,7 @@ namespace API.Controllers
 
         [HttpGet("{id}")]
         [Authorize(Policy = Permissions.Users_Read_Own)]
+        [EnableRateLimiting(RateLimitPolicies.Default_150)]
         public async Task<IActionResult> GetUser([FromRoute] string id)
         {
             if (string.IsNullOrWhiteSpace(id))
@@ -59,6 +65,7 @@ namespace API.Controllers
 
         [HttpPut]
         [Authorize]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> UpdateProfile([FromBody] UpdateProfileDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.Username))
@@ -78,6 +85,7 @@ namespace API.Controllers
 
         [HttpPost("{userId}/assign-role")]
         [Authorize(Policy = Permissions.Users_AssignRole)]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> AssignRole([FromRoute] string userId, [FromBody] AssignRoleDto dto)
         {
             if (dto.RoleId == null)
@@ -92,6 +100,7 @@ namespace API.Controllers
 
         [HttpPost("{userId}/assign-roles")]
         [Authorize(Policy = Permissions.Users_AssignRole)]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> AssignRoles([FromRoute] string userId, [FromBody] AssignRolesDto dto)
         {
             if (dto.RoleIds == null || dto.RoleIds.Count <= 0)
@@ -106,6 +115,7 @@ namespace API.Controllers
 
         [HttpDelete("{userId}/remove-role")]
         [Authorize(Policy = Permissions.Users_RemoveRole)]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> RemoveRole([FromRoute] string userId, [FromBody] RemoveRoleFromUserDto dto)
         {
             if (dto.RoleId == null)
@@ -120,6 +130,7 @@ namespace API.Controllers
 
         [HttpDelete("{userId}/remove-roles")]
         [Authorize(Policy = Permissions.Users_RemoveRole)]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> RemoveRoles([FromRoute] string userId, [FromBody] RemoveRolesFromUserDto dto)
         {
             if (dto.RoleIds == null || dto.RoleIds.Count <= 0)
@@ -133,6 +144,7 @@ namespace API.Controllers
         }
 
         [HttpPost("forgot-password/otp")]
+        [SlidingWindowRateLimit(3, "10m")]
         public async Task<IActionResult> RequestPasswordResetByOtp([FromBody] ForgotPasswordDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.Email))
@@ -146,6 +158,7 @@ namespace API.Controllers
         }
 
         [HttpPost("forgot-password/token")]
+        [SlidingWindowRateLimit(3, "10m")]
         public async Task<IActionResult> RequestPasswordResetByToken([FromBody] ForgotPasswordDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.Email))
@@ -159,6 +172,7 @@ namespace API.Controllers
         }
 
         [HttpPost("reset-password/otp")]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> ResetPasswordByOtp([FromBody] ResetPasswordOtpDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.Email) ||
@@ -174,6 +188,7 @@ namespace API.Controllers
         }
 
         [HttpPost("reset-password/token")]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> ResetPasswordByToken([FromBody] ResetPasswordTokenDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.Token) ||
@@ -189,6 +204,7 @@ namespace API.Controllers
 
         [HttpPost("change-password")]
         [Authorize]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.CurrentPassword) ||
@@ -204,6 +220,7 @@ namespace API.Controllers
 
         [HttpPost("change-email/request/otp")]
         [Authorize]
+        [SlidingWindowRateLimit(3, "10m")]
         public async Task<IActionResult> RequestEmailChangeByOtp([FromBody] RequestEmailChangeDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.CurrentPassword) ||
@@ -219,6 +236,7 @@ namespace API.Controllers
 
         [HttpPost("change-email/request/token")]
         [Authorize]
+        [SlidingWindowRateLimit(3, "10m")]
         public async Task<IActionResult> RequestEmailChangeByToken([FromBody] RequestEmailChangeDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.CurrentPassword) ||
@@ -234,6 +252,7 @@ namespace API.Controllers
 
         [HttpPost("change-email/confirm/otp")]
         [Authorize]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> ConfirmEmailChangeByOtp([FromBody] ConfirmEmailChangeOtpDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.Otp))
@@ -250,6 +269,7 @@ namespace API.Controllers
 
         [HttpGet("change-email/confirm/token")]
         [Authorize]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> ConfirmEmailChangeByToken([FromQuery] string token)
         {
             if (string.IsNullOrWhiteSpace(token))

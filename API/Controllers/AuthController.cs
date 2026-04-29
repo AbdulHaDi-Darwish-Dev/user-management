@@ -4,6 +4,8 @@ using API.Attributes;
 using Application.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using Application.UseCases.Auth;
+using API.RateLimiting.Constants;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Authorization;
 
 namespace API.Controllers
@@ -20,7 +22,7 @@ namespace API.Controllers
         }
 
         [HttpPost("login")]
-        [RateLimit(5, "1m")]
+        [SlidingWindowRateLimit(3, "1m")]
         public async Task<IActionResult> Login([FromBody] LoginUserCommand command)
         {
             var result = await _mediator.Send(command);
@@ -29,6 +31,7 @@ namespace API.Controllers
         }
 
         [HttpPost("refresh")]
+        [SlidingWindowRateLimit(15, "1m")]
         [Authorize]
         public async Task<IActionResult> Refresh([FromBody] RefreshTokenCommand command)
         {
@@ -38,6 +41,7 @@ namespace API.Controllers
         }
 
         [HttpPost("logout")]
+        [EnableRateLimiting(RateLimitPolicies.PublicApi_60)]
         public async Task<IActionResult> Logout([FromBody] LogoutUserCommand command)
         {
             var result = await _mediator.Send(command);
@@ -46,6 +50,7 @@ namespace API.Controllers
         }
 
         [HttpGet("verify-email/token")]
+        [SlidingWindowRateLimit(5, "10m")]
         public async Task<IActionResult> VerifyEmailByToken([FromQuery] string token)
         {
             var result = await _mediator.Send(
@@ -55,6 +60,7 @@ namespace API.Controllers
         }
 
         [HttpPost("verify-email/otp")]
+        [SlidingWindowRateLimit(3, "10m")]
         public async Task<IActionResult> VerifyEmailByOtp([FromBody] VerifyEmailOtpDto dto)
         {
             var result = await _mediator.Send(
@@ -64,6 +70,7 @@ namespace API.Controllers
         }
 
         [HttpPost("resend-verification/token")]
+        [SlidingWindowRateLimit(5, "10m")]
         public async Task<IActionResult> ResendVerificationByToken([FromBody] ResendEmailDto dto)
         {
             var result = await _mediator.Send(
@@ -73,6 +80,7 @@ namespace API.Controllers
         }
 
         [HttpPost("resend-verification/otp")]
+        [SlidingWindowRateLimit(3, "10m")]
         public async Task<IActionResult> ResendVerificationByOtp([FromBody] ResendEmailDto dto)
         {
             var result = await _mediator.Send(

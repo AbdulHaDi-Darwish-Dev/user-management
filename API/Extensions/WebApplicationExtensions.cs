@@ -1,4 +1,6 @@
-﻿namespace API.Extensions
+﻿using API.RateLimiting.Constants;
+
+namespace API.Extensions
 {
     public static class WebApplicationExtensions
     {
@@ -8,7 +10,9 @@
 
             app.UseCorsPolicy();
 
-            app.UseRateLimiting();
+            app.UseSlidingWindowRateLimiting();
+
+            app.UseFixedWindowRateLimiting();
 
             app.UseSecurity();
 

@@ -1,10 +1,12 @@
-﻿using MediatR;
-using API.Common;
-using Application.DTOs;
-using Microsoft.AspNetCore.Mvc;
+﻿using API.Common;
+using API.RateLimiting.Constants;
 using Application.Authorization;
+using Application.DTOs;
 using Application.UseCases.Roles;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace API.Controllers
 {
@@ -21,6 +23,7 @@ namespace API.Controllers
 
         [HttpGet("All")]
         [Authorize(Policy = Permissions.Roles_Read_All)]
+        [EnableRateLimiting(RateLimitPolicies.Default_150)]
         public async Task<IActionResult> GetAll()
         {
             var result = await _mediator.Send(new GetPermissionsQuery());
@@ -30,6 +33,7 @@ namespace API.Controllers
 
         [HttpPost]
         [Authorize(Policy = Permissions.Roles_Create)]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> CreateRole([FromBody] CreateRoleDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.Name))
@@ -46,6 +50,7 @@ namespace API.Controllers
 
         [HttpPost("{roleId}/permission")]
         [Authorize(Policy = Permissions.Roles_AssignPermission)]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> AssignPermission([FromRoute] string roleId, [FromBody] AssignPermissionDto dto)
         {
             if (dto.PermissionId == null)
@@ -60,6 +65,7 @@ namespace API.Controllers
 
         [HttpPost("{roleId}/permissions")]
         [Authorize(Policy = Permissions.Roles_AssignPermission)]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> AssignPermissions([FromRoute] string roleId, [FromBody] AssignPermissionsDto dto)
         {
             if (dto.PermissionIds == null || !dto.PermissionIds.Any())
@@ -74,6 +80,7 @@ namespace API.Controllers
 
         [HttpDelete("{roleId}/permission")]
         [Authorize(Policy = Permissions.Roles_RemovePermission)]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> RemovePermission([FromRoute] string roleId, [FromBody] RemovePermissionDto dto)
         {
             if (dto.PermissionId == null)
@@ -88,6 +95,7 @@ namespace API.Controllers
 
         [HttpDelete("{roleId}/permissions")]
         [Authorize(Policy = Permissions.Roles_RemovePermission)]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> RemovePermissions([FromRoute] string roleId, [FromBody] RemovePermissionsDto dto)
         {
             if (dto.PermissionIds == null || !dto.PermissionIds.Any())
