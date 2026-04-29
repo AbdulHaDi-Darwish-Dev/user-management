@@ -1,5 +1,6 @@
 ﻿using Shared;
 using Domain.Entities;
+using Domain.ValueObjects;
 using System.Linq.Expressions;
 using Application.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -205,6 +206,27 @@ namespace Persistence.Repositories
             catch (Exception ex)
             {
                 throw new PersistenceException("Error fetching all roles: " + ex.Message);
+            }
+        }
+
+        public async Task<OutputResult<RoleLevel>> GetMinRoleLevelAsync()
+        {
+            try
+            {
+                var minLevel = await _context.Roles
+                    .MinAsync(r => r.RoleLevel);
+
+                return OutputResult<RoleLevel>.Ok(minLevel);
+            }
+
+            catch (AppException appEx)
+            {
+                throw new PersistenceException("Error fetching role level minimum: " + appEx.Message, appEx.ErrorCode);
+            }
+
+            catch (Exception ex)
+            {
+                throw new PersistenceException("Error fetching role level minimum: " + ex.Message);
             }
         }
     }

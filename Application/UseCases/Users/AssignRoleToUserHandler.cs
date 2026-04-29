@@ -29,7 +29,7 @@ namespace Application.UseCases.Users
             return await HandleWithErrorHandlingAsync(request, async c =>
             {
                 var userId = ID.From(request.UserId);
-                var roleIds = c.RoleIds.Select(ID.From).ToHashSet();
+                var roleIds = request.RoleIds.Select(ID.From).ToHashSet();
 
                 var currentUserRoleLevel = _currentUser.RoleLevel;
 

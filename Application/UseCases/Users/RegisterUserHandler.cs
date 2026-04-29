@@ -26,23 +26,23 @@ namespace Application.UseCases.Users
         {
             return await HandleWithErrorHandlingAsync(request, async c =>
             {
-                // تحقق من التكرار في DB
+                // 1️⃣ التحقق من التكرار
                 var username = new Username(c.Username);
-                var rolename = new RoleName("User");
 
                 var exists = await _unitOfWork.Users.ExistsAsync(u => u.Username == username);
                 if (exists.Success && exists.Result)
                     return OutputResult<bool>.Fail("Username already exists", ErrorCodes.UsernameAlreadyExists);
 
                 var email = new Email(c.Email);
+
                 var emailExists = await _unitOfWork.Users.ExistsAsync(u => u.Email == email);
                 if (emailExists.Success && emailExists.Result)
                     return OutputResult<bool>.Fail("Email already exists", ErrorCodes.EmailAlreadyExists);
 
-                // Hash الباسورد
+                // 2️⃣ Hash password
                 var passwordHash = _passwordHasher.Hash(c.Password);
 
-                // إنشاء المستخدم
+                // 3️⃣ إنشاء المستخدم
                 var user = User.Create(
                     ID.New(),
                     username,
@@ -52,18 +52,34 @@ namespace Application.UseCases.Users
                     DateTime.UtcNow
                 );
 
-                // جلب Role User من قاعدة البيانات
-                var roleUser = await _unitOfWork.Roles.GetAsync(r => r.RoleName == rolename);
-                if (!roleUser.Success)
-                    return OutputResult<bool>.Fail("Default role not found", ErrorCodes.RoleNotFound);
+                // 4️⃣ جلب أقل RoleLevel ديناميكيًا
+                var minRoleLevelResult = await _unitOfWork.Roles.GetMinRoleLevelAsync();
 
-                // تعيين Role User للمستخدم تلقائيًا
-                var defaultRoleLevel = RoleLevel.Create(roleUser.Result.RoleLevel.Value); // إذا تستخدم RoleLevel
-                user.AssignRole(roleUser.Result, defaultRoleLevel);
+                if (!minRoleLevelResult.Success)
+                    return OutputResult<bool>.Fail(
+                        "Default role level not found",
+                        ErrorCodes.RoleNotFound
+                    );
 
-                // حفظ المستخدم
+                var minRoleLevel = minRoleLevelResult.Result;
+
+                // 5️⃣ جلب الـ Role المرتبط بأقل Level
+                var defaultRoleResult = await _unitOfWork.Roles
+                    .GetRoleAsync(r => r.RoleLevel == minRoleLevel);
+
+                if (!defaultRoleResult.Success)
+                    return OutputResult<bool>.Fail(
+                        "Default role not found",
+                        ErrorCodes.RoleNotFound
+                    );
+
+                var defaultRole = defaultRoleResult.Result;
+
+                // 6️⃣ تعيين الدور
+                user.AssignRole(defaultRole, minRoleLevel);
+
+                // 7️⃣ حفظ
                 await _unitOfWork.Users.AddAsync(user);
-
                 await _unitOfWork.CommitAsync();
 
                 return OutputResult<bool>.Ok(true, StatusCode.Created);

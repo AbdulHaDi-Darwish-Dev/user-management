@@ -1,5 +1,6 @@
 ﻿using Shared;
 using Domain.Entities;
+using Domain.ValueObjects;
 using System.Linq.Expressions;
 
 namespace Application.Repositories
@@ -14,11 +15,13 @@ namespace Application.Repositories
 
         Task<OutputResult<Role>> GetAsync(Expression<Func<Role, bool>> filter);
 
+        Task<OutputResult<Role>> GetRoleAsync(Expression<Func<Role, bool>> filter);
+
+        Task<OutputResult<RoleLevel>> GetMinRoleLevelAsync();
+
         Task<OutputResult<bool>> ExistsAsync(Expression<Func<Role, bool>> filter);
 
         Task<OutputResult<Role>> GetForUpdateAsync(Expression<Func<Role, bool>> filter);
-
-        Task<OutputResult<Role>> GetRoleAsync(Expression<Func<Role, bool>> filter);
 
         Task<OutputResult<Role>> GetForRemovePermissionAsync(Expression<Func<Role, bool>> filter);
     }
