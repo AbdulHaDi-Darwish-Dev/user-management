@@ -67,7 +67,7 @@ namespace Persistence.Repositories
                     return OutputResult<ICollection<Role>>.Ok(roles);
 
                 else
-                    return OutputResult<ICollection<Role>>.Fail("Roles not found", ErrorCodes.RoleNotFound);
+                    return OutputResult<ICollection<Role>>.Fail("Roles not found", ErrorCodes.NotFound);
             }
 
             catch (AppException appEx)
@@ -91,7 +91,7 @@ namespace Persistence.Repositories
                     .FirstOrDefaultAsync(filter);
 
                 if (role is null)
-                    return OutputResult<Role>.Fail("Role not found", ErrorCodes.RoleNotFound);
+                    return OutputResult<Role>.Fail("Role not found", ErrorCodes.NotFound);
 
                 return OutputResult<Role>.Ok(role);
             }
@@ -115,7 +115,7 @@ namespace Persistence.Repositories
                     .FirstOrDefaultAsync(filter);
 
                 if (role is null)
-                    return OutputResult<Role>.Fail("Role not found", ErrorCodes.RoleNotFound);
+                    return OutputResult<Role>.Fail("Role not found", ErrorCodes.NotFound);
 
                 return OutputResult<Role>.Ok(role);
             }
@@ -141,7 +141,7 @@ namespace Persistence.Repositories
                     .FirstOrDefaultAsync(filter);
 
                 if (role is null)
-                    return OutputResult<Role>.Fail("Role not found", ErrorCodes.RoleNotFound);
+                    return OutputResult<Role>.Fail("Role not found", ErrorCodes.NotFound);
 
                 return OutputResult<Role>.Ok(role);
             }
@@ -167,7 +167,7 @@ namespace Persistence.Repositories
                     .FirstOrDefaultAsync(filter);
 
                 if (role is null)
-                    return OutputResult<Role>.Fail("Role not found", ErrorCodes.RoleNotFound);
+                    return OutputResult<Role>.Fail("Role not found", ErrorCodes.NotFound);
 
                 return OutputResult<Role>.Ok(role);
             }
@@ -195,7 +195,7 @@ namespace Persistence.Repositories
                     return OutputResult<ICollection<Role>>.Ok(roles);
 
                 else
-                    return OutputResult<ICollection<Role>>.Fail("Roles not found", ErrorCodes.RoleNotFound);
+                    return OutputResult<ICollection<Role>>.Fail("Roles not found", ErrorCodes.NotFound);
             }
 
             catch (AppException appEx)

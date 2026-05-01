@@ -36,20 +36,20 @@ namespace Application.UseCases.Users
                 // 1. Get User with Roles
                 var userResult = await _unitOfWork.Users.GetUserWithRolesAsync(userId);
                 if (!userResult.Success)
-                    return OutputResult<bool>.Fail("User not found", ErrorCodes.UserNotFound);
+                    return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
 
                 var user = userResult.Result;
 
                 // 2. Get Roles
                 var roleResult = await _unitOfWork.Roles.GetAllAsync(r => roleIds.Contains(r.Id));
                 if (!roleResult.Success)
-                    return OutputResult<bool>.Fail("Roles not found", ErrorCodes.RoleNotFound);
+                    return OutputResult<bool>.Fail("Roles not found", ErrorCodes.NotFound);
 
                 var roles = roleResult.Result;
 
                 // 🚨 Missing roles check
                 if (roles.Count != roleIds.Count)
-                    return OutputResult<bool>.Fail("Some roles not found", ErrorCodes.RoleNotFound);
+                    return OutputResult<bool>.Fail("Some roles not found", ErrorCodes.NotFound);
 
                 // 🚨 Duplicate check
                 var existingRoleIds = user.UserRoles.Select(x => x.RoleId).ToHashSet();

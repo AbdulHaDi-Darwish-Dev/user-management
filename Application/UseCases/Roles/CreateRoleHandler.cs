@@ -32,7 +32,7 @@ namespace Application.UseCases.Roles
                 // 1️⃣ Check duplicate name
                 var exists = await _unitOfWork.Roles.ExistsAsync(r => r.RoleName == roleName);
                 if (exists.Success && exists.Result)
-                    return OutputResult<bool>.Fail("Role name already exists", ErrorCodes.RoleAlreadyExists);
+                    return OutputResult<bool>.Fail("Role name already exists", ErrorCodes.Conflict);
 
                 // 2️⃣ Check level
                 if (currentUserRoleLevel <= roleLevel)

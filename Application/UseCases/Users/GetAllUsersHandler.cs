@@ -25,7 +25,7 @@ namespace Application.UseCases.Users
                 var usersResult = await _unitOfWork.Users.GetAllAsync();
 
                 if (!usersResult.Success)
-                    return OutputResult<ICollection<UsersDto>>.Fail("Could not fetch users", ErrorCodes.UserNotFound);
+                    return OutputResult<ICollection<UsersDto>>.Fail("Could not fetch users", ErrorCodes.NotFound);
 
                 var usersDto = usersResult.Result
                     .Select(r =>

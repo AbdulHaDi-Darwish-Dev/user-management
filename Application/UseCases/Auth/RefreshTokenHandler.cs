@@ -55,7 +55,7 @@ namespace Application.UseCases.Auth
                 if (storedToken.ExpiresAt < DateTime.UtcNow)
                     return OutputResult<RefreshTokenDto>.Fail(
                         "Refresh token expired",
-                        ErrorCodes.RefreshTokenExpired
+                        ErrorCodes.TokenExpired
                     );
 
                 // 2️⃣ Rotation → إلغاء القديم

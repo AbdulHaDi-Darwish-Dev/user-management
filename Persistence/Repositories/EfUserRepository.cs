@@ -72,7 +72,7 @@ namespace Persistence.Repositories
                     return OutputResult<ICollection<User>>.Ok(users);
 
                 else
-                    return OutputResult<ICollection<User>>.Fail("Users not found", ErrorCodes.UserNotFound);
+                    return OutputResult<ICollection<User>>.Fail("Users not found", ErrorCodes.NotFound);
             }
             catch (Exception ex)
             {
@@ -92,7 +92,7 @@ namespace Persistence.Repositories
                     .FirstOrDefaultAsync(filter);
 
                 if (user == null)
-                    return OutputResult<User>.Fail("User not found", ErrorCodes.UserNotFound);
+                    return OutputResult<User>.Fail("User not found", ErrorCodes.NotFound);
 
                 return OutputResult<User>.Ok(user);
             }
@@ -170,7 +170,7 @@ namespace Persistence.Repositories
                     .FirstOrDefaultAsync(u => u.Id == userId);
 
                 if (user is null)
-                    return OutputResult<User>.Fail("User not found", ErrorCodes.UserNotFound);
+                    return OutputResult<User>.Fail("User not found", ErrorCodes.NotFound);
 
                 return OutputResult<User>.Ok(user);
             }
@@ -197,7 +197,7 @@ namespace Persistence.Repositories
                     .FirstOrDefaultAsync(u => u.Id == userId);
 
                 if (user is null)
-                    return OutputResult<User>.Fail("User not found", ErrorCodes.UserNotFound);
+                    return OutputResult<User>.Fail("User not found", ErrorCodes.NotFound);
 
                 return OutputResult<User>.Ok(user);
             }
@@ -222,7 +222,7 @@ namespace Persistence.Repositories
                     .FirstOrDefaultAsync(filter);
 
                 if (user == null)
-                    return OutputResult<User>.Fail("User not found", ErrorCodes.UserNotFound);
+                    return OutputResult<User>.Fail("User not found", ErrorCodes.NotFound);
 
                 return OutputResult<User>.Ok(user);
             }
@@ -245,7 +245,7 @@ namespace Persistence.Repositories
                     .FirstOrDefaultAsync(filter);
 
                 if (user == null)
-                    return OutputResult<User>.Fail("User not found", ErrorCodes.UserNotFound);
+                    return OutputResult<User>.Fail("User not found", ErrorCodes.NotFound);
 
                 return OutputResult<User>.Ok(user);
             }
@@ -264,7 +264,7 @@ namespace Persistence.Repositories
                     .FirstOrDefaultAsync(filter);
 
                 if (user == null)
-                    return OutputResult<User>.Fail("User not found", ErrorCodes.UserNotFound);
+                    return OutputResult<User>.Fail("User not found", ErrorCodes.NotFound);
 
                 return OutputResult<User>.Ok(user);
             }

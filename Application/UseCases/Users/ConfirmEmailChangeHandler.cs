@@ -39,7 +39,7 @@ namespace Application.UseCases.Users
                 if (!userResult.Success || userResult.Result is null)
                     return OutputResult<bool>.Fail(
                         "User not found",
-                        ErrorCodes.UserNotFound);
+                        ErrorCodes.NotFound);
 
                 var user = userResult.Result;
 
@@ -82,7 +82,7 @@ namespace Application.UseCases.Users
                 if (exists.Success && exists.Result)
                     return OutputResult<bool>.Fail(
                         "Email is already in use.",
-                        ErrorCodes.EmailAlreadyExists);
+                        ErrorCodes.Conflict);
 
                 // 🔥 التغيير الحقيقي
                 user.ChangeEmail(newEmail);

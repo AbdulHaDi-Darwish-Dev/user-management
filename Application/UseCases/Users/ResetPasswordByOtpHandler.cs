@@ -40,7 +40,7 @@ namespace Application.UseCases.Users
                     .GetUserForResetPasswordAsync(u => u.Email == email);
 
                 if (!userResult.Success || userResult.Result == null)
-                    return OutputResult<bool>.Fail("User not found", ErrorCodes.UserNotFound);
+                    return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
 
                 var user = userResult.Result;
 

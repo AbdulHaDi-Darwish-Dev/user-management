@@ -27,7 +27,7 @@ namespace Application.UseCases.Auth
                 var isValid = await _otpService.VerifyOtpAsync(request.Email, request.Code);
 
                 if (!isValid)
-                    return OutputResult<bool>.Fail("Invalid or expired code", ErrorCodes.InvalidTokenVerification);
+                    return OutputResult<bool>.Fail("Invalid or expired code", ErrorCodes.VerificationFailed);
 
                 var email = new Email(request.Email);
 

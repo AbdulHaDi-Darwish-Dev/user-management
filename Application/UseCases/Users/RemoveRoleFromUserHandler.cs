@@ -38,7 +38,7 @@ namespace Application.UseCases.Users
                     .GetUserWithRolesForRemoveAsync(userId);
 
                 if (!userResult.Success || userResult.Result == null)
-                    return OutputResult<bool>.Fail("User not found", ErrorCodes.UserNotFound);
+                    return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
 
                 var user = userResult.Result;
 
@@ -50,7 +50,7 @@ namespace Application.UseCases.Users
                 if (rolesToRemove.Count != roleIds.Count)
                     return OutputResult<bool>.Fail(
                         "User does not have one of the roles",
-                        ErrorCodes.RoleNotFound);
+                        ErrorCodes.NotFound);
 
                 // 3️⃣ check level (🔥 FIX)
                 var maxTargetLevel = rolesToRemove

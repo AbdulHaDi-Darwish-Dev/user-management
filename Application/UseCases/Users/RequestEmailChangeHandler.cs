@@ -44,7 +44,7 @@ namespace Application.UseCases.Users
                 if (!userResult.Success || userResult.Result == null)
                     return OutputResult<bool>.Fail(
                         "User not found",
-                        ErrorCodes.UserNotFound);
+                        ErrorCodes.NotFound);
 
                 var user = userResult.Result;
 
@@ -56,7 +56,7 @@ namespace Application.UseCases.Users
                 if (!isValidPassword)
                     return OutputResult<bool>.Fail(
                         "Current password is incorrect",
-                        ErrorCodes.InvalidPassword);
+                        ErrorCodes.InvalidCredentials);
 
                 // 3️⃣ منع نفس الإيميل
                 var newEmail = new Email(request.NewEmail);
@@ -73,7 +73,7 @@ namespace Application.UseCases.Users
                 if (existingUser.Success && existingUser.Result)
                     return OutputResult<bool>.Fail(
                         "Email is already in use",
-                        ErrorCodes.EmailAlreadyExists);
+                        ErrorCodes.Conflict);
 
                 // 5️⃣ إرسال verification للإيميل الجديد
                 switch (request.TypeVerification)

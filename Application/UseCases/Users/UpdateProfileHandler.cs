@@ -34,7 +34,7 @@ namespace Application.UseCases.Users
                 if (!userResult.Success || userResult.Result is null)
                     return OutputResult<bool>.Fail(
                         "User not found",
-                        ErrorCodes.UserNotFound);
+                        ErrorCodes.NotFound);
 
                 var user = userResult.Result;
 

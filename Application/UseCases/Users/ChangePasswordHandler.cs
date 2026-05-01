@@ -37,7 +37,7 @@ namespace Application.UseCases.Users
                     .GetUserForChangePasswordAsync(u => u.Id == currentUserId);
 
                 if (!userResult.Success || userResult.Result == null)
-                    return OutputResult<bool>.Fail("User not found", ErrorCodes.UserNotFound);
+                    return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
 
                 var user = userResult.Result;
 
@@ -47,7 +47,7 @@ namespace Application.UseCases.Users
                     user.PasswordHash.Value);
 
                 if (!isValid)
-                    return OutputResult<bool>.Fail("Current password is incorrect", ErrorCodes.InvalidPassword);
+                    return OutputResult<bool>.Fail("Current password is incorrect", ErrorCodes.NotFound);
 
                 // ⚠️ 2. منع إعادة نفس كلمة المرور
                 var isSame = _passwordHasher.Verify(
@@ -55,7 +55,7 @@ namespace Application.UseCases.Users
                     user.PasswordHash.Value);
 
                 if (isSame)
-                    return OutputResult<bool>.Fail("New password must be different" , ErrorCodes.InvalidPassword);
+                    return OutputResult<bool>.Fail("New password must be different" , ErrorCodes.InvalidCredentials);
 
                 // 🔒 3. تغيير كلمة المرور
                 var newHash = new PasswordHash(

@@ -62,7 +62,7 @@ namespace Persistence.Repositories
                     .FirstOrDefaultAsync(filter);
 
                 if (refreshToken == null)
-                    return OutputResult<RefreshToken>.Fail("Refresh token not found", ErrorCodes.RefreshTokenNotFound);
+                    return OutputResult<RefreshToken>.Fail("Refresh token not found", ErrorCodes.TokenNotFound);
 
                 return OutputResult<RefreshToken>.Ok(refreshToken);
             }
@@ -80,7 +80,7 @@ namespace Persistence.Repositories
                     .FirstOrDefaultAsync(filter);
 
                 if (refreshToken == null)
-                    return OutputResult<RefreshToken>.Fail("Refresh token not found", ErrorCodes.RefreshTokenNotFound);
+                    return OutputResult<RefreshToken>.Fail("Refresh token not found", ErrorCodes.TokenNotFound);
 
                 return OutputResult<RefreshToken>.Ok(refreshToken);
             }

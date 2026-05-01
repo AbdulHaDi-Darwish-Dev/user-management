@@ -52,7 +52,7 @@ namespace Application.UseCases.Users
 
                 var usersResult = await _unitOfWork.Users.GetAsync(u => u.Id == targetUserId);
                 if (!usersResult.Success)
-                    return OutputResult<UserDto>.Fail("User not found", ErrorCodes.UserNotFound);
+                    return OutputResult<UserDto>.Fail("User not found", ErrorCodes.NotFound);
 
                 var user = usersResult.Result;
 

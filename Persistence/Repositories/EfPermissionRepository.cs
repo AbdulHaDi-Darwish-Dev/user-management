@@ -65,7 +65,7 @@ namespace Persistence.Repositories
                     .FirstOrDefaultAsync(filter);
 
                 if (role is null)
-                    return OutputResult<Permission>.Fail("Role not found", ErrorCodes.RoleNotFound);
+                    return OutputResult<Permission>.Fail("Role not found", ErrorCodes.NotFound);
 
                 return OutputResult<Permission>.Ok(role);
             }

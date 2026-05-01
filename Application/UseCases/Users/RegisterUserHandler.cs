@@ -31,13 +31,13 @@ namespace Application.UseCases.Users
 
                 var exists = await _unitOfWork.Users.ExistsAsync(u => u.Username == username);
                 if (exists.Success && exists.Result)
-                    return OutputResult<bool>.Fail("Username already exists", ErrorCodes.UsernameAlreadyExists);
+                    return OutputResult<bool>.Fail("Username already exists", ErrorCodes.Conflict);
 
                 var email = new Email(c.Email);
 
                 var emailExists = await _unitOfWork.Users.ExistsAsync(u => u.Email == email);
                 if (emailExists.Success && emailExists.Result)
-                    return OutputResult<bool>.Fail("Email already exists", ErrorCodes.EmailAlreadyExists);
+                    return OutputResult<bool>.Fail("Email already exists", ErrorCodes.Conflict);
 
                 // 2️⃣ Hash password
                 var passwordHash = _passwordHasher.Hash(c.Password);
@@ -58,7 +58,7 @@ namespace Application.UseCases.Users
                 if (!minRoleLevelResult.Success)
                     return OutputResult<bool>.Fail(
                         "Default role level not found",
-                        ErrorCodes.RoleNotFound
+                        ErrorCodes.NotFound
                     );
 
                 var minRoleLevel = minRoleLevelResult.Result;
@@ -70,7 +70,7 @@ namespace Application.UseCases.Users
                 if (!defaultRoleResult.Success)
                     return OutputResult<bool>.Fail(
                         "Default role not found",
-                        ErrorCodes.RoleNotFound
+                        ErrorCodes.NotFound
                     );
 
                 var defaultRole = defaultRoleResult.Result;

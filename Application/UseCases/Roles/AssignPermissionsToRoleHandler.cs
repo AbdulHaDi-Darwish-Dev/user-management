@@ -40,7 +40,7 @@ namespace Application.UseCases.Roles
                 // 1️⃣ Role
                 var roleResult = await _unitOfWork.Roles.GetForUpdateAsync(r => r.Id == roleId);
                 if (!roleResult.Success)
-                    return OutputResult<bool>.Fail("Role not found", ErrorCodes.RoleNotFound);
+                    return OutputResult<bool>.Fail("Role not found", ErrorCodes.NotFound);
 
                 var role = roleResult.Result;
 

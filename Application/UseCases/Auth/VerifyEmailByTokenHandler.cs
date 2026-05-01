@@ -26,7 +26,7 @@ namespace Application.UseCases.Auth
                 var (isValid, userId) = await _otpService.VerifyTokenAsync(request.Token);
 
                 if (!isValid)
-                    return OutputResult<bool>.Fail("Invalid or expired token", ErrorCodes.InvalidTokenVerification);
+                    return OutputResult<bool>.Fail("Invalid or expired token", ErrorCodes.VerificationFailed);
 
                 var user = await _unitOfWork.Users.GetTrackingWithoutRolesAsync(u => u.Id == userId);
 

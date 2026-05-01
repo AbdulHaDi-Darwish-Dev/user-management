@@ -92,7 +92,7 @@ namespace Domain.Entities
         public void AddRole(ID roleId)
         {
             if (UserRoles.Any(x => x.RoleId == roleId))
-                throw new DomainException("User already has this role", ErrorCodes.RoleAlreadyExists);
+                throw new DomainException("User already has this role", ErrorCodes.Conflict);
 
             var userRole = new UserRole(ID.New(), this.Id, roleId);
 
