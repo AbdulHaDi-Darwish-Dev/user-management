@@ -36,6 +36,16 @@ public class SecurityCodeService : ISecurityCodeService
 
     // ================= OTP =================
 
+    public async Task GenerateAndSendDeleteAccountOtpAsync(User user)
+    {
+        var email = user.Email.Value.ToLower().Trim();
+
+        await SendOtpAsync(
+            rateKey: $"DeleteAccount:Rate:{email}",
+            otpKey: $"DeleteAccount:Otp:{email}",
+            targetEmail: email);
+    }
+
     public async Task GenerateAndSendEmailVerificationOtpAsync(User user)
     {
         var email = user.Email.Value.ToLower().Trim();
@@ -61,6 +71,24 @@ public class SecurityCodeService : ISecurityCodeService
             rateKey: $"EmailChange:Rate:{currentEmail}",
             otpKey: $"EmailChange:Otp:{currentEmail}",
             newEmail: targetEmail);
+    }
+
+    public async Task<bool> VerifyDeleteAccountOtpAsync(string email, string otp)
+    {
+        email = email.ToLower().Trim();
+
+        var key = $"DeleteAccount:Otp:{email}";
+        var stored = await _cache.GetAsync<OtpData>(key);
+
+        if (stored is null)
+            return false;
+
+        if (stored.Code != otp)
+            return false;
+
+        await _cache.RemoveAsync(key);
+
+        return true;
     }
 
     public async Task<bool> VerifyOtpAsync(string email, string otp)

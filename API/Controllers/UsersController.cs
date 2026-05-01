@@ -83,6 +83,32 @@ namespace API.Controllers
             return result.ToActionResult();
         }
 
+        [HttpPost("delete-own-account/request/otp")]
+        [Authorize]
+        [SlidingWindowRateLimit(3, "10m")]
+        public async Task<IActionResult> RequestDeleteOwnAccount()
+        {
+            var result = await _mediator.Send(new RequestDeleteOwnAccountCommand());
+
+            return result.ToActionResult();
+        }
+
+        [HttpPost("delete-own-account/confirm/otp")]
+        [Authorize]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
+        public async Task<IActionResult> ConfirmDeleteOwnAccount([FromBody] ConfirmDeleteOwnAccountDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.Otp))
+                return BadRequest();
+
+            var command = new ConfirmDeleteOwnAccountCommand(dto.Otp);
+
+            var result = await _mediator.Send(command);
+
+            return result.ToActionResult();
+        }
+
+
         [HttpPost("{userId}/assign-role")]
         [Authorize(Policy = Permissions.Users_AssignRole)]
         [EnableRateLimiting(RateLimitPolicies.General_40)]

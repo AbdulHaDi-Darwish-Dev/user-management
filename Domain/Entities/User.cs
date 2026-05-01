@@ -11,6 +11,9 @@ namespace Domain.Entities
         public Email Email { get; private set; }
         public bool IsEmailVerified { get; private set; }
         public DateTime CreatedAt { get; private set; }
+        public bool IsDeleted { get; private set; }
+        public DateTime? DeletedAt { get; private set; }
+
 
         public UserSecurityProfile SecurityProfile { get; private set; }
 
@@ -31,6 +34,14 @@ namespace Domain.Entities
 
         public static User Create(ID id, Username username, PasswordHash passwordHash, Email email, bool isEmailVerified, DateTime createdAt)
             => new User(id, username, passwordHash, email, isEmailVerified, createdAt);
+
+        public void Delete()
+        {
+            if (IsDeleted) return;
+
+            IsDeleted = true;
+            DeletedAt = DateTime.UtcNow;
+        }
 
         public void ChangeUsername(Username newUsername)
         {
