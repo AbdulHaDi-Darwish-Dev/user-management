@@ -1,5 +1,5 @@
-﻿using Shared;
-using Domain.ValueObjects;
+﻿using Domain.ValueObjects;
+using BuildingBlocks.Shared.Core;
 
 namespace Application.Repositories
 {

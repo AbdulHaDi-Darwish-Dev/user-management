@@ -1,11 +1,11 @@
-﻿using API.Common;
-using API.RateLimiting.Constants;
-using Application.Authorization;
-using Application.UseCases.Permission;
-using MediatR;
-using Microsoft.AspNetCore.Authorization;
+﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Application.Authorization;
+using BuildingBlocks.Shared.API;
+using API.RateLimiting.Constants;
+using Application.UseCases.Permission;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.Authorization;
 
 namespace API.Controllers
 {

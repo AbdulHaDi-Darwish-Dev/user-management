@@ -1,4 +1,4 @@
-﻿using Shared;
+﻿using BuildingBlocks.Shared.Core;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using Application.Common.Interfaces;

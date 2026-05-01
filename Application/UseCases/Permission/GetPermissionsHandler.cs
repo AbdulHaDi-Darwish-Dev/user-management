@@ -1,7 +1,7 @@
-﻿using Shared;
-using MediatR;
+﻿using MediatR;
 using Application.DTOs;
 using Application.Repositories;
+using BuildingBlocks.Shared.Core;
 
 namespace Application.UseCases.Permission
 {

@@ -1,4 +1,4 @@
-﻿using Shared;
+﻿using BuildingBlocks.Shared.Core;
 using MediatR;
 using Application.DTOs;
 using Application.Repositories;

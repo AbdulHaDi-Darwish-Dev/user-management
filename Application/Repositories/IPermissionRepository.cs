@@ -1,4 +1,4 @@
-﻿using Shared;
+﻿using BuildingBlocks.Shared.Core;
 using Domain.Entities;
 using System.Linq.Expressions;
 

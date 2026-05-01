@@ -1,4 +1,4 @@
-﻿using Shared;
+﻿using BuildingBlocks.Shared.Core;
 using System.Text;
 using Infrastructure;
 using Domain.Entities;

@@ -1,8 +1,8 @@
 ﻿using MediatR;
-using API.Common;
 using API.Attributes;
 using Application.DTOs;
 using Microsoft.AspNetCore.Mvc;
+using BuildingBlocks.Shared.API;
 using Application.UseCases.Auth;
 using API.RateLimiting.Constants;
 using Microsoft.AspNetCore.RateLimiting;

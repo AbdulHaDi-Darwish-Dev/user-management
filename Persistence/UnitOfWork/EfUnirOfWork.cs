@@ -1,4 +1,4 @@
-﻿using Shared;
+﻿using BuildingBlocks.Shared.Core;
 using Application.Repositories;
 
 namespace Persistence.UnitOfWork

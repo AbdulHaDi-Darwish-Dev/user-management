@@ -1,8 +1,8 @@
-﻿using Shared;
-using MediatR;
+﻿using MediatR;
 using Domain.Entities;
 using Domain.ValueObjects;
 using Application.Repositories;
+using BuildingBlocks.Shared.Core;
 using Application.Services.Security;
 
 namespace Application.UseCases.Users

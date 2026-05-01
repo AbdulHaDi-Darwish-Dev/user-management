@@ -1,4 +1,4 @@
-﻿using Shared;
+﻿using BuildingBlocks.Shared.Core;
 using Application.DTOs;
 using Domain.ValueObjects;
 using Application.Services;

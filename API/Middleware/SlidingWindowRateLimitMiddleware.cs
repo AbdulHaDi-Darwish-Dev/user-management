@@ -1,5 +1,6 @@
 ﻿using API.Attributes;
 using Application.Common.Interfaces;
+using BuildingBlocks.Shared.Contracts;
 
 namespace API.Middleware
 {

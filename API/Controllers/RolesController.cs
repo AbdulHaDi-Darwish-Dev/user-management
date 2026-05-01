@@ -1,9 +1,9 @@
-﻿using API.Common;
+﻿using MediatR;
+using BuildingBlocks.Shared.API;
 using API.RateLimiting.Constants;
 using Application.Authorization;
 using Application.DTOs;
 using Application.UseCases.Roles;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;

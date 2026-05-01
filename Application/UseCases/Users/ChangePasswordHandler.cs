@@ -1,7 +1,7 @@
-﻿using Shared;
-using MediatR;
+﻿using MediatR;
 using Domain.ValueObjects;
 using Application.Repositories;
+using BuildingBlocks.Shared.Core;
 using Application.Services.Security;
 using Application.Common.Interfaces;
 
@@ -55,7 +55,7 @@ namespace Application.UseCases.Users
                     user.PasswordHash.Value);
 
                 if (isSame)
-                    return OutputResult<bool>.Fail("New password must be different" , ErrorCodes.InvalidCredentials);
+                    return OutputResult<bool>.Fail("New password must be different", ErrorCodes.InvalidCredentials);
 
                 // 🔒 3. تغيير كلمة المرور
                 var newHash = new PasswordHash(

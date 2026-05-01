@@ -1,7 +1,7 @@
-﻿using Shared;
-using Domain.Entities;
+﻿using Domain.Entities;
 using Domain.ValueObjects;
 using System.Linq.Expressions;
+using BuildingBlocks.Shared.Core;
 
 namespace Application.Repositories
 {

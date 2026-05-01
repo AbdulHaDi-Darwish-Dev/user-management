@@ -1,7 +1,8 @@
-﻿using Shared;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using BuildingBlocks.Shared.Core;
+using BuildingBlocks.Shared.Contracts;
 
-namespace API.Common
+namespace BuildingBlocks.Shared.API
 {
     public static class ResultExtensions
     {

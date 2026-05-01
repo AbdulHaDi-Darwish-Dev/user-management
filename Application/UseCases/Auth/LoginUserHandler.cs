@@ -1,11 +1,11 @@
-﻿using Shared;
-using MediatR;
+﻿using MediatR;
 using System.Data;
 using Domain.Entities;
 using Application.DTOs;
 using Domain.ValueObjects;
 using Application.Services;
 using Application.Repositories;
+using BuildingBlocks.Shared.Core;
 using Application.Services.Security;
 using Application.Common.Interfaces;
 

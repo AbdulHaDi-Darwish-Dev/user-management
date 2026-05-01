@@ -1,4 +1,4 @@
-﻿namespace Shared
+﻿namespace BuildingBlocks.Shared.Core
 {
     public abstract class AppException : Exception
     {

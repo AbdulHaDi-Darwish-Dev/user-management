@@ -1,4 +1,4 @@
-﻿using Shared;
+﻿using BuildingBlocks.Shared.Core;
 using System.Text.RegularExpressions;
 
 namespace Domain.ValueObjects

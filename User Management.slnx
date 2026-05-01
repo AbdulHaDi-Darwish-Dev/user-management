@@ -1,8 +1,10 @@
 <Solution>
   <Project Path="API/API.csproj" Id="93266143-f900-4604-9d0b-aceda0e0cb28" />
   <Project Path="Application/Application.csproj" Id="09754bab-4f20-478f-b5e1-2b2f14b9ad3a" />
+  <Project Path="BuildingBlocks.Shared.API/BuildingBlocks.Shared.API.csproj" />
+  <Project Path="BuildingBlocks.Shared.Contracts/BuildingBlocks.Shared.Contracts.csproj" Id="48451abd-78d6-41fb-aded-ada9028a370c" />
+  <Project Path="BuildingBlocks.Shared.Core/BuildingBlocks.Shared.Core.csproj" Id="ffa436d0-7bd5-4384-ae02-1f21478c392f" />
   <Project Path="Domain/Domain.csproj" Id="3a0f82f4-320f-4e9a-b6d0-9b7707940465" />
   <Project Path="Infrastructure/Infrastructure.csproj" Id="ec7e35c3-036b-43db-8afd-d5006a3bbc77" />
   <Project Path="Persistence/Persistence.csproj" />
-  <Project Path="Shared/Shared.csproj" Id="effcf420-42d1-4ce2-8886-d8848ef95b29" />
 </Solution>

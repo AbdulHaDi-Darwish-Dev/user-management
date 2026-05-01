@@ -1,4 +1,4 @@
-﻿using Shared;
+﻿using BuildingBlocks.Shared.Core;
 using MediatR;
 
 namespace Application.UseCases.Roles

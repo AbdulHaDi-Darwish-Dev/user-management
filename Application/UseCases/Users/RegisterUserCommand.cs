@@ -1,5 +1,5 @@
 ﻿using MediatR;
-using Shared;
+using BuildingBlocks.Shared.Core;
 
 namespace Application.UseCases.Users
 {

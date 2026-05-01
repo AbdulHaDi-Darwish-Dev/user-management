@@ -1,6 +1,6 @@
-﻿using Shared;
+﻿using BuildingBlocks.Shared.Core;
 
-namespace API.Common
+namespace BuildingBlocks.Shared.API
 {
     public static class ErrorMapper
     {

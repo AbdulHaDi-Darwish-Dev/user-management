@@ -1,9 +1,9 @@
-﻿using Shared;
-using MediatR;
+﻿using MediatR;
 using Application.DTOs;
 using Domain.ValueObjects;
 using Application.Repositories;
 using Application.Authorization;
+using BuildingBlocks.Shared.Core;
 using Application.Common.Interfaces;
 
 namespace Application.UseCases.Users

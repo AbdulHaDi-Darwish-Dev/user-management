@@ -1,4 +1,5 @@
 ﻿using API.RateLimiting.Policies;
+using BuildingBlocks.Shared.Contracts;
 
 namespace API.Extensions
 {

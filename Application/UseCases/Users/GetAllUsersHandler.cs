@@ -1,7 +1,7 @@
-﻿using Shared;
-using MediatR;
+﻿using MediatR;
 using Application.DTOs;
 using Application.Repositories;
+using BuildingBlocks.Shared.Core;
 
 namespace Application.UseCases.Users
 {
@@ -18,7 +18,7 @@ namespace Application.UseCases.Users
 
         public async Task<OutputResult<ICollection<UsersDto>>> Handle(
             GetAllUsersQuery request,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken1)
         {
             return await HandleWithErrorHandlingAsync(request, async q =>
             {
