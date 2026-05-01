@@ -46,6 +46,12 @@ namespace Persistence.Configurations
             builder.Property(u => u.CreatedAt)
                    .IsRequired();
 
+            builder.Property(u => u.IsDeleted)
+                   .HasDefaultValue(false);
+
+            builder.Property(u => u.DeletedAt)
+                   .IsRequired(false);
+
             builder.HasOne(u => u.SecurityProfile)
                    .WithOne(sp => sp.User)
                    .HasForeignKey<UserSecurityProfile>(sp => sp.UserId);
@@ -57,6 +63,8 @@ namespace Persistence.Configurations
             builder.HasIndex(u => u.Email)
                    .IsUnique()
                    .HasFilter("[Email] IS NOT NULL");
+
+            builder.HasQueryFilter(u => !u.IsDeleted);
         }
     }
 }
