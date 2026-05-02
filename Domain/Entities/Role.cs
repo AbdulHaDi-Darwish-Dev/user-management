@@ -1,4 +1,5 @@
 ﻿using Domain.ValueObjects;
+using BuildingBlocks.Shared.Core;
 
 namespace Domain.Entities
 {
@@ -35,8 +36,13 @@ namespace Domain.Entities
             var rolePermission = RolePermissions
                 .FirstOrDefault(p => p.PermissionId == permissionId);
 
-            if (rolePermission != null)
-                RolePermissions.Remove(rolePermission);
+            if (rolePermission == null)
+                throw new DomainException("Permission not found", ErrorCodes.NotFound);
+
+            if (RolePermissions.Count == 1)
+                throw new DomainException("Role must have at least one permission", ErrorCodes.ValidationError);
+
+            RolePermissions.Remove(rolePermission);
         }
     }
 }

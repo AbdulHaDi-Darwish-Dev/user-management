@@ -36,13 +36,17 @@ namespace Application.UseCases.Roles
                 // 1️⃣ جلب الـ Role مع RolePermissions
                 var roleResult = await _unitOfWork.Roles.GetForRemovePermissionAsync(r => r.Id == roleId);
                 if (!roleResult.Success)
-                    return OutputResult<bool>.Fail("Role not found", ErrorCodes.NotFound);
+                    return OutputResult<bool>.Fail(
+                        "Role not found",
+                        ErrorCodes.NotFound);
 
                 var role = roleResult.Result;
 
                 // 2️⃣ Authorization
                 if (currentUserRoleLevel <= role.RoleLevel)
-                    return OutputResult<bool>.Fail("You cannot remove permission from role with equal or higher your level", ErrorCodes.Forbidden);
+                    return OutputResult<bool>.Fail(
+                        "You cannot remove permission from role with equal or higher your level",
+                        ErrorCodes.Forbidden);
 
                 // 3️⃣ حذف الـ permissions من الـ Role
                 var anyRemoved = false;
@@ -54,7 +58,7 @@ namespace Application.UseCases.Roles
                     if (rolePermission == null)
                         return OutputResult<bool>.Fail(
                             $"Permission {pid} not assigned to role",
-                            ErrorCodes.PermissionNotFound);
+                            ErrorCodes.NotFound);
 
                     role.RemovePermission(permId);
                     anyRemoved = true;

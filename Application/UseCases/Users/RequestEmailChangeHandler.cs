@@ -78,11 +78,11 @@ namespace Application.UseCases.Users
                 // 5️⃣ إرسال verification للإيميل الجديد
                 switch (request.TypeVerification)
                 {
-                    case EmailChangeTypeVerification.Otp:
+                    case EmailChangeVerificationType.Otp:
                         await _otpService.GenerateAndSendEmailChangeVerificationOtpAsync(user, newEmail);
                         break;
 
-                    case EmailChangeTypeVerification.Token:
+                    case EmailChangeVerificationType.Token:
                         await _otpService.GenerateAndSendEmailChangeVerificationUrlAsync(user, newEmail);
                         break;
                 }

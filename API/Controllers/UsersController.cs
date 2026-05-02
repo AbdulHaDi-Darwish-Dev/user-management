@@ -63,7 +63,7 @@ namespace API.Controllers
             return result.ToActionResult();
         }
 
-        [HttpPut]
+        [HttpPatch("me")]
         [Authorize(Policy = Permissions.Users_Update_Own)]
         [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> UpdateProfile([FromBody] UpdateProfileDto dto)
@@ -83,7 +83,7 @@ namespace API.Controllers
             return result.ToActionResult();
         }
 
-        [HttpPost("delete-own-account/request/otp")]
+        [HttpPost("me/delete/request")]
         [Authorize(Policy = Permissions.Users_Delete_Own)]
         [SlidingWindowRateLimit(3, "10m")]
         public async Task<IActionResult> RequestDeleteOwnAccount()
@@ -93,7 +93,7 @@ namespace API.Controllers
             return result.ToActionResult();
         }
 
-        [HttpPost("delete-own-account/confirm/otp")]
+        [HttpPost("me/delete/confirm")]
         [Authorize(Policy = Permissions.Users_Delete_Own)]
         [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> ConfirmDeleteOwnAccount([FromBody] ConfirmDeleteOwnAccountDto dto)
@@ -108,7 +108,19 @@ namespace API.Controllers
             return result.ToActionResult();
         }
 
-        [HttpPost("{userId}/assign-role")]
+        [HttpDelete("{userId}")]
+        [Authorize(Policy = Permissions.Users_Delete)]
+        [EnableRateLimiting(RateLimitPolicies.General_40)]
+        public async Task<IActionResult> DeleteUserByAdmin([FromRoute] string userId)
+        {
+            var command = new DeleteAccountByAdminCommand(userId);
+
+            var result = await _mediator.Send(command);
+
+            return result.ToActionResult();
+        }
+
+        [HttpPost("{userId}/roles")]
         [Authorize(Policy = Permissions.Users_AssignRole)]
         [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> AssignRole([FromRoute] string userId, [FromBody] AssignRoleDto dto)
@@ -123,7 +135,7 @@ namespace API.Controllers
             return result.ToActionResult();
         }
 
-        [HttpPost("{userId}/assign-roles")]
+        [HttpPost("{userId}/roles/bulk")]
         [Authorize(Policy = Permissions.Users_AssignRole)]
         [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> AssignRoles([FromRoute] string userId, [FromBody] AssignRolesDto dto)
@@ -138,22 +150,19 @@ namespace API.Controllers
             return result.ToActionResult();
         }
 
-        [HttpDelete("{userId}/remove-role")]
+        [HttpDelete("{userId}/roles/{roleId}")]
         [Authorize(Policy = Permissions.Users_RemoveRole)]
         [EnableRateLimiting(RateLimitPolicies.General_40)]
-        public async Task<IActionResult> RemoveRole([FromRoute] string userId, [FromBody] RemoveRoleFromUserDto dto)
+        public async Task<IActionResult> RemoveRole([FromRoute] string userId, [FromRoute] string roleId)
         {
-            if (dto.RoleId == null)
-                return BadRequest();
-
-            var command = new RemoveRoleFromUserCommand(userId, dto.RoleId);
+            var command = new RemoveRoleFromUserCommand(userId, roleId);
 
             var result = await _mediator.Send(command);
 
             return result.ToActionResult();
         }
 
-        [HttpDelete("{userId}/remove-roles")]
+        [HttpDelete("{userId}/roles")]
         [Authorize(Policy = Permissions.Users_RemoveRole)]
         [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> RemoveRoles([FromRoute] string userId, [FromBody] RemoveRolesFromUserDto dto)
@@ -168,7 +177,7 @@ namespace API.Controllers
             return result.ToActionResult();
         }
 
-        [HttpPost("forgot-password/otp")]
+        [HttpPost("password/reset/request")]
         [SlidingWindowRateLimit(3, "10m")]
         public async Task<IActionResult> RequestPasswordResetByOtp([FromBody] ForgotPasswordDto dto)
         {
@@ -182,7 +191,7 @@ namespace API.Controllers
             return result.ToActionResult();
         }
 
-        [HttpPost("forgot-password/token")]
+        [HttpPost("password/reset/request/token")]
         [SlidingWindowRateLimit(3, "10m")]
         public async Task<IActionResult> RequestPasswordResetByToken([FromBody] ForgotPasswordDto dto)
         {
@@ -196,7 +205,7 @@ namespace API.Controllers
             return result.ToActionResult();
         }
 
-        [HttpPost("reset-password/otp")]
+        [HttpPost("password/reset/confirm")]
         [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> ResetPasswordByOtp([FromBody] ResetPasswordOtpDto dto)
         {
@@ -212,7 +221,7 @@ namespace API.Controllers
             return result.ToActionResult();
         }
 
-        [HttpPost("reset-password/token")]
+        [HttpPost("password/reset/confirm/token")]
         [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> ResetPasswordByToken([FromBody] ResetPasswordTokenDto dto)
         {
@@ -227,7 +236,7 @@ namespace API.Controllers
             return result.ToActionResult();
         }
 
-        [HttpPost("change-password")]
+        [HttpPost("me/password")]
         [Authorize]
         [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordDto dto)
@@ -243,7 +252,7 @@ namespace API.Controllers
             return result.ToActionResult();
         }
 
-        [HttpPost("change-email/request/otp")]
+        [HttpPost("me/email/request")]
         [Authorize]
         [SlidingWindowRateLimit(3, "10m")]
         public async Task<IActionResult> RequestEmailChangeByOtp([FromBody] RequestEmailChangeDto dto)
@@ -252,14 +261,14 @@ namespace API.Controllers
                 string.IsNullOrWhiteSpace(dto.NewEmail))
                 return BadRequest();
 
-            var command = new RequestEmailChangeCommand(dto.CurrentPassword, dto.NewEmail, EmailChangeTypeVerification.Otp);
+            var command = new RequestEmailChangeCommand(dto.CurrentPassword, dto.NewEmail, EmailChangeVerificationType.Otp);
 
             var result = await _mediator.Send(command);
 
             return result.ToActionResult();
         }
 
-        [HttpPost("change-email/request/token")]
+        [HttpPost("me/email/request/token")]
         [Authorize]
         [SlidingWindowRateLimit(3, "10m")]
         public async Task<IActionResult> RequestEmailChangeByToken([FromBody] RequestEmailChangeDto dto)
@@ -268,14 +277,14 @@ namespace API.Controllers
                 string.IsNullOrWhiteSpace(dto.NewEmail))
                 return BadRequest();
 
-            var command = new RequestEmailChangeCommand(dto.CurrentPassword, dto.NewEmail, EmailChangeTypeVerification.Token);
+            var command = new RequestEmailChangeCommand(dto.CurrentPassword, dto.NewEmail, EmailChangeVerificationType.Token);
 
             var result = await _mediator.Send(command);
 
             return result.ToActionResult();
         }
 
-        [HttpPost("change-email/confirm/otp")]
+        [HttpPost("me/email/confirm")]
         [Authorize]
         [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> ConfirmEmailChangeByOtp([FromBody] ConfirmEmailChangeOtpDto dto)
@@ -292,7 +301,7 @@ namespace API.Controllers
             return result.ToActionResult();
         }
 
-        [HttpGet("change-email/confirm/token")]
+        [HttpGet("me/email/confirm")]
         [Authorize]
         [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> ConfirmEmailChangeByToken([FromQuery] string token)

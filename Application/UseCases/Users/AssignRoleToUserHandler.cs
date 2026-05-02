@@ -34,7 +34,7 @@ namespace Application.UseCases.Users
                 var currentUserRoleLevel = _currentUser.RoleLevel;
 
                 // 1. Get User with Roles
-                var userResult = await _unitOfWork.Users.GetUserWithRolesAsync(userId);
+                var userResult = await _unitOfWork.Users.GetTrackingUserWithUserRolesAsync(userId);
                 if (!userResult.Success)
                     return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
 

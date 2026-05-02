@@ -15,7 +15,7 @@ namespace Application.Repositories
 
         Task<OutputResult<User>> GetUserForChangeEmailAsync(Expression<Func<User, bool>> filter);
 
-        Task <OutputResult<User>> GetUserForChangePasswordAsync(Expression<Func<User, bool>> filter);
+        Task<OutputResult<User>> GetUserForChangePasswordAsync(Expression<Func<User, bool>> filter);
 
         Task<OutputResult<ICollection<ID>>> GetUserIdsByRoleIdAsync(ID roleId);
 
@@ -23,7 +23,7 @@ namespace Application.Repositories
 
         Task<OutputResult<User>> GetWithoutRolesAsync(Expression<Func<User, bool>> filter);
 
-        Task<OutputResult<User>> GetUserWithRolesAsync(ID userId);
+        Task<OutputResult<User>> GetTrackingUserWithUserRolesAsync(ID userId);
 
         Task<OutputResult<User>> GetUserWithRolesForRemoveAsync(ID userId);
 

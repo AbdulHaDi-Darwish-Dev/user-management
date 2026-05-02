@@ -1,8 +1,8 @@
-﻿using BuildingBlocks.Shared.Core;
-using Domain.Entities;
+﻿using Domain.Entities;
 using Domain.ValueObjects;
 using System.Linq.Expressions;
 using Application.Repositories;
+using BuildingBlocks.Shared.Core;
 using Microsoft.EntityFrameworkCore;
 
 namespace Persistence.Repositories
@@ -160,7 +160,7 @@ namespace Persistence.Repositories
             }
         }
 
-        public async Task<OutputResult<User>> GetUserWithRolesAsync(ID userId)
+        public async Task<OutputResult<User>> GetTrackingUserWithUserRolesAsync(ID userId)
         {
             try
             {

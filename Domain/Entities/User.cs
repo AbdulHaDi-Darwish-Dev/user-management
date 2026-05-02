@@ -96,8 +96,13 @@ namespace Domain.Entities
         {
             var userRole = UserRoles.FirstOrDefault(x => x.RoleId == roleId);
 
-            if (userRole is not null)
-                UserRoles.Remove(userRole);
+            if (userRole == null)
+                throw new DomainException("Role not found", ErrorCodes.NotFound);
+
+            if (UserRoles.Count == 1)
+                throw new DomainException("User must have at least one role", ErrorCodes.ValidationError);
+
+            UserRoles.Remove(userRole);
         }
 
         public void AddRole(ID roleId)
