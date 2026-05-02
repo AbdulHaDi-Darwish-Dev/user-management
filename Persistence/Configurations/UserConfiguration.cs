@@ -64,6 +64,9 @@ namespace Persistence.Configurations
                    .IsUnique()
                    .HasFilter("[Email] IS NOT NULL");
 
+            builder.HasIndex(u => u.Username)
+                   .IsUnique();
+
             builder.HasQueryFilter(u => !u.IsDeleted);
         }
     }
