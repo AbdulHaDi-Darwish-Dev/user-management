@@ -49,6 +49,7 @@ namespace Persistence.Repositories
             try
             {
                 var exists = await _context.Users
+                    .IgnoreQueryFilters()
                     .AnyAsync(filter);
 
                 return OutputResult<bool>.Ok(exists);
