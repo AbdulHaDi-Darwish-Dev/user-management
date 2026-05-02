@@ -9,10 +9,15 @@ namespace Domain.Entities
 
         public ICollection<RolePermission> RolePermissions { get; private set; }
 
-        public Permission(ID id, PermissionName permissionName)
+        private Permission(ID id, PermissionName permissionName)
         {
             Id = id;
             PermissionName = permissionName;
+        }
+
+        public static Permission Create(ID id, PermissionName permissionName)
+        {
+            return new Permission(id, permissionName);
         }
     }
 }

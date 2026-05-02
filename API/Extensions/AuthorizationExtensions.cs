@@ -24,6 +24,9 @@ namespace API.Extensions
                 options.AddPolicy(Permissions.Users_Delete, policy =>
                     policy.Requirements.Add(new PermissionRequirement(Permissions.Users_Delete)));
 
+                options.AddPolicy(Permissions.Users_Delete_Own, policy =>
+                    policy.Requirements.Add(new PermissionRequirement(Permissions.Users_Delete_Own)));
+
                 options.AddPolicy(Permissions.Users_AssignRole, policy =>
                     policy.Requirements.Add(new PermissionRequirement(Permissions.Users_AssignRole)));
 

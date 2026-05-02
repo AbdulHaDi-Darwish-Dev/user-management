@@ -8,6 +8,7 @@
         public const string Users_Create = "Users.Create";
         public const string Users_Update_Own = "Users.Update.Own";
         public const string Users_Delete = "Users.Delete";
+        public const string Users_Delete_Own = "Users.Delete.Own";
         public const string Users_AssignRole = "Users.AssignRole";
         public const string Users_RemoveRole = "Users.RemoveRole";
 

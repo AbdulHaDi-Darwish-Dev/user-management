@@ -45,7 +45,7 @@ namespace Application.UseCases.Roles
                 var role = roleResult.Result;
 
                 // 2️⃣ Authorization
-                if (currentUserRoleLevel <= role.RoleLevel)
+                if (currentUserRoleLevel < role.RoleLevel)
                     return OutputResult<bool>.Fail(
                         "You cannot assign permission to role with equal or higher your level",
                         ErrorCodes.Forbidden);
@@ -80,11 +80,11 @@ namespace Application.UseCases.Roles
 
                     var permissionName = permissionMap[permId];
 
-                    // ❌ المستخدم لا يمتلكها
-                    if (!currentUserPermissionsSet.Contains(permissionName))
-                        return OutputResult<bool>.Fail(
-                            $"You cannot assign permission {permissionName} that you don't own",
-                            ErrorCodes.Forbidden);
+                    //// ❌ المستخدم لا يمتلكها
+                    //if (!currentUserPermissionsSet.Contains(permissionName))
+                    //    return OutputResult<bool>.Fail(
+                    //        $"You cannot assign permission {permissionName} that you don't own",
+                    //        ErrorCodes.Forbidden);
 
                     validPermissions.Add(permId);
                 }

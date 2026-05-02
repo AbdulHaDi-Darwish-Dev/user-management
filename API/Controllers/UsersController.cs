@@ -64,7 +64,7 @@ namespace API.Controllers
         }
 
         [HttpPut]
-        [Authorize]
+        [Authorize(Policy = Permissions.Users_Update_Own)]
         [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> UpdateProfile([FromBody] UpdateProfileDto dto)
         {
@@ -84,7 +84,7 @@ namespace API.Controllers
         }
 
         [HttpPost("delete-own-account/request/otp")]
-        [Authorize]
+        [Authorize(Policy = Permissions.Users_Delete_Own)]
         [SlidingWindowRateLimit(3, "10m")]
         public async Task<IActionResult> RequestDeleteOwnAccount()
         {
@@ -94,7 +94,7 @@ namespace API.Controllers
         }
 
         [HttpPost("delete-own-account/confirm/otp")]
-        [Authorize]
+        [Authorize(Policy = Permissions.Users_Delete_Own)]
         [EnableRateLimiting(RateLimitPolicies.General_40)]
         public async Task<IActionResult> ConfirmDeleteOwnAccount([FromBody] ConfirmDeleteOwnAccountDto dto)
         {
@@ -107,7 +107,6 @@ namespace API.Controllers
 
             return result.ToActionResult();
         }
-
 
         [HttpPost("{userId}/assign-role")]
         [Authorize(Policy = Permissions.Users_AssignRole)]
