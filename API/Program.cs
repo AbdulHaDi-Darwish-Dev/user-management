@@ -2,9 +2,12 @@ using Application;
 using Persistence;
 using API.Extensions;
 using Infrastructure;
+using BuildingBlocks.Logging;
 using Infrastructure.Authentication.Jwt;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddSharedLogging();
 
 builder.Services.AddCorsPolicy();
 builder.Services.AddControllers();

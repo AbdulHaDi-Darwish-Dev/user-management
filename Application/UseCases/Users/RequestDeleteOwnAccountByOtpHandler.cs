@@ -4,6 +4,7 @@ using Application.Services;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
 using Application.Common.Interfaces;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Users
 {
@@ -17,11 +18,15 @@ namespace Application.UseCases.Users
 
         private readonly ISecurityCodeService _securityCodeService;
 
+        private readonly ILogger<RequestDeleteOwnAccountByOtpHandler> _logger;
+
         public RequestDeleteOwnAccountByOtpHandler(
             IUnitOfWork unitOfWork,
             ICurrentUser currentUser,
-            ISecurityCodeService securityCodeService)
+            ISecurityCodeService securityCodeService,
+            ILogger<RequestDeleteOwnAccountByOtpHandler> logger) : base(logger)
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
             _securityCodeService = securityCodeService;
@@ -31,7 +36,7 @@ namespace Application.UseCases.Users
             RequestDeleteOwnAccountCommand request,
             CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async _ =>
+            return await HandleWithErrorHandlingAsync(request, nameof(RequestDeleteOwnAccountByOtpHandler), async _ =>
             {
                 var currentUserId = ID.From(_currentUser.UserId);
 

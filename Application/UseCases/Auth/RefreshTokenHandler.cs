@@ -5,6 +5,7 @@ using Domain.ValueObjects;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
 using Application.Services.Security;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Auth
 {
@@ -16,19 +17,23 @@ namespace Application.UseCases.Auth
         private readonly IUnitOfWork _unitOfWork;
         private readonly IJwtTokenService _jwtService;
 
+        private readonly ILogger<RefreshTokenHandler> _logger;
+
         public RefreshTokenHandler(
             ITokenHasher hasher,
             IUnitOfWork unitOfWork,
-            IJwtTokenService jwtService)
+            IJwtTokenService jwtService,
+            ILogger<RefreshTokenHandler> logger) : base(logger)
         {
             _hasher = hasher;
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _jwtService = jwtService;
         }
 
         public async Task<OutputResult<RefreshTokenDto>> Handle(RefreshTokenCommand request, CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async c =>
+            return await HandleWithErrorHandlingAsync(request, nameof(RefreshTokenHandler), async c =>
             {
                 var tokenHash = _hasher.Hash(c.RefreshToken);
                 var token = new Token(tokenHash);

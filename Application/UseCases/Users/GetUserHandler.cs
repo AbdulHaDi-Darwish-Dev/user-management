@@ -5,6 +5,7 @@ using Application.Repositories;
 using Application.Authorization;
 using BuildingBlocks.Shared.Core;
 using Application.Common.Interfaces;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Users
 {
@@ -16,11 +17,15 @@ namespace Application.UseCases.Users
         private readonly ICurrentUser _currentUser;
         private readonly IPermissionService _permissionService;
 
+        private readonly ILogger<GetUserHandler> _logger;
+
         public GetUserHandler(
             IUnitOfWork unitOfWork,
             ICurrentUser currentUser,
-            IPermissionService permissionService)
+            IPermissionService permissionService,
+            ILogger<GetUserHandler> logger) : base(logger)
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
             _permissionService = permissionService;
@@ -30,7 +35,7 @@ namespace Application.UseCases.Users
             GetUserQuery request,
             CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async q =>
+            return await HandleWithErrorHandlingAsync(request, nameof(GetUserHandler), async q =>
             {
                 var targetUserId = ID.From(q.Id);
                 var currentUserId = ID.From(_currentUser.UserId);

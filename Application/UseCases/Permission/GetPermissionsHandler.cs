@@ -2,6 +2,7 @@
 using Application.DTOs;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Permission
 {
@@ -11,14 +12,19 @@ namespace Application.UseCases.Permission
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public GetPermissionsHandler(IUnitOfWork unitOfWork)
+        private readonly ILogger<GetPermissionsHandler> _logger;
+
+        public GetPermissionsHandler(
+            IUnitOfWork unitOfWork,
+            ILogger<GetPermissionsHandler> logger) : base(logger)
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
         }
 
         public async Task<OutputResult<ICollection<PermissionDto>>> Handle(GetPermissionsQuery request, CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async q =>
+            return await HandleWithErrorHandlingAsync(request, nameof(GetPermissionsHandler), async q =>
             {
                 var permissionsResult = await _unitOfWork.Permissions.GetAllAsync();
 

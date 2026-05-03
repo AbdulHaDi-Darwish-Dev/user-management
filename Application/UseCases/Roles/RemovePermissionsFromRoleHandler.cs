@@ -1,7 +1,8 @@
-﻿using BuildingBlocks.Shared.Core;
-using MediatR;
+﻿using MediatR;
 using Domain.ValueObjects;
 using Application.Repositories;
+using BuildingBlocks.Shared.Core;
+using Microsoft.Extensions.Logging;
 using Application.Common.Interfaces;
 
 namespace Application.UseCases.Roles
@@ -16,21 +17,25 @@ namespace Application.UseCases.Roles
 
         private readonly ICurrentUser _currentUser;
 
+        private readonly ILogger<RemovePermissionsFromRoleHandler> _logger;
+
         public RemovePermissionsFromRoleHandler(
             ICacheService cache,
             IUnitOfWork unitOfWork,
-            ICurrentUser currentUser)
+            ICurrentUser currentUser,
+            ILogger<RemovePermissionsFromRoleHandler> logger) : base(logger)
         {
             _cache = cache;
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
         }
 
         public async Task<OutputResult<bool>> Handle(RemovePermissionsFromRoleCommand request, CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async c =>
+            return await HandleWithErrorHandlingAsync(request, nameof(RemovePermissionsFromRoleHandler), async _ =>
             {
-                var roleId = ID.From(c.RoleId);
+                var roleId = ID.From(request.RoleId);
                 var currentUserRoleLevel = new RoleLevel(_currentUser.RoleLevel);
 
                 // 1️⃣ جلب الـ Role مع RolePermissions
@@ -50,7 +55,7 @@ namespace Application.UseCases.Roles
 
                 // 3️⃣ حذف الـ permissions من الـ Role
                 var anyRemoved = false;
-                foreach (var pid in c.PermissionIds)
+                foreach (var pid in request.PermissionIds)
                 {
                     var permId = ID.From(pid);
 

@@ -3,6 +3,7 @@ using Domain.Entities;
 using Domain.ValueObjects;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
+using Microsoft.Extensions.Logging;
 using Application.Services.Security;
 
 namespace Application.UseCases.Users
@@ -14,17 +15,21 @@ namespace Application.UseCases.Users
         private readonly IUnitOfWork _unitOfWork;
         private readonly IPasswordHasher _passwordHasher;
 
+        private readonly ILogger<RegisterUserHandler> _logger;
+
         public RegisterUserHandler(
             IUnitOfWork unitOfWork,
-            IPasswordHasher passwordHasher)
+            IPasswordHasher passwordHasher,
+            ILogger<RegisterUserHandler> logger) : base(logger)
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _passwordHasher = passwordHasher;
         }
 
         public async Task<OutputResult<bool>> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async c =>
+            return await HandleWithErrorHandlingAsync(request, nameof(RegisterUserHandler), async c =>
             {
                 // 1️⃣ التحقق من التكرار
                 var username = new Username(c.Username);

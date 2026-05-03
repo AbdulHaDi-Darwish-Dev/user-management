@@ -2,6 +2,7 @@
 using Domain.ValueObjects;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
+using Microsoft.Extensions.Logging;
 using Application.Services.Security;
 
 namespace Application.UseCases.Auth
@@ -10,20 +11,26 @@ namespace Application.UseCases.Auth
         : BaseHandler<LogoutUserCommand, bool>,
           IRequestHandler<LogoutUserCommand, OutputResult<bool>>
     {
-        private readonly IUnitOfWork _unitOfWork;
         private readonly ITokenHasher _hasher;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public LogoutUserHandler(IUnitOfWork unitOfWork, ITokenHasher hasher)
+        private readonly ILogger<LogoutUserHandler> _logger;
+
+        public LogoutUserHandler(
+            IUnitOfWork unitOfWork,
+            ITokenHasher hasher,
+            ILogger<LogoutUserHandler> logger) : base(logger)
         {
-            _unitOfWork = unitOfWork;
             _hasher = hasher;
+            _logger = logger;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task<OutputResult<bool>> Handle(
             LogoutUserCommand request,
             CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async c =>
+            return await HandleWithErrorHandlingAsync(request, nameof(LogoutUserHandler), async c =>
             {
                 var tokenHash = _hasher.Hash(c.RefreshToken);
                 var token = new Token(tokenHash);

@@ -3,6 +3,8 @@ using Domain.ValueObjects;
 using Application.Services;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
+using Microsoft.Extensions.Logging;
+using System.Reflection.Metadata.Ecma335;
 
 namespace Application.UseCases.Users
 {
@@ -13,10 +15,14 @@ namespace Application.UseCases.Users
         private readonly IUnitOfWork _unitOfWork;
         private readonly ISecurityCodeService _otpService;
 
+        private readonly ILogger<RequestPasswordResetHandler> _logger;
+
         public RequestPasswordResetHandler(
             IUnitOfWork unitOfWork,
-            ISecurityCodeService otpService)
+            ISecurityCodeService otpService,
+            ILogger<RequestPasswordResetHandler> logger) : base(logger)
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _otpService = otpService;
         }
@@ -25,7 +31,7 @@ namespace Application.UseCases.Users
             RequestPasswordResetCommand request,
             CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async _ =>
+            return await HandleWithErrorHandlingAsync(request, nameof(RequestPasswordResetHandler), async _ =>
             {
                 var email = new Email(request.Email);
 

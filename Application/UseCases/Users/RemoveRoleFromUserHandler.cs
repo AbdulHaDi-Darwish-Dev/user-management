@@ -4,6 +4,7 @@ using Domain.ValueObjects;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
 using Application.Common.Interfaces;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Users
 {
@@ -15,19 +16,23 @@ namespace Application.UseCases.Users
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentUser _currentUser;
 
+        private readonly ILogger<RemoveRoleFromUserHandler> _logger;
+
         public RemoveRoleFromUserHandler(
             ICacheService cache,
             IUnitOfWork unitOfWork,
-            ICurrentUser currentUser)
+            ICurrentUser currentUser,
+            ILogger<RemoveRoleFromUserHandler> logger) : base(logger)
         {
             _cache = cache;
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
         }
 
         public async Task<OutputResult<bool>> Handle(RemoveRoleFromUserCommand request, CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async c =>
+            return await HandleWithErrorHandlingAsync(request, nameof(RemoveRoleFromUserHandler), async _ =>
             {
                 var userId = ID.From(request.UserId);
                 var roleIds = request.RoleIds.Select(ID.From).ToHashSet();

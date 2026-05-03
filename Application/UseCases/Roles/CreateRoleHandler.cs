@@ -1,9 +1,11 @@
-﻿using MediatR;
+﻿using Application.Common.Interfaces;
+using Application.Repositories;
+using Application.UseCases.Users;
+using BuildingBlocks.Shared.Core;
 using Domain.Entities;
 using Domain.ValueObjects;
-using Application.Repositories;
-using BuildingBlocks.Shared.Core;
-using Application.Common.Interfaces;
+using MediatR;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Roles
 {
@@ -14,8 +16,14 @@ namespace Application.UseCases.Roles
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentUser _currentUser;
 
-        public CreateRoleHandler(IUnitOfWork unitOfWork, ICurrentUser currentUser)
+        private readonly ILogger<CreateRoleHandler> _logger;
+
+        public CreateRoleHandler(
+            IUnitOfWork unitOfWork,
+            ICurrentUser currentUser,
+            ILogger<CreateRoleHandler> logger) : base(logger)
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
         }
@@ -23,7 +31,7 @@ namespace Application.UseCases.Roles
 
         public async Task<OutputResult<bool>> Handle(CreateRoleCommand request, CancellationToken ct)
         {
-            return await HandleWithErrorHandlingAsync(request, async c =>
+            return await HandleWithErrorHandlingAsync(request, nameof(CreateRoleHandler), async c =>
             {
                 var roleName = new RoleName(c.Name);
                 var roleLevel = new RoleLevel(c.Level);

@@ -8,6 +8,7 @@ using Application.Repositories;
 using BuildingBlocks.Shared.Core;
 using Application.Services.Security;
 using Application.Common.Interfaces;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Auth
 {
@@ -22,15 +23,19 @@ namespace Application.UseCases.Auth
         private readonly IJwtTokenService _jwtService;
         private readonly IPasswordHasher _passwordHasher;
 
+        private readonly ILogger<LoginUserHandler> _logger;
+
         public LoginUserHandler(
             ICacheService cache,
             IUnitOfWork unitOfWork,
             ISecurityCodeService otpService,
             ITokenHasher tokenHasher,
             IJwtTokenService jwtService,
-            IPasswordHasher passwordHasher)
+            IPasswordHasher passwordHasher,
+            ILogger<LoginUserHandler> logger) : base(logger)
         {
             _cache = cache;
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _passwordHasher = passwordHasher;
             _tokenHasher = tokenHasher;
@@ -40,7 +45,7 @@ namespace Application.UseCases.Auth
 
         public async Task<OutputResult<LoginResponseDto>> Handle(LoginUserCommand request, CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async c =>
+            return await HandleWithErrorHandlingAsync(request, nameof(LoginUserHandler), async c =>
             {
                 User? user = null;
 

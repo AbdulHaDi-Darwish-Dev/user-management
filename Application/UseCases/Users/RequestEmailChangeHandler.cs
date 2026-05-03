@@ -5,6 +5,7 @@ using Application.Repositories;
 using BuildingBlocks.Shared.Core;
 using Application.Common.Interfaces;
 using Application.Services.Security;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Users
 {
@@ -17,12 +18,16 @@ namespace Application.UseCases.Users
         private readonly IPasswordHasher _passwordHasher;
         private readonly ISecurityCodeService _otpService;
 
+        private readonly ILogger<RequestEmailChangeHandler> _logger;
+
         public RequestEmailChangeHandler(
             IUnitOfWork unitOfWork,
             ICurrentUser currentUser,
             IPasswordHasher passwordHasher,
-            ISecurityCodeService otpService)
+            ISecurityCodeService otpService,
+            ILogger<RequestEmailChangeHandler> logger) : base(logger)
         {
+            _logger = logger;
             _otpService = otpService;
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
@@ -33,7 +38,7 @@ namespace Application.UseCases.Users
             RequestEmailChangeCommand request,
             CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async _ =>
+            return await HandleWithErrorHandlingAsync(request, nameof(RequestEmailChangeHandler), async _ =>
             {
                 var currentUserId = ID.From(_currentUser.UserId);
 

@@ -1,0 +1,420 @@
+2026-05-03 15:10:39.554 +03:00 [INF] User profile is available. Using 'C:\Users\User\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-03 15:10:39.856 +03:00 [INF] Now listening on: https://localhost:7284
+2026-05-03 15:10:39.860 +03:00 [INF] Now listening on: http://localhost:5209
+2026-05-03 15:10:39.950 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-03 15:10:39.952 +03:00 [INF] Hosting environment: Development
+2026-05-03 15:10:39.953 +03:00 [INF] Content root path: E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\API
+2026-05-03 15:12:43.999 +03:00 [INF] User profile is available. Using 'C:\Users\User\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-03 15:12:44.269 +03:00 [INF] Now listening on: https://localhost:7284
+2026-05-03 15:12:44.270 +03:00 [INF] Now listening on: http://localhost:5209
+2026-05-03 15:12:44.373 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-03 15:12:44.375 +03:00 [INF] Hosting environment: Development
+2026-05-03 15:12:44.404 +03:00 [INF] Content root path: E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\API
+2026-05-03 15:13:09.708 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/index.html - null null
+2026-05-03 15:13:10.049 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/index.html - 200 null text/html;charset=utf-8 357.3413ms
+2026-05-03 15:13:10.452 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_vs/browserLink - null null
+2026-05-03 15:13:10.452 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-03 15:13:10.484 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - 200 14911 application/javascript; charset=utf-8 31.446ms
+2026-05-03 15:13:10.530 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_vs/browserLink - 200 null text/javascript; charset=UTF-8 77.9813ms
+2026-05-03 15:13:11.161 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - null null
+2026-05-03 15:13:11.187 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 25.889ms
+2026-05-03 15:13:15.703 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/api/users - null null
+2026-05-03 15:13:17.674 +03:00 [INF] Executing endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 15:13:17.702 +03:00 [INF] Route matched with {action = "GetAll", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller API.Controllers.UsersController (API).
+2026-05-03 15:13:17.716 +03:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-05-03 15:13:17.719 +03:00 [INF] Getting all users
+2026-05-03 15:13:19.109 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'RefreshToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 15:13:19.112 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserRole'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 15:13:19.114 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserSecurityProfile'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 15:13:20.758 +03:00 [INF] Executed DbCommand (59ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[CreatedAt], [u].[DeletedAt], [u].[Email], [u].[IsDeleted], [u].[IsEmailVerified], [u].[PasswordHash], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 15:13:20.913 +03:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[RoleId], [t].[UserId], [t].[Id0], [t].[RoleLevel], [t].[RoleName], [u].[Id]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[RoleId], [u0].[UserId], [r].[Id] AS [Id0], [r].[RoleLevel], [r].[RoleName]
+    FROM [UserRoles] AS [u0]
+    INNER JOIN [Roles] AS [r] ON [u0].[RoleId] = [r].[Id]
+) AS [t] ON [u].[Id] = [t].[UserId]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 15:13:20.944 +03:00 [INF] Executing ObjectResult, writing value of type 'BuildingBlocks.Shared.Contracts.ApiResponse`1[[System.Collections.Generic.ICollection`1[[Application.DTOs.UsersDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-03 15:13:20.964 +03:00 [INF] Executed action API.Controllers.UsersController.GetAll (API) in 3254.0777ms
+2026-05-03 15:13:20.968 +03:00 [INF] Executed endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 15:13:20.977 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/api/users - 200 null application/json; charset=utf-8 5273.6383ms
+2026-05-03 15:37:50.154 +03:00 [INF] User profile is available. Using 'C:\Users\User\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-03 15:37:50.416 +03:00 [INF] Now listening on: https://localhost:7284
+2026-05-03 15:37:50.418 +03:00 [INF] Now listening on: http://localhost:5209
+2026-05-03 15:37:50.496 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-03 15:37:50.499 +03:00 [INF] Hosting environment: Development
+2026-05-03 15:37:50.500 +03:00 [INF] Content root path: E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\API
+2026-05-03 15:37:53.254 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/index.html - null null
+2026-05-03 15:37:53.375 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/index.html - 200 null text/html;charset=utf-8 125.8709ms
+2026-05-03 15:37:53.394 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-03 15:37:53.404 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - 200 14911 application/javascript; charset=utf-8 9.926ms
+2026-05-03 15:37:53.737 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_vs/browserLink - null null
+2026-05-03 15:37:53.798 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_vs/browserLink - 200 null text/javascript; charset=UTF-8 60.8712ms
+2026-05-03 15:37:54.646 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - null null
+2026-05-03 15:37:54.680 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 34.2457ms
+2026-05-03 15:37:59.553 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/api/users - null null
+2026-05-03 15:37:59.758 +03:00 [INF] Executing endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 15:37:59.776 +03:00 [INF] Route matched with {action = "GetAll", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller API.Controllers.UsersController (API).
+2026-05-03 15:37:59.786 +03:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-05-03 15:37:59.788 +03:00 [INF] Getting all users
+2026-05-03 15:38:00.454 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'RefreshToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 15:38:00.458 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserRole'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 15:38:00.460 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserSecurityProfile'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 15:38:01.207 +03:00 [INF] Executed DbCommand (36ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[CreatedAt], [u].[DeletedAt], [u].[Email], [u].[IsDeleted], [u].[IsEmailVerified], [u].[PasswordHash], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 15:38:01.268 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[RoleId], [t].[UserId], [t].[Id0], [t].[RoleLevel], [t].[RoleName], [u].[Id]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[RoleId], [u0].[UserId], [r].[Id] AS [Id0], [r].[RoleLevel], [r].[RoleName]
+    FROM [UserRoles] AS [u0]
+    INNER JOIN [Roles] AS [r] ON [u0].[RoleId] = [r].[Id]
+) AS [t] ON [u].[Id] = [t].[UserId]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 15:38:01.298 +03:00 [INF] Executing ObjectResult, writing value of type 'BuildingBlocks.Shared.Contracts.ApiResponse`1[[System.Collections.Generic.ICollection`1[[Application.DTOs.UsersDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-03 15:38:01.312 +03:00 [INF] Executed action API.Controllers.UsersController.GetAll (API) in 1530.2035ms
+2026-05-03 15:38:01.314 +03:00 [INF] Executed endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 15:38:01.323 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/api/users - 200 null application/json; charset=utf-8 1769.9174ms
+2026-05-03 15:41:58.471 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/api/users - null null
+2026-05-03 15:41:58.483 +03:00 [INF] Executing endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 15:41:58.485 +03:00 [INF] Route matched with {action = "GetAll", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller API.Controllers.UsersController (API).
+2026-05-03 15:41:58.487 +03:00 [INF] Getting all users
+2026-05-03 15:41:58.520 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[CreatedAt], [u].[DeletedAt], [u].[Email], [u].[IsDeleted], [u].[IsEmailVerified], [u].[PasswordHash], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 15:41:58.527 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[RoleId], [t].[UserId], [t].[Id0], [t].[RoleLevel], [t].[RoleName], [u].[Id]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[RoleId], [u0].[UserId], [r].[Id] AS [Id0], [r].[RoleLevel], [r].[RoleName]
+    FROM [UserRoles] AS [u0]
+    INNER JOIN [Roles] AS [r] ON [u0].[RoleId] = [r].[Id]
+) AS [t] ON [u].[Id] = [t].[UserId]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 15:41:58.530 +03:00 [INF] Executing ObjectResult, writing value of type 'BuildingBlocks.Shared.Contracts.ApiResponse`1[[System.Collections.Generic.ICollection`1[[Application.DTOs.UsersDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-03 15:41:58.531 +03:00 [INF] Executed action API.Controllers.UsersController.GetAll (API) in 44.5438ms
+2026-05-03 15:41:58.533 +03:00 [INF] Executed endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 15:41:58.534 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/api/users - 200 null application/json; charset=utf-8 63.1178ms
+2026-05-03 15:42:04.940 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/api/users - null null
+2026-05-03 15:42:04.948 +03:00 [INF] Executing endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 15:42:04.950 +03:00 [INF] Route matched with {action = "GetAll", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller API.Controllers.UsersController (API).
+2026-05-03 15:42:04.953 +03:00 [INF] Getting all users
+2026-05-03 15:42:05.011 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[CreatedAt], [u].[DeletedAt], [u].[Email], [u].[IsDeleted], [u].[IsEmailVerified], [u].[PasswordHash], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 15:42:05.014 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[RoleId], [t].[UserId], [t].[Id0], [t].[RoleLevel], [t].[RoleName], [u].[Id]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[RoleId], [u0].[UserId], [r].[Id] AS [Id0], [r].[RoleLevel], [r].[RoleName]
+    FROM [UserRoles] AS [u0]
+    INNER JOIN [Roles] AS [r] ON [u0].[RoleId] = [r].[Id]
+) AS [t] ON [u].[Id] = [t].[UserId]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 15:42:05.016 +03:00 [INF] Executing ObjectResult, writing value of type 'BuildingBlocks.Shared.Contracts.ApiResponse`1[[System.Collections.Generic.ICollection`1[[Application.DTOs.UsersDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-03 15:42:05.017 +03:00 [INF] Executed action API.Controllers.UsersController.GetAll (API) in 64.948ms
+2026-05-03 15:42:05.018 +03:00 [INF] Executed endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 15:42:05.022 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/api/users - 200 null application/json; charset=utf-8 81.941ms
+2026-05-03 15:45:25.623 +03:00 [INF] User profile is available. Using 'C:\Users\User\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-03 15:45:25.865 +03:00 [INF] Now listening on: https://localhost:7284
+2026-05-03 15:45:25.867 +03:00 [INF] Now listening on: http://localhost:5209
+2026-05-03 15:45:25.959 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-03 15:45:25.961 +03:00 [INF] Hosting environment: Development
+2026-05-03 15:45:25.962 +03:00 [INF] Content root path: E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\API
+2026-05-03 15:45:27.963 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/index.html - null null
+2026-05-03 15:45:28.083 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/index.html - 200 null text/html;charset=utf-8 127.3547ms
+2026-05-03 15:45:28.095 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-03 15:45:28.104 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - 200 14911 application/javascript; charset=utf-8 8.9324ms
+2026-05-03 15:45:28.421 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_vs/browserLink - null null
+2026-05-03 15:45:28.487 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_vs/browserLink - 200 null text/javascript; charset=UTF-8 66.8786ms
+2026-05-03 15:45:29.406 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - null null
+2026-05-03 15:45:29.434 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 28.4124ms
+2026-05-03 15:45:35.870 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/api/users - null null
+2026-05-03 15:45:36.127 +03:00 [INF] Executing endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 15:45:36.162 +03:00 [INF] Route matched with {action = "GetAll", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller API.Controllers.UsersController (API).
+2026-05-03 15:45:36.176 +03:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-05-03 15:45:36.180 +03:00 [INF] Getting all users
+2026-05-03 15:45:37.002 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'RefreshToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 15:45:37.005 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserRole'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 15:45:37.006 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserSecurityProfile'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 15:45:37.910 +03:00 [INF] Executed DbCommand (39ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[CreatedAt], [u].[DeletedAt], [u].[Email], [u].[IsDeleted], [u].[IsEmailVerified], [u].[PasswordHash], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 15:45:37.971 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[RoleId], [t].[UserId], [t].[Id0], [t].[RoleLevel], [t].[RoleName], [u].[Id]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[RoleId], [u0].[UserId], [r].[Id] AS [Id0], [r].[RoleLevel], [r].[RoleName]
+    FROM [UserRoles] AS [u0]
+    INNER JOIN [Roles] AS [r] ON [u0].[RoleId] = [r].[Id]
+) AS [t] ON [u].[Id] = [t].[UserId]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 15:45:38.003 +03:00 [INF] Executing ObjectResult, writing value of type 'BuildingBlocks.Shared.Contracts.ApiResponse`1[[System.Collections.Generic.ICollection`1[[Application.DTOs.UsersDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-03 15:45:38.020 +03:00 [INF] Executed action API.Controllers.UsersController.GetAll (API) in 1853.5324ms
+2026-05-03 15:45:38.022 +03:00 [INF] Executed endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 15:45:38.030 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/api/users - 200 null application/json; charset=utf-8 2160.3081ms
+2026-05-03 15:49:14.039 +03:00 [INF] User profile is available. Using 'C:\Users\User\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-03 15:49:14.272 +03:00 [INF] Now listening on: https://localhost:7284
+2026-05-03 15:49:14.274 +03:00 [INF] Now listening on: http://localhost:5209
+2026-05-03 15:49:14.345 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-03 15:49:14.347 +03:00 [INF] Hosting environment: Development
+2026-05-03 15:49:14.349 +03:00 [INF] Content root path: E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\API
+2026-05-03 15:49:18.759 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/index.html - null null
+2026-05-03 15:49:18.882 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/index.html - 200 null text/html;charset=utf-8 128.508ms
+2026-05-03 15:49:18.891 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-03 15:49:18.901 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - 200 14911 application/javascript; charset=utf-8 10.4403ms
+2026-05-03 15:49:18.968 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_vs/browserLink - null null
+2026-05-03 15:49:19.028 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_vs/browserLink - 200 null text/javascript; charset=UTF-8 60.4296ms
+2026-05-03 15:49:19.430 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - null null
+2026-05-03 15:49:19.450 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 20.36ms
+2026-05-03 15:49:23.555 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/api/users - null null
+2026-05-03 15:49:23.803 +03:00 [INF] Executing endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 15:49:23.826 +03:00 [INF] Route matched with {action = "GetAll", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller API.Controllers.UsersController (API).
+2026-05-03 15:49:23.844 +03:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-05-03 15:49:23.849 +03:00 [INF] 🔥 DIRECT SERILOG TEST
+2026-05-03 15:49:24.624 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'RefreshToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 15:49:24.627 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserRole'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 15:49:24.629 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserSecurityProfile'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 15:49:25.634 +03:00 [INF] Executed DbCommand (40ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[CreatedAt], [u].[DeletedAt], [u].[Email], [u].[IsDeleted], [u].[IsEmailVerified], [u].[PasswordHash], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 15:49:25.712 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[RoleId], [t].[UserId], [t].[Id0], [t].[RoleLevel], [t].[RoleName], [u].[Id]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[RoleId], [u0].[UserId], [r].[Id] AS [Id0], [r].[RoleLevel], [r].[RoleName]
+    FROM [UserRoles] AS [u0]
+    INNER JOIN [Roles] AS [r] ON [u0].[RoleId] = [r].[Id]
+) AS [t] ON [u].[Id] = [t].[UserId]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 15:49:25.749 +03:00 [INF] Executing ObjectResult, writing value of type 'BuildingBlocks.Shared.Contracts.ApiResponse`1[[System.Collections.Generic.ICollection`1[[Application.DTOs.UsersDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-03 15:49:25.765 +03:00 [INF] Executed action API.Controllers.UsersController.GetAll (API) in 1933.2063ms
+2026-05-03 15:49:25.767 +03:00 [INF] Executed endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 15:49:25.776 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/api/users - 200 null application/json; charset=utf-8 2220.9068ms
+2026-05-03 19:35:59.151 +03:00 [INF] User profile is available. Using 'C:\Users\User\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-03 19:35:59.775 +03:00 [INF] Now listening on: https://localhost:7284
+2026-05-03 19:35:59.778 +03:00 [INF] Now listening on: http://localhost:5209
+2026-05-03 19:35:59.960 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-03 19:35:59.976 +03:00 [INF] Hosting environment: Development
+2026-05-03 19:35:59.985 +03:00 [INF] Content root path: E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\API
+2026-05-03 19:36:22.658 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/index.html - null null
+2026-05-03 19:36:22.838 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/index.html - 200 null text/html;charset=utf-8 189.8984ms
+2026-05-03 19:36:23.254 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_vs/browserLink - null null
+2026-05-03 19:36:23.254 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-03 19:36:23.288 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - 200 14911 application/javascript; charset=utf-8 32.0489ms
+2026-05-03 19:36:23.344 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_vs/browserLink - 200 null text/javascript; charset=UTF-8 90.1188ms
+2026-05-03 19:36:24.058 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - null null
+2026-05-03 19:36:24.087 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 29.0101ms
+2026-05-03 19:37:30.846 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/api/users - null null
+2026-05-03 19:37:31.200 +03:00 [INF] Executing endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 19:37:31.225 +03:00 [INF] Route matched with {action = "GetAll", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller API.Controllers.UsersController (API).
+2026-05-03 19:37:31.239 +03:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-05-03 19:37:31.889 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'RefreshToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 19:37:31.893 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserRole'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 19:37:31.895 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserSecurityProfile'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 19:37:32.648 +03:00 [INF] Executed DbCommand (40ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[CreatedAt], [u].[DeletedAt], [u].[Email], [u].[IsDeleted], [u].[IsEmailVerified], [u].[PasswordHash], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 19:37:32.706 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[RoleId], [t].[UserId], [t].[Id0], [t].[RoleLevel], [t].[RoleName], [u].[Id]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[RoleId], [u0].[UserId], [r].[Id] AS [Id0], [r].[RoleLevel], [r].[RoleName]
+    FROM [UserRoles] AS [u0]
+    INNER JOIN [Roles] AS [r] ON [u0].[RoleId] = [r].[Id]
+) AS [t] ON [u].[Id] = [t].[UserId]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 19:37:32.725 +03:00 [INF] 🔥 DIRECT SERILOG TEST
+2026-05-03 19:37:32.731 +03:00 [INF] Executing ObjectResult, writing value of type 'BuildingBlocks.Shared.Contracts.ApiResponse`1[[System.Collections.Generic.ICollection`1[[Application.DTOs.UsersDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-03 19:37:32.744 +03:00 [INF] Executed action API.Controllers.UsersController.GetAll (API) in 1512.9406ms
+2026-05-03 19:37:32.746 +03:00 [INF] Executed endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 19:37:32.753 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/api/users - 200 null application/json; charset=utf-8 1906.7688ms
+2026-05-03 19:43:43.465 +03:00 [INF] User profile is available. Using 'C:\Users\User\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-03 19:43:43.708 +03:00 [INF] Now listening on: https://localhost:7284
+2026-05-03 19:43:43.710 +03:00 [INF] Now listening on: http://localhost:5209
+2026-05-03 19:43:43.784 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-03 19:43:43.785 +03:00 [INF] Hosting environment: Development
+2026-05-03 19:43:43.787 +03:00 [INF] Content root path: E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\API
+2026-05-03 19:43:45.231 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/index.html - null null
+2026-05-03 19:43:45.356 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/index.html - 200 null text/html;charset=utf-8 130.7064ms
+2026-05-03 19:43:45.364 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-03 19:43:45.380 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - 200 14911 application/javascript; charset=utf-8 15.392ms
+2026-05-03 19:43:45.727 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_vs/browserLink - null null
+2026-05-03 19:43:45.792 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_vs/browserLink - 200 null text/javascript; charset=UTF-8 64.7667ms
+2026-05-03 19:43:46.679 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - null null
+2026-05-03 19:43:46.703 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 24.2915ms
+2026-05-03 19:43:54.592 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/api/users - null null
+2026-05-03 19:43:54.862 +03:00 [INF] Executing endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 19:43:54.890 +03:00 [INF] Route matched with {action = "GetAll", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller API.Controllers.UsersController (API).
+2026-05-03 19:43:54.907 +03:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-05-03 19:43:54.911 +03:00 [INF] 🔥 DIRECT SERILOG TEST
+2026-05-03 19:43:55.675 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'RefreshToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 19:43:55.680 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserRole'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 19:43:55.681 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserSecurityProfile'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 19:43:56.605 +03:00 [INF] Executed DbCommand (50ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[CreatedAt], [u].[DeletedAt], [u].[Email], [u].[IsDeleted], [u].[IsEmailVerified], [u].[PasswordHash], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 19:43:56.675 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[RoleId], [t].[UserId], [t].[Id0], [t].[RoleLevel], [t].[RoleName], [u].[Id]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[RoleId], [u0].[UserId], [r].[Id] AS [Id0], [r].[RoleLevel], [r].[RoleName]
+    FROM [UserRoles] AS [u0]
+    INNER JOIN [Roles] AS [r] ON [u0].[RoleId] = [r].[Id]
+) AS [t] ON [u].[Id] = [t].[UserId]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 19:43:56.719 +03:00 [INF] Executing ObjectResult, writing value of type 'BuildingBlocks.Shared.Contracts.ApiResponse`1[[System.Collections.Generic.ICollection`1[[Application.DTOs.UsersDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-03 19:43:56.738 +03:00 [INF] Executed action API.Controllers.UsersController.GetAll (API) in 1841.2901ms
+2026-05-03 19:43:56.740 +03:00 [INF] Executed endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 19:43:56.749 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/api/users - 200 null application/json; charset=utf-8 2157.8108ms
+2026-05-03 19:45:15.041 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/api/users - null null
+2026-05-03 19:45:15.055 +03:00 [INF] Executing endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 19:45:15.057 +03:00 [INF] Route matched with {action = "GetAll", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller API.Controllers.UsersController (API).
+2026-05-03 19:45:15.060 +03:00 [INF] 🔥 DIRECT SERILOG TEST
+2026-05-03 19:45:15.196 +03:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[CreatedAt], [u].[DeletedAt], [u].[Email], [u].[IsDeleted], [u].[IsEmailVerified], [u].[PasswordHash], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 19:45:15.203 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[RoleId], [t].[UserId], [t].[Id0], [t].[RoleLevel], [t].[RoleName], [u].[Id]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[RoleId], [u0].[UserId], [r].[Id] AS [Id0], [r].[RoleLevel], [r].[RoleName]
+    FROM [UserRoles] AS [u0]
+    INNER JOIN [Roles] AS [r] ON [u0].[RoleId] = [r].[Id]
+) AS [t] ON [u].[Id] = [t].[UserId]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 19:45:15.206 +03:00 [INF] Executing ObjectResult, writing value of type 'BuildingBlocks.Shared.Contracts.ApiResponse`1[[System.Collections.Generic.ICollection`1[[Application.DTOs.UsersDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-03 19:45:15.208 +03:00 [INF] Executed action API.Controllers.UsersController.GetAll (API) in 148.0854ms
+2026-05-03 19:45:15.209 +03:00 [INF] Executed endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 19:45:15.210 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/api/users - 200 null application/json; charset=utf-8 169.2392ms
+2026-05-03 19:45:44.511 +03:00 [INF] User profile is available. Using 'C:\Users\User\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-03 19:45:44.760 +03:00 [INF] Now listening on: https://localhost:7284
+2026-05-03 19:45:44.761 +03:00 [INF] Now listening on: http://localhost:5209
+2026-05-03 19:45:44.840 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-03 19:45:44.841 +03:00 [INF] Hosting environment: Development
+2026-05-03 19:45:44.842 +03:00 [INF] Content root path: E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\API
+2026-05-03 19:46:05.938 +03:00 [INF] User profile is available. Using 'C:\Users\User\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-03 19:46:06.191 +03:00 [INF] Now listening on: https://localhost:7284
+2026-05-03 19:46:06.193 +03:00 [INF] Now listening on: http://localhost:5209
+2026-05-03 19:46:06.287 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-03 19:46:06.288 +03:00 [INF] Hosting environment: Development
+2026-05-03 19:46:06.289 +03:00 [INF] Content root path: E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\API
+2026-05-03 19:46:08.037 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/index.html - null null
+2026-05-03 19:46:08.175 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/index.html - 200 null text/html;charset=utf-8 142.458ms
+2026-05-03 19:46:08.187 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-03 19:46:08.199 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - 200 14911 application/javascript; charset=utf-8 11.9248ms
+2026-05-03 19:46:08.253 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_vs/browserLink - null null
+2026-05-03 19:46:08.336 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_vs/browserLink - 200 null text/javascript; charset=UTF-8 83.287ms
+2026-05-03 19:46:08.637 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - null null
+2026-05-03 19:46:08.661 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 24.8355ms
+2026-05-03 19:46:14.109 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/api/users - null null
+2026-05-03 19:46:14.359 +03:00 [INF] Executing endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 19:46:14.387 +03:00 [INF] Route matched with {action = "GetAll", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller API.Controllers.UsersController (API).
+2026-05-03 19:46:14.406 +03:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-05-03 19:46:14.411 +03:00 [INF] 🔥🔥🔥🔥🔥🔥🔥 DIRECT SERILOG TEST
+2026-05-03 19:46:14.412 +03:00 [INF] 🔥🔥🔥🔥🔥🔥🔥🔥Information
+2026-05-03 19:46:14.413 +03:00 [WRN] 🔥🔥🔥🔥🔥🔥🔥🔥Warning
+2026-05-03 19:46:14.415 +03:00 [ERR] 🔥🔥🔥🔥🔥🔥🔥🔥Error
+2026-05-03 19:46:15.226 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'RefreshToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 19:46:15.230 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserRole'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 19:46:15.232 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserSecurityProfile'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 19:46:16.092 +03:00 [INF] Executed DbCommand (41ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[CreatedAt], [u].[DeletedAt], [u].[Email], [u].[IsDeleted], [u].[IsEmailVerified], [u].[PasswordHash], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 19:46:16.170 +03:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[RoleId], [t].[UserId], [t].[Id0], [t].[RoleLevel], [t].[RoleName], [u].[Id]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[RoleId], [u0].[UserId], [r].[Id] AS [Id0], [r].[RoleLevel], [r].[RoleName]
+    FROM [UserRoles] AS [u0]
+    INNER JOIN [Roles] AS [r] ON [u0].[RoleId] = [r].[Id]
+) AS [t] ON [u].[Id] = [t].[UserId]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 19:46:16.233 +03:00 [INF] Executing ObjectResult, writing value of type 'BuildingBlocks.Shared.Contracts.ApiResponse`1[[System.Collections.Generic.ICollection`1[[Application.DTOs.UsersDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-03 19:46:16.270 +03:00 [INF] Executed action API.Controllers.UsersController.GetAll (API) in 1874.1726ms
+2026-05-03 19:46:16.275 +03:00 [INF] Executed endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 19:46:16.286 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/api/users - 200 null application/json; charset=utf-8 2177.0094ms
+2026-05-03 19:51:05.099 +03:00 [INF] User profile is available. Using 'C:\Users\User\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-03 19:51:05.379 +03:00 [INF] Now listening on: https://localhost:7284
+2026-05-03 19:51:05.382 +03:00 [INF] Now listening on: http://localhost:5209
+2026-05-03 19:51:05.458 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-03 19:51:05.460 +03:00 [INF] Hosting environment: Development
+2026-05-03 19:51:05.460 +03:00 [INF] Content root path: E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\API
+2026-05-03 19:51:08.550 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/index.html - null null
+2026-05-03 19:51:08.671 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/index.html - 200 null text/html;charset=utf-8 127.4445ms
+2026-05-03 19:51:08.685 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-03 19:51:08.697 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_framework/aspnetcore-browser-refresh.js - 200 14911 application/javascript; charset=utf-8 11.7151ms
+2026-05-03 19:51:08.934 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/_vs/browserLink - null null
+2026-05-03 19:51:08.986 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/_vs/browserLink - 200 null text/javascript; charset=UTF-8 51.7477ms
+2026-05-03 19:51:09.598 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - null null
+2026-05-03 19:51:09.624 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 26.187ms
+2026-05-03 19:51:13.947 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7284/api/users - null null
+2026-05-03 19:51:14.187 +03:00 [INF] Executing endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 19:51:14.211 +03:00 [INF] Route matched with {action = "GetAll", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller API.Controllers.UsersController (API).
+2026-05-03 19:51:14.223 +03:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-05-03 19:51:14.227 +03:00 [INF] 🔥🔥🔥🔥🔥🔥🔥 DIRECT SERILOG TEST
+2026-05-03 19:51:14.228 +03:00 [INF] 🔥🔥🔥🔥🔥🔥🔥🔥Information
+2026-05-03 19:51:14.229 +03:00 [WRN] 🔥🔥🔥🔥🔥🔥🔥🔥Warning
+2026-05-03 19:51:14.230 +03:00 [ERR] 🔥🔥🔥🔥🔥🔥🔥🔥KFDSKFADSKFADSKF
+2026-05-03 19:51:15.002 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'RefreshToken'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 19:51:15.004 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserRole'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 19:51:15.005 +03:00 [WRN] Entity 'User' has a global query filter defined and is the required end of a relationship with the entity 'UserSecurityProfile'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-03 19:51:15.922 +03:00 [INF] Executed DbCommand (48ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[CreatedAt], [u].[DeletedAt], [u].[Email], [u].[IsDeleted], [u].[IsEmailVerified], [u].[PasswordHash], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 19:51:15.998 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[RoleId], [t].[UserId], [t].[Id0], [t].[RoleLevel], [t].[RoleName], [u].[Id]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[RoleId], [u0].[UserId], [r].[Id] AS [Id0], [r].[RoleLevel], [r].[RoleName]
+    FROM [UserRoles] AS [u0]
+    INNER JOIN [Roles] AS [r] ON [u0].[RoleId] = [r].[Id]
+) AS [t] ON [u].[Id] = [t].[UserId]
+WHERE [u].[IsDeleted] = CAST(0 AS bit)
+ORDER BY [u].[Id]
+2026-05-03 19:51:16.032 +03:00 [INF] Executing ObjectResult, writing value of type 'BuildingBlocks.Shared.Contracts.ApiResponse`1[[System.Collections.Generic.ICollection`1[[Application.DTOs.UsersDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-03 19:51:16.048 +03:00 [INF] Executed action API.Controllers.UsersController.GetAll (API) in 1830.6671ms
+2026-05-03 19:51:16.050 +03:00 [INF] Executed endpoint 'API.Controllers.UsersController.GetAll (API)'
+2026-05-03 19:51:16.058 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7284/api/users - 200 null application/json; charset=utf-8 2111.1351ms
+2026-05-03 20:17:38.403 +03:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-05-03 20:17:38.442 +03:00 [INF] 🔥🔥🔥🔥🔥🔥🔥 DIRECT SERILOG TEST
+2026-05-03 20:17:38.444 +03:00 [INF] 🔥🔥🔥🔥🔥🔥🔥🔥Information
+2026-05-03 20:17:38.445 +03:00 [WRN] 🔥🔥🔥🔥🔥🔥🔥🔥Warning
+2026-05-03 20:17:38.446 +03:00 [ERR] 🔥🔥🔥🔥🔥🔥🔥🔥KFDSKFADSKFADSKF

@@ -3,6 +3,7 @@ using Domain.ValueObjects;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
 using Application.Common.Interfaces;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Roles
 {
@@ -18,13 +19,17 @@ namespace Application.UseCases.Roles
 
         private readonly IPermissionService _permissionService;
 
+        private readonly ILogger<AssignPermissionsToRoleHandler> _logger;
+
         public AssignPermissionsToRoleHandler(
             ICacheService cache,
             IUnitOfWork unitOfWork,
             ICurrentUser currentUser,
-            IPermissionService permissionService)
+            IPermissionService permissionService,
+            ILogger<AssignPermissionsToRoleHandler> logger) : base(logger)
         {
             _cache = cache;
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
             _permissionService = permissionService;
@@ -32,7 +37,7 @@ namespace Application.UseCases.Roles
 
         public async Task<OutputResult<bool>> Handle(AssignPermissionsToRoleCommand request, CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async c =>
+            return await HandleWithErrorHandlingAsync(request, nameof(AssignPermissionsToRoleHandler), async c =>
             {
                 var roleId = ID.From(c.RoleId);
                 var currentUserRoleLevel = new RoleLevel(_currentUser.RoleLevel);

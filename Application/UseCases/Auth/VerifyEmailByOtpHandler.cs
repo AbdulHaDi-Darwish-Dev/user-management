@@ -3,6 +3,7 @@ using Domain.ValueObjects;
 using Application.Services;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Auth
 {
@@ -14,15 +15,21 @@ namespace Application.UseCases.Auth
 
         private readonly ISecurityCodeService _otpService;
 
-        public VerifyEmailByOtpHandler(IUnitOfWork unitOfWork, ISecurityCodeService otpService)
+        private readonly ILogger<VerifyEmailByOtpHandler> _logger;
+
+        public VerifyEmailByOtpHandler(
+            IUnitOfWork unitOfWork,
+            ISecurityCodeService otpService,
+            ILogger<VerifyEmailByOtpHandler> logger) : base(logger)
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _otpService = otpService;
         }
 
         public async Task<OutputResult<bool>> Handle(VerifyEmailByOtpCommand request, CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async _ =>
+            return await HandleWithErrorHandlingAsync(request, nameof(VerifyEmailByOtpHandler), async _ =>
             {
                 var isValid = await _otpService.VerifyOtpAsync(request.Email, request.Code);
 

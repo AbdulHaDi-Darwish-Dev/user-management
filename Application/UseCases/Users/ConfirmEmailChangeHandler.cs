@@ -1,9 +1,10 @@
-﻿using MediatR;
-using Domain.ValueObjects;
-using Application.Services;
+﻿using Application.Common.Interfaces;
 using Application.Repositories;
+using Application.Services;
 using BuildingBlocks.Shared.Core;
-using Application.Common.Interfaces;
+using Domain.ValueObjects;
+using MediatR;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Users
 {
@@ -15,11 +16,15 @@ namespace Application.UseCases.Users
         private readonly ICurrentUser _currentUser;
         private readonly ISecurityCodeService _otpService;
 
+        private readonly ILogger<ConfirmEmailChangeHandler> _logger;
+
         public ConfirmEmailChangeHandler(
             IUnitOfWork unitOfWork,
             ICurrentUser currentUser,
-            ISecurityCodeService otpService)
+            ISecurityCodeService otpService,
+            ILogger<ConfirmEmailChangeHandler> logger) : base(logger)
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
             _otpService = otpService;
@@ -29,7 +34,7 @@ namespace Application.UseCases.Users
             ConfirmEmailChangeCommand request,
             CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async _ =>
+            return await HandleWithErrorHandlingAsync(request, nameof(ConfirmEmailChangeHandler), async _ =>
             {
                 var currentUserId = ID.From(_currentUser.UserId);
 

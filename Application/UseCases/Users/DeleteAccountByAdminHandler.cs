@@ -3,6 +3,7 @@ using Domain.ValueObjects;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
 using Application.Common.Interfaces;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Users
 {
@@ -14,15 +15,21 @@ namespace Application.UseCases.Users
 
         private readonly ICurrentUser _currentUser;
 
-        public DeleteAccountByAdminHandler(IUnitOfWork unitOfWork, ICurrentUser currentUser)
+        private readonly ILogger<DeleteAccountByAdminHandler> _logger;
+
+        public DeleteAccountByAdminHandler(
+            IUnitOfWork unitOfWork,
+            ICurrentUser currentUser,
+            ILogger<DeleteAccountByAdminHandler> logger) : base(logger)
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
         }
 
         public async Task<OutputResult<bool>> Handle(DeleteAccountByAdminCommand request, CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async _ =>
+            return await HandleWithErrorHandlingAsync(request, nameof(DeleteAccountByAdminHandler), async _ =>
             {
                 var currentUserId = ID.From(_currentUser.UserId);
                 var targetUserId = ID.From(request.UserId);

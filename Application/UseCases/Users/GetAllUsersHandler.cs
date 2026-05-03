@@ -2,6 +2,7 @@
 using Application.DTOs;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Users
 {
@@ -11,8 +12,13 @@ namespace Application.UseCases.Users
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public GetAllUsersHandler(IUnitOfWork unitOfWork)
+        private readonly ILogger<GetAllUsersHandler> _logger;
+
+        public GetAllUsersHandler(
+            IUnitOfWork unitOfWork,
+            ILogger<GetAllUsersHandler> logger) : base(logger)
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
         }
 
@@ -20,7 +26,7 @@ namespace Application.UseCases.Users
             GetAllUsersQuery request,
             CancellationToken cancellationToken1)
         {
-            return await HandleWithErrorHandlingAsync(request, async q =>
+            return await HandleWithErrorHandlingAsync(request, nameof(GetAllUsersHandler), async q =>
             {
                 var usersResult = await _unitOfWork.Users.GetAllAsync();
 

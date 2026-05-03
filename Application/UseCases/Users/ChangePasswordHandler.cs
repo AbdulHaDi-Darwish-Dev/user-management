@@ -1,9 +1,10 @@
-﻿using MediatR;
-using Domain.ValueObjects;
+﻿using Application.Common.Interfaces;
 using Application.Repositories;
-using BuildingBlocks.Shared.Core;
 using Application.Services.Security;
-using Application.Common.Interfaces;
+using BuildingBlocks.Shared.Core;
+using Domain.ValueObjects;
+using MediatR;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Users
 {
@@ -15,11 +16,15 @@ namespace Application.UseCases.Users
         private readonly ICurrentUser _currentUser;
         private readonly IPasswordHasher _passwordHasher;
 
+        private readonly ILogger<ChangePasswordHandler> _logger;
+
         public ChangePasswordHandler(
             IUnitOfWork unitOfWork,
             ICurrentUser currentUser,
-            IPasswordHasher passwordHasher)
+            IPasswordHasher passwordHasher,
+            ILogger<ChangePasswordHandler> logger) : base(logger)
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
             _passwordHasher = passwordHasher;
@@ -29,7 +34,7 @@ namespace Application.UseCases.Users
             ChangePasswordCommand request,
             CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async _ =>
+            return await HandleWithErrorHandlingAsync(request, nameof(ChangePasswordHandler), async _ =>
             {
                 var currentUserId = ID.From(_currentUser.UserId);
 

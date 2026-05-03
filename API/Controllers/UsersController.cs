@@ -8,6 +8,7 @@ using API.RateLimiting.Constants;
 using Application.UseCases.Users;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Authorization;
+using Serilog;
 
 namespace API.Controllers
 {
@@ -17,9 +18,12 @@ namespace API.Controllers
     {
         private readonly IMediator _mediator;
 
-        public UsersController(IMediator mediator)
+        private readonly ILogger<UsersController> _logger;
+
+        public UsersController(IMediator mediator, ILogger<UsersController> logger)
         {
             _mediator = mediator;
+            _logger = logger;
         }
 
         [HttpPost]

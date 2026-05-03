@@ -4,6 +4,7 @@ using Application.Services;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
 using Application.Services.Security;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Users
 {
@@ -15,11 +16,15 @@ namespace Application.UseCases.Users
         private readonly ISecurityCodeService _otpService;
         private readonly IPasswordHasher _passwordHasher;
 
+        private readonly ILogger<ResetPasswordByTokenHandler> _logger;
+
         public ResetPasswordByTokenHandler(
             IUnitOfWork unitOfWork,
             ISecurityCodeService otpService,
-            IPasswordHasher passwordHasher)
+            IPasswordHasher passwordHasher,
+            ILogger<ResetPasswordByTokenHandler> logger) : base(logger)
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _otpService = otpService;
             _passwordHasher = passwordHasher;
@@ -29,7 +34,7 @@ namespace Application.UseCases.Users
             ResetPasswordByTokenCommand request,
             CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async _ =>
+            return await HandleWithErrorHandlingAsync(request, nameof(ResetPasswordByTokenHandler), async _ =>
             {
                 // 1️⃣ تحقق من التوكن أولاً (Security gate)
                 var tokenResult = await _otpService.VerifyTokenAsync(request.Token);

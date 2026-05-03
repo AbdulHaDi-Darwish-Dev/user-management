@@ -3,6 +3,7 @@ using Domain.ValueObjects;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
 using Application.Common.Interfaces;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Users
 {
@@ -14,17 +15,21 @@ namespace Application.UseCases.Users
 
         private readonly ICurrentUser _currentUser;
 
+        private readonly ILogger<UpdateProfileHandler> _logger;
+
         public UpdateProfileHandler(
             IUnitOfWork unitOfWork,
-            ICurrentUser currentUser)
+            ICurrentUser currentUser,
+            ILogger<UpdateProfileHandler> logger) : base(logger)
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
         }
 
         public async Task<OutputResult<bool>> Handle(UpdateProfileCommand request, CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async _ =>
+            return await HandleWithErrorHandlingAsync(request, nameof(UpdateProfileHandler), async _ =>
             {
                 var currentUserId = ID.From(_currentUser.UserId);
 

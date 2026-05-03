@@ -1,9 +1,10 @@
-﻿using MediatR;
-using Domain.ValueObjects;
-using Application.Services;
+﻿using Application.Common.Interfaces;
 using Application.Repositories;
+using Application.Services;
 using BuildingBlocks.Shared.Core;
-using Application.Common.Interfaces;
+using Domain.ValueObjects;
+using MediatR;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Users
 {
@@ -17,11 +18,16 @@ namespace Application.UseCases.Users
 
         private readonly ISecurityCodeService _securityCodeService;
 
+        private readonly ILogger<ConfirmDeleteOwnAccountHandler> _logger;
+
         public ConfirmDeleteOwnAccountHandler(
             IUnitOfWork unitOfWork,
             ICurrentUser currentUser,
-            ISecurityCodeService securityCodeService)
+            ISecurityCodeService securityCodeService,
+            ILogger<ConfirmDeleteOwnAccountHandler> logger) : base(logger)
         {
+            _logger = logger;
+
             _unitOfWork = unitOfWork;
 
             _currentUser = currentUser;
@@ -31,7 +37,7 @@ namespace Application.UseCases.Users
 
         public async Task<OutputResult<bool>> Handle(ConfirmDeleteOwnAccountCommand request, CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async _ =>
+            return await HandleWithErrorHandlingAsync(request, nameof(ConfirmDeleteOwnAccountHandler), async _ =>
             {
                 var userId = ID.From(_currentUser.UserId);
 

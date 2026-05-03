@@ -2,6 +2,7 @@
 using MediatR;
 using Application.DTOs;
 using Application.Repositories;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Roles
 {
@@ -11,14 +12,19 @@ namespace Application.UseCases.Roles
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public GetRolesHandler(IUnitOfWork unitOfWork)
+        private readonly ILogger<GetRolesHandler> _logger;
+
+        public GetRolesHandler(
+            IUnitOfWork unitOfWork,
+            ILogger<GetRolesHandler> logger) : base(logger)
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
         }
 
         public async Task<OutputResult<ICollection<RoleDto>>> Handle(GetPermissionsQuery request, CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async q =>
+            return await HandleWithErrorHandlingAsync(request, nameof(GetRolesHandler), async q =>
             {
                 var rolesResult = await _unitOfWork.Roles.GetAllAsync();
 

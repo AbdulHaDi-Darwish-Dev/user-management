@@ -4,6 +4,7 @@ using Application.Services;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
 using Application.Services.Security;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Users
 {
@@ -15,11 +16,15 @@ namespace Application.UseCases.Users
         private readonly ISecurityCodeService _otpService;
         private readonly IPasswordHasher _passwordHasher;
 
+        private readonly ILogger<ResetPasswordByOtpHandler> _logger;
+
         public ResetPasswordByOtpHandler(
             IUnitOfWork unitOfWork,
             ISecurityCodeService otpService,
-            IPasswordHasher passwordHasher)
+            IPasswordHasher passwordHasher,
+            ILogger<ResetPasswordByOtpHandler> logger) : base(logger)
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
             _otpService = otpService;
             _passwordHasher = passwordHasher;
@@ -27,7 +32,7 @@ namespace Application.UseCases.Users
 
         public async Task<OutputResult<bool>> Handle(ResetPasswordByOtpCommand request, CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async _ =>
+            return await HandleWithErrorHandlingAsync(request, nameof(ResetPasswordByOtpHandler), async _ =>
             {
                 var email = new Email(request.Email);
 

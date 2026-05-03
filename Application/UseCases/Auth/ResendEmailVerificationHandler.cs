@@ -3,6 +3,7 @@ using Domain.ValueObjects;
 using Application.Services;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Auth
 {
@@ -13,19 +14,23 @@ namespace Application.UseCases.Auth
         private readonly IUnitOfWork _unitOfWork;
         private readonly ISecurityCodeService _otpService;
 
+        private readonly ILogger<ResendEmailVerificationHandler> _logger;
+
         public ResendEmailVerificationHandler(
             IUnitOfWork unitOfWork,
-            ISecurityCodeService otpService)
+            ISecurityCodeService otpService,
+            ILogger<ResendEmailVerificationHandler> logger) : base(logger)
         {
-            _unitOfWork = unitOfWork;
+            _logger = logger;
             _otpService = otpService;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task<OutputResult<bool>> Handle(
             ResendEmailVerificationCommand request,
             CancellationToken cancellationToken)
         {
-            return await HandleWithErrorHandlingAsync(request, async c =>
+            return await HandleWithErrorHandlingAsync(request, nameof(ResendEmailVerificationHandler), async _ =>
             {
                 var email = new Email(request.Email);
 
@@ -39,7 +44,7 @@ namespace Application.UseCases.Auth
                 if (user.Result.IsEmailVerified)
                     return OutputResult<bool>.Ok(true);
 
-                await (c.Type switch
+                await (request.Type switch
                 {
                     ResendType.Token =>
                         _otpService.GenerateAndSendEmailVerificationUrlAsync(user.Result),
