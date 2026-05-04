@@ -1,4 +1,5 @@
-﻿using API.RateLimiting.Constants;
+﻿using API.Middleware;
+using API.RateLimiting.Constants;
 
 namespace API.Extensions
 {
@@ -15,6 +16,8 @@ namespace API.Extensions
             app.UseFixedWindowRateLimiting();
 
             app.UseSecurity();
+
+            app.UseMiddleware<RequestLoggingMiddleware>();
 
             app.MapControllers();
 
