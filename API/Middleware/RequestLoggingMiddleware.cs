@@ -1,4 +1,6 @@
-﻿namespace API.Middleware
+﻿using System.Security.Claims;
+
+namespace API.Middleware
 {
     public class RequestLoggingMiddleware
     {
@@ -18,7 +20,7 @@
             var start = DateTime.UtcNow;
 
             var request = context.Request;
-            var userId = context.User?.Identity?.Name ?? "Anonymous";
+            var userId = context.User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "Anonymous";
 
             try
             {
