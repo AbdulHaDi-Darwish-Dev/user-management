@@ -1,5 +1,5 @@
 ﻿using API.Middleware;
-using API.RateLimiting.Constants;
+using BuildingBlocks.Logging.Extensions;
 
 namespace API.Extensions
 {
@@ -11,13 +11,15 @@ namespace API.Extensions
 
             app.UseCorsPolicy();
 
+            app.UseSharedLogging(); // 🔥 أول شيء (Correlation + Context)
+
+            app.UseMiddleware<RequestLoggingMiddleware>(); // 🔥 بعده مباشرة
+
             app.UseSlidingWindowRateLimiting();
 
             app.UseFixedWindowRateLimiting();
 
             app.UseSecurity();
-
-            app.UseMiddleware<RequestLoggingMiddleware>();
 
             app.MapControllers();
 

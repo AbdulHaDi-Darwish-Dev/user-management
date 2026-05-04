@@ -1,33 +1,41 @@
-2026-05-04 15:33:35.047 +03:00 [INF] HTTP POST /api/users started | User: Anonymous
-2026-05-04 15:33:35.118 +03:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
-2026-05-04 15:33:35.854 +03:00 [INF] RegisterUserHandler started
-2026-05-04 15:33:35.858 +03:00 [INF] Registration attempt started for username: string and email: string
-2026-05-04 15:33:37.950 +03:00 [WRN] RegisterUserHandler failed (AppException) | ErrorCode: INVALID_INPUT
-Domain.DomainException: Email format is invalid.
-   at Domain.ValueObjects.Email..ctor(String value) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Domain\ValueObjects\Email.cs:line 19
-   at Application.UseCases.Users.RegisterUserHandler.<Handle>b__4_0(RegisterUserCommand c) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\UseCases\Users\RegisterUserHandler.cs:line 46
-   at Application.UseCases.BaseHandler`2.HandleWithErrorHandlingAsync(TRequest request, String operationName, Func`2 action) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\UseCases\BaseHandler.cs:line 26
-2026-05-04 15:33:37.996 +03:00 [INF] HTTP POST /api/users completed | Status: 400 | Duration: 2952.4472ms | User: Anonymous
-2026-05-04 15:34:49.791 +03:00 [INF] HTTP POST /api/auth/login started | User: Anonymous
-2026-05-04 15:34:49.814 +03:00 [INF] LoginUserHandler started
-2026-05-04 15:34:49.818 +03:00 [INF] Login attempt started for identifier: hadi
-2026-05-04 15:34:50.135 +03:00 [INF] User found by username: 01KP3HJ04YTF97TW246M7A9MTM
-2026-05-04 15:34:51.034 +03:00 [INF] Successful login for user: 01KP3HJ04YTF97TW246M7A9MTM
-2026-05-04 15:34:51.036 +03:00 [INF] LoginUserHandler completed successfully
-2026-05-04 15:34:51.040 +03:00 [INF] HTTP POST /api/auth/login completed | Status: 200 | Duration: 1248.3066ms | User: Anonymous
-2026-05-04 15:35:56.517 +03:00 [INF] HTTP GET /api/permissions/All started | User: Anonymous
-2026-05-04 15:35:56.522 +03:00 [INF] GetPermissionsHandler started
-2026-05-04 15:35:56.534 +03:00 [INF] GetPermissionsHandler completed successfully
-2026-05-04 15:35:56.537 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 19.238ms | User: Anonymous
-2026-05-04 15:40:00.915 +03:00 [INF] HTTP POST /api/auth/login started | User: Anonymous
-2026-05-04 15:40:01.030 +03:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
-2026-05-04 15:40:01.241 +03:00 [INF] LoginUserHandler started
-2026-05-04 15:40:01.247 +03:00 [INF] Login attempt started for identifier: hadi
-2026-05-04 15:40:02.952 +03:00 [INF] User found by username: 01KP3HJ04YTF97TW246M7A9MTM
-2026-05-04 15:40:04.176 +03:00 [INF] Successful login for user: 01KP3HJ04YTF97TW246M7A9MTM
-2026-05-04 15:40:04.179 +03:00 [INF] LoginUserHandler completed successfully
-2026-05-04 15:40:04.190 +03:00 [INF] HTTP POST /api/auth/login completed | Status: 200 | Duration: 3280.1677ms | User: Anonymous
-2026-05-04 15:40:28.766 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
-2026-05-04 15:40:28.775 +03:00 [INF] GetPermissionsHandler started
-2026-05-04 15:40:28.819 +03:00 [INF] GetPermissionsHandler completed successfully
-2026-05-04 15:40:28.825 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 59.0413ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-04 22:21:50.261 +03:00 [INF] HTTP POST /api/auth/login started | User: Anonymous
+2026-05-04 22:21:50.333 +03:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-05-04 22:21:50.387 +03:00 [INF] LoginUserHandler started
+2026-05-04 22:21:50.391 +03:00 [INF] Login attempt started for identifier: hadi
+2026-05-04 22:21:52.737 +03:00 [INF] User found by username: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-04 22:21:53.638 +03:00 [INF] Successful login for user: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-04 22:21:53.642 +03:00 [INF] LoginUserHandler completed successfully
+2026-05-04 22:21:53.650 +03:00 [INF] HTTP POST /api/auth/login completed | Status: 200 | Duration: 3392.5315ms | User: Anonymous
+2026-05-04 22:32:50.912 +03:00 [INF] HTTP GET /api/permissions/All started | User: Anonymous
+2026-05-04 22:32:51.478 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 401 | Duration: 571.4886ms | User: Anonymous
+2026-05-04 22:33:00.118 +03:00 [INF] HTTP GET /api/permissions/All started | User: Anonymous
+2026-05-04 22:33:00.162 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 401 | Duration: 43.7049ms | User: Anonymous
+2026-05-04 22:37:00.639 +03:00 [INF] HTTP POST /api/auth/login started | User: Anonymous
+2026-05-04 22:37:00.696 +03:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-05-04 22:37:00.760 +03:00 [INF] LoginUserHandler started
+2026-05-04 22:37:00.764 +03:00 [INF] Login attempt started for identifier: string
+2026-05-04 22:37:02.591 +03:00 [WRN] Failed login attempt for identifier: string
+2026-05-04 22:37:02.595 +03:00 [INF] LoginUserHandler completed successfully
+2026-05-04 22:37:02.614 +03:00 [INF] HTTP POST /api/auth/login completed | Status: 401 | Duration: 1973.9063ms | User: Anonymous
+2026-05-04 22:39:45.291 +03:00 [INF] HTTP POST /api/auth/login started | User: Anonymous
+2026-05-04 22:39:45.898 +03:00 [INF] LoginUserHandler started
+2026-05-04 22:39:45.905 +03:00 [INF] Login attempt started for identifier: string
+2026-05-04 22:39:47.697 +03:00 [WRN] Failed login attempt for identifier: string
+2026-05-04 22:39:47.700 +03:00 [INF] LoginUserHandler completed successfully
+2026-05-04 22:39:47.713 +03:00 [INF] HTTP POST /api/auth/login completed | Status: 401 | Duration: 2426.1234ms | User: Anonymous
+2026-05-04 22:40:37.085 +03:00 [INF] HTTP POST /api/auth/login started | User: Anonymous
+2026-05-04 22:40:37.100 +03:00 [INF] LoginUserHandler started
+2026-05-04 22:40:37.101 +03:00 [INF] Login attempt started for identifier: hadi
+2026-05-04 22:40:37.294 +03:00 [INF] User found by username: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-04 22:40:38.546 +03:00 [INF] Successful login for user: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-04 22:40:38.548 +03:00 [INF] LoginUserHandler completed successfully
+2026-05-04 22:40:38.550 +03:00 [INF] HTTP POST /api/auth/login completed | Status: 200 | Duration: 1464.94ms | User: Anonymous
+2026-05-04 22:41:38.184 +03:00 [INF] HTTP POST /api/auth/login started | User: Anonymous
+2026-05-04 22:41:38.229 +03:00 [INF] LoginUserHandler started
+2026-05-04 22:41:38.231 +03:00 [INF] Login attempt started for identifier: hadi
+2026-05-04 22:41:38.357 +03:00 [INF] User found by username: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-04 22:41:38.728 +03:00 [INF] Successful login for user: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-04 22:41:38.729 +03:00 [INF] LoginUserHandler completed successfully
+2026-05-04 22:41:38.730 +03:00 [INF] HTTP POST /api/auth/login completed | Status: 200 | Duration: 546.6419ms | User: Anonymous
+2026-05-04 22:43:41.498 +03:00 [INF] HTTP GET /api/permissions/All started | User: Anonymous
+2026-05-04 22:43:41.581 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 401 | Duration: 82.9879ms | User: Anonymous

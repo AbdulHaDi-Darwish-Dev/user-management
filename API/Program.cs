@@ -2,8 +2,8 @@ using Application;
 using Persistence;
 using API.Extensions;
 using Infrastructure;
-using BuildingBlocks.Logging;
 using Infrastructure.Authentication.Jwt;
+using BuildingBlocks.Logging.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 

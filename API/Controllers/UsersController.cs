@@ -37,7 +37,7 @@ namespace API.Controllers
             var command = new RegisterUserCommand(dto.UserName, dto.Password, dto.Email);
 
             var result = await _mediator.Send(command);
-            
+
             return result.ToActionResult();
         }
 
@@ -184,7 +184,7 @@ namespace API.Controllers
         [SlidingWindowRateLimit(3, "10m")]
         public async Task<IActionResult> RequestPasswordResetByOtp([FromBody] ForgotPasswordDto dto)
         {
-                return BadRequest();
+            return BadRequest();
 
             var command = new RequestPasswordResetCommand(dto.Email, TypeVerification.Otp);
 
