@@ -48,16 +48,25 @@ namespace Application.UseCases.Users
 
                 // ليس عنده أي صلاحية قراءة
                 if (!canReadAll && !canReadOwn)
+                {
+                    _logger.LogWarning("Access denied to read user data for user: {UserId}", currentUserId.Value);
                     return OutputResult<UserDto>.Fail("Forbidden", ErrorCodes.Forbidden);
+                }
 
                 // عنده read.own فقط، ويحاول يقرأ شخص آخر
                 if (!canReadAll && canReadOwn && targetUserId != currentUserId)
+                {
+                    _logger.LogWarning("User {UserId} attempted to read other user data: {TargetUserId}", currentUserId.Value, targetUserId.Value);
                     return OutputResult<UserDto>.Fail("Forbidden", ErrorCodes.Forbidden);
+                }
 
 
                 var usersResult = await _unitOfWork.Users.GetAsync(u => u.Id == targetUserId);
                 if (!usersResult.Success)
+                {
+                    _logger.LogWarning("User not found: {TargetUserId}", targetUserId.Value);
                     return OutputResult<UserDto>.Fail("User not found", ErrorCodes.NotFound);
+                }
 
                 var user = usersResult.Result;
 

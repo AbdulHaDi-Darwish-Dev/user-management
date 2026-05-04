@@ -40,14 +40,20 @@ namespace Application.UseCases.Users
                 var tokenResult = await _otpService.VerifyTokenAsync(request.Token);
 
                 if (!tokenResult.IsValid || tokenResult.UserId is null)
+                {
+                    _logger.LogWarning("Invalid or expired token provided for password reset");
                     return OutputResult<bool>.Fail("Invalid or expired token", ErrorCodes.InvalidToken);
+                }
 
                 // 2️⃣ جلب المستخدم مباشرة من الـ UserId (بدون email)
                 var userResult = await _unitOfWork.Users
                     .GetUserForResetPasswordAsync(u => u.Id == tokenResult.UserId);
 
                 if (!userResult.Success || userResult.Result == null)
+                {
+                    _logger.LogWarning("User not found for token-based password reset");
                     return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
+                }
 
                 var user = userResult.Result;
 
@@ -63,10 +69,12 @@ namespace Application.UseCases.Users
 
                 if (refreshTokensResult.Success && refreshTokensResult.Result != null)
                 {
+                    var tokenCount = refreshTokensResult.Result.Count();
                     foreach (var token in refreshTokensResult.Result)
                     {
                         token.Revoke();
                     }
+                    _logger.LogDebug("{TokenCount} active sessions revoked during password reset for user: {UserId}", tokenCount, user.Id.Value);
                 }
 
                 // 5️⃣ commit

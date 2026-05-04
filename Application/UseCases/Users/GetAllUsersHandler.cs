@@ -31,7 +31,10 @@ namespace Application.UseCases.Users
                 var usersResult = await _unitOfWork.Users.GetAllAsync();
 
                 if (!usersResult.Success)
+                {
+                    _logger.LogWarning("Failed to fetch all users");
                     return OutputResult<ICollection<UsersDto>>.Fail("Could not fetch users", ErrorCodes.NotFound);
+                }
 
                 var usersDto = usersResult.Result
                     .Select(r =>
@@ -44,6 +47,7 @@ namespace Application.UseCases.Users
                             })
                     .ToList();
 
+                _logger.LogDebug("Retrieved {UserCount} users", usersDto.Count);
                 return OutputResult<ICollection<UsersDto>>.Ok(usersDto);
             });
         }

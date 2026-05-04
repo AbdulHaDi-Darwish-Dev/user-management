@@ -40,17 +40,28 @@ namespace Application.UseCases.Users
 
                 // 🔥 لا نكشف إذا المستخدم موجود
                 if (!user.Success || user.Result == null)
-                    return OutputResult<bool>.Ok(true);
-
-                switch (request.TypeVerification)
                 {
-                    case TypeVerification.Otp:
-                        await _otpService.GenerateAndSendEmailVerificationOtpAsync(user.Result);
-                        break;
+                    _logger.LogWarning("Password reset requested for non-existent email: {Email}", request.Email);
+                    return OutputResult<bool>.Ok(true);
+                }
 
-                    case TypeVerification.Token:
-                        await _otpService.GenerateAndSendEmailVerificationUrlAsync(user.Result);
-                        break;
+                try
+                {
+                    switch (request.TypeVerification)
+                    {
+                        case TypeVerification.Otp:
+                            await _otpService.GenerateAndSendEmailVerificationOtpAsync(user.Result);
+                            break;
+
+                        case TypeVerification.Token:
+                            await _otpService.GenerateAndSendEmailVerificationUrlAsync(user.Result);
+                            break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error sending password reset verification to email: {Email}", request.Email);
+                    return OutputResult<bool>.Ok(true);
                 }
 
                 return OutputResult<bool>.Ok(true);

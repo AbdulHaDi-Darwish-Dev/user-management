@@ -39,13 +39,19 @@ namespace Application.UseCases.Users
                 var isValid = await _otpService.VerifyOtpAsync(email.Value, request.Otp);
 
                 if (!isValid)
+                {
+                    _logger.LogWarning("Invalid or expired OTP for password reset: {Email}", request.Email);
                     return OutputResult<bool>.Fail("Invalid or expired OTP", ErrorCodes.InvalidToken);
+                }
 
                 var userResult = await _unitOfWork.Users
                     .GetUserForResetPasswordAsync(u => u.Email == email);
 
                 if (!userResult.Success || userResult.Result == null)
+                {
+                    _logger.LogWarning("User not found for password reset: {Email}", request.Email);
                     return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
+                }
 
                 var user = userResult.Result;
 
@@ -59,10 +65,12 @@ namespace Application.UseCases.Users
 
                 if (refreshTokensResult.Success && refreshTokensResult.Result != null)
                 {
+                    var tokenCount = refreshTokensResult.Result.Count();
                     foreach (var token in refreshTokensResult.Result)
                     {
                         token.Revoke();
                     }
+                    _logger.LogDebug("{TokenCount} active sessions revoked during password reset for user: {UserId}", tokenCount, user.Id.Value);
                 }
 
                 await _unitOfWork.CommitAsync();

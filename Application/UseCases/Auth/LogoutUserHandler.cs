@@ -32,6 +32,8 @@ namespace Application.UseCases.Auth
         {
             return await HandleWithErrorHandlingAsync(request, nameof(LogoutUserHandler), async c =>
             {
+                _logger.LogInformation("Logout attempt started");
+
                 var tokenHash = _hasher.Hash(c.RefreshToken);
                 var token = new Token(tokenHash);
 
@@ -39,7 +41,10 @@ namespace Application.UseCases.Auth
                     .GetForLogoutAsync(t => t.Token == token);
 
                 if (!storedTokenResult.Success)
+                {
+                    _logger.LogWarning("Invalid refresh token provided during logout");
                     return OutputResult<bool>.Fail("Invalid refresh token", ErrorCodes.InvalidToken);
+                }
 
                 var storedToken = storedTokenResult.Result;
 
@@ -48,8 +53,14 @@ namespace Application.UseCases.Auth
                     storedToken.Revoke();
                     await _unitOfWork.RefreshTokens.RevokeAsync(storedToken);
                     await _unitOfWork.CommitAsync();
+                    _logger.LogDebug("Token revoked for user: {UserId}", storedToken.UserId.Value);
+                }
+                else
+                {
+                    _logger.LogDebug("Token was already revoked for user: {UserId}", storedToken.UserId.Value);
                 }
 
+                _logger.LogInformation("User successfully logged out: {UserId}", storedToken.UserId.Value);
                 return OutputResult<bool>.Ok(true);
             });
         }

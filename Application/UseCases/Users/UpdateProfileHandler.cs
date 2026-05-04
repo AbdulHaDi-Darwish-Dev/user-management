@@ -37,9 +37,12 @@ namespace Application.UseCases.Users
                     .GetTrackingWithoutRolesAsync(u => u.Id == currentUserId);
 
                 if (!userResult.Success || userResult.Result is null)
+                {
+                    _logger.LogWarning("User not found for profile update: {UserId}", currentUserId.Value);
                     return OutputResult<bool>.Fail(
                         "User not found",
                         ErrorCodes.NotFound);
+                }
 
                 var user = userResult.Result;
 
@@ -49,12 +52,16 @@ namespace Application.UseCases.Users
                         u => u.Username == newUsername && u.Id != user.Id);
 
                 if (exists.Success && exists.Result)
+                {
+                    _logger.LogWarning("Username update failed - username already taken: {Username}", request.Data.Username);
                     return OutputResult<bool>.Fail(
                         "Username is already taken.",
                         ErrorCodes.Conflict);
+                }
 
                 // 🧠 handles actual update
                 user.ChangeUsername(newUsername);
+                _logger.LogDebug("Username updated for user: {UserId}", currentUserId.Value);
 
                 await _unitOfWork.CommitAsync();
 

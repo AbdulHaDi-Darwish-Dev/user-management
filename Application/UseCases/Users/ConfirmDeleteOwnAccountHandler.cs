@@ -40,26 +40,40 @@ namespace Application.UseCases.Users
             return await HandleWithErrorHandlingAsync(request, nameof(ConfirmDeleteOwnAccountHandler), async _ =>
             {
                 var userId = ID.From(_currentUser.UserId);
+                _logger.LogInformation("Account deletion confirmation started for user: {UserId}", userId.Value);
 
                 var userResult = await _unitOfWork.Users.GetTrackingWithoutRolesAsync(u => u.Id == userId);
 
                 if (!userResult.Success || userResult.Result is null)
+                {
+                    _logger.LogWarning("User not found during account deletion: {UserId}", userId.Value);
                     return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
+                }
 
                 var user = userResult.Result;
 
                 if (user.IsDeleted)
-                    return OutputResult<bool>.Ok(true); // Account already deleted, consider it a success
+                {
+                    _logger.LogInformation("User account already deleted: {UserId}", userId.Value);
+                    return OutputResult<bool>.Ok(true);
+                }
 
                 var isValid = await _securityCodeService.VerifyDeleteAccountOtpAsync(user.Email.Value, request.Otp);
 
                 if (!isValid)
+                {
+                    _logger.LogWarning("Invalid OTP for account deletion: {UserId}", userId.Value);
                     return OutputResult<bool>.Fail("Invalid OTP", ErrorCodes.VerificationFailed);
+                }
+
+                _logger.LogDebug("OTP verified for account deletion: {UserId}", userId.Value);
 
                 user.Delete();
+                _logger.LogDebug("User account marked as deleted: {UserId}", userId.Value);
 
                 await _unitOfWork.CommitAsync();
 
+                _logger.LogInformation("User account successfully deleted: {UserId}", userId.Value);
                 return OutputResult<bool>.Ok(true);
             });
         }

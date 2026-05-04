@@ -35,6 +35,8 @@ namespace Application.UseCases.Auth
         {
             return await HandleWithErrorHandlingAsync(request, nameof(RefreshTokenHandler), async c =>
             {
+                _logger.LogInformation("Token refresh attempt started");
+
                 var tokenHash = _hasher.Hash(c.RefreshToken);
                 var token = new Token(tokenHash);
 
@@ -43,25 +45,36 @@ namespace Application.UseCases.Auth
                     .GetAsync(t => t.Token == token);
 
                 if (!storedTokenResult.Success)
+                {
+                    _logger.LogWarning("Invalid refresh token provided");
                     return OutputResult<RefreshTokenDto>.Fail(
                         "Invalid refresh token",
                         ErrorCodes.InvalidToken
                     );
+                }
 
                 var storedToken = storedTokenResult.Result;
 
                 // تحقق من الصلاحية
                 if (storedToken.IsRevoked)
+                {
+                    _logger.LogWarning("Refresh token is revoked for user: {UserId}", storedToken.UserId.Value);
                     return OutputResult<RefreshTokenDto>.Fail(
                         "Refresh token revoked",
                         ErrorCodes.InvalidToken
                     );
+                }
 
                 if (storedToken.ExpiresAt < DateTime.UtcNow)
+                {
+                    _logger.LogWarning("Refresh token expired for user: {UserId}", storedToken.UserId.Value);
                     return OutputResult<RefreshTokenDto>.Fail(
                         "Refresh token expired",
                         ErrorCodes.TokenExpired
                     );
+                }
+
+                _logger.LogDebug("Refresh token validated successfully for user: {UserId}", storedToken.UserId.Value);
 
                 // 2️⃣ Rotation → إلغاء القديم
                 storedToken.Revoke();
@@ -79,6 +92,7 @@ namespace Application.UseCases.Auth
 
                 await _unitOfWork.RefreshTokens.RevokeAsync(storedToken);
                 await _unitOfWork.RefreshTokens.AddAsync(newRefreshToken);
+                _logger.LogDebug("Token rotation completed for user: {UserId}", storedToken.UserId.Value);
 
                 // 4️⃣ جلب بيانات User + Roles + Permissions مباشرة
                 var user = storedToken.User;
@@ -89,6 +103,8 @@ namespace Application.UseCases.Auth
                     .Distinct()
                     .ToArray();
 
+                _logger.LogDebug("Permissions loaded for user: {UserId}, count: {PermissionCount}", user.Id.Value, permissions.Length);
+
                 // 5️⃣ إنشاء Access Token
                 var roleLevel = user.UserRoles.Select(ur => ur.Role.RoleLevel.Value).Max();
                 var tokenRequest = new TokenRequest(user.Id.Value, roleLevel);
@@ -96,6 +112,8 @@ namespace Application.UseCases.Auth
 
                 // 6️⃣ حفظ التغييرات في DB
                 await _unitOfWork.CommitAsync();
+
+                _logger.LogInformation("Token successfully refreshed for user: {UserId}", user.Id.Value);
 
                 // 7️⃣ إرجاع النتيجة
                 return OutputResult<RefreshTokenDto>.Ok(

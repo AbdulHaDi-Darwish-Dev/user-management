@@ -38,22 +38,34 @@ namespace Application.UseCases.Auth
                     .GetTrackingWithoutRolesAsync(u => u.Email == email);
 
                 if (!user.Success || user.Result == null)
+                {
+                    _logger.LogWarning("Resend verification requested for non-existent email: {Email}", request.Email);
                     return OutputResult<bool>.Fail("Email not found", ErrorCodes.NotFound);
-
+                }
 
                 if (user.Result.IsEmailVerified)
-                    return OutputResult<bool>.Ok(true);
-
-                await (request.Type switch
                 {
-                    ResendType.Token =>
-                        _otpService.GenerateAndSendEmailVerificationUrlAsync(user.Result),
+                    _logger.LogDebug("Resend verification requested for already verified email: {Email}", request.Email);
+                    return OutputResult<bool>.Ok(true);
+                }
 
-                    ResendType.Otp =>
-                        _otpService.GenerateAndSendEmailVerificationOtpAsync(user.Result),
+                try
+                {
+                    await (request.Type switch
+                    {
+                        ResendType.Token =>
+                            _otpService.GenerateAndSendEmailVerificationUrlAsync(user.Result),
 
-                    _ => Task.CompletedTask
-                });
+                        ResendType.Otp =>
+                            _otpService.GenerateAndSendEmailVerificationOtpAsync(user.Result),
+
+                        _ => Task.CompletedTask
+                    });
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error sending verification code to email: {Email}", request.Email);
+                }
 
                 return OutputResult<bool>.Ok(true);
             });

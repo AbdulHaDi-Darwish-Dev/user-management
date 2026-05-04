@@ -29,7 +29,10 @@ namespace Application.UseCases.Permission
                 var permissionsResult = await _unitOfWork.Permissions.GetAllAsync();
 
                 if (!permissionsResult.Success)
+                {
+                    _logger.LogWarning("Failed to fetch all permissions");
                     return OutputResult<ICollection<PermissionDto>>.Fail("Could not fetch permissions");
+                }
 
                 var permissionsDto = permissionsResult.Result
                     .Select(r =>
@@ -40,6 +43,7 @@ namespace Application.UseCases.Permission
                         })
                     .ToList();
 
+                _logger.LogDebug("Retrieved {PermissionCount} permissions", permissionsDto.Count);
                 return OutputResult<ICollection<PermissionDto>>.Ok(permissionsDto);
             });
         }

@@ -45,15 +45,22 @@ namespace Application.UseCases.Roles
                 // 1️⃣ Role
                 var roleResult = await _unitOfWork.Roles.GetForUpdateAsync(r => r.Id == roleId);
                 if (!roleResult.Success)
+                {
+                    _logger.LogWarning("Role not found for permission assignment: {RoleId}", c.RoleId);
                     return OutputResult<bool>.Fail("Role not found", ErrorCodes.NotFound);
+                }
 
                 var role = roleResult.Result;
 
                 // 2️⃣ Authorization
                 if (currentUserRoleLevel < role.RoleLevel)
+                {
+                    _logger.LogWarning("Insufficient role level to assign permissions: RoleId={RoleId}, TargetLevel={TargetLevel}", 
+                        c.RoleId, role.RoleLevel.Value);
                     return OutputResult<bool>.Fail(
                         "You cannot assign permission to role with equal or higher your level",
                         ErrorCodes.Forbidden);
+                }
 
                 // 3️⃣ صلاحيات المستخدم الحالية (Names)
                 var currentUserPermissions = await _permissionService.GetPermissionsAsync(_currentUser.UserId);
@@ -79,17 +86,24 @@ namespace Application.UseCases.Roles
                 {
                     // ❌ غير موجود في DB
                     if (!permissionMap.ContainsKey(permId))
+                    {
+                        _logger.LogWarning("Permission not found: {PermissionId}", permId.Value);
                         return OutputResult<bool>.Fail(
                             $"Permission {permId.Value} not found",
                             ErrorCodes.PermissionNotFound);
+                    }
 
                     var permissionName = permissionMap[permId];
 
                     //// ❌ المستخدم لا يمتلكها
                     //if (!currentUserPermissionsSet.Contains(permissionName))
+                    //{
+                    //    _logger.LogWarning("User does not own permission to assign: {PermissionName}, UserId={UserId}", 
+                    //        permissionName, _currentUser.UserId);
                     //    return OutputResult<bool>.Fail(
                     //        $"You cannot assign permission {permissionName} that you don't own",
                     //        ErrorCodes.Forbidden);
+                    //}
 
                     validPermissions.Add(permId);
                 }
@@ -111,14 +125,19 @@ namespace Application.UseCases.Roles
                 }
 
                 if (!anyAdded)
+                {
+                    _logger.LogDebug("No new permissions to assign to role: {RoleId}", c.RoleId);
                     return OutputResult<bool>.Ok(true);
+                }
 
                 // 8️⃣ Save
                 await _unitOfWork.CommitAsync();
+                _logger.LogDebug("Permissions assigned to role: {RoleId}, PermissionCount={Count}", c.RoleId, validPermissions.Count);
 
                 // 9️⃣ Cache Version
                 await _cache.IncrementRoleVersionAsync(roleId.Value);
 
+                _logger.LogInformation("Permissions successfully assigned to role: {RoleId}", c.RoleId);
                 return OutputResult<bool>.Ok(true);
             });
         }

@@ -47,9 +47,12 @@ namespace Application.UseCases.Users
                     .GetUserForChangeEmailAsync(u => u.Id == currentUserId);
 
                 if (!userResult.Success || userResult.Result == null)
+                {
+                    _logger.LogWarning("User not found for email change request: {UserId}", currentUserId.Value);
                     return OutputResult<bool>.Fail(
                         "User not found",
                         ErrorCodes.NotFound);
+                }
 
                 var user = userResult.Result;
 
@@ -59,37 +62,53 @@ namespace Application.UseCases.Users
                     user.PasswordHash.Value);
 
                 if (!isValidPassword)
+                {
+                    _logger.LogWarning("Password verification failed for email change request: {UserId}", currentUserId.Value);
                     return OutputResult<bool>.Fail(
                         "Current password is incorrect",
                         ErrorCodes.InvalidCredentials);
+                }
 
                 // 3️⃣ منع نفس الإيميل
                 var newEmail = new Email(request.NewEmail);
 
                 if (user.Email == newEmail)
+                {
+                    _logger.LogWarning("Email change requested with same email: {UserId}", currentUserId.Value);
                     return OutputResult<bool>.Fail(
                         "New email must be different",
                         ErrorCodes.InvalidInput);
+                }
 
                 // 4️⃣ تحقق من uniqueness
                 var existingUser = await _unitOfWork.Users
                     .ExistsAsync(u => u.Email == newEmail);
 
                 if (existingUser.Success && existingUser.Result)
+                {
+                    _logger.LogWarning("Email change failed - email already in use: {Email}", request.NewEmail);
                     return OutputResult<bool>.Fail(
                         "Email is already in use",
                         ErrorCodes.Conflict);
+                }
 
                 // 5️⃣ إرسال verification للإيميل الجديد
-                switch (request.TypeVerification)
+                try
                 {
-                    case EmailChangeVerificationType.Otp:
-                        await _otpService.GenerateAndSendEmailChangeVerificationOtpAsync(user, newEmail);
-                        break;
+                    switch (request.TypeVerification)
+                    {
+                        case EmailChangeVerificationType.Otp:
+                            await _otpService.GenerateAndSendEmailChangeVerificationOtpAsync(user, newEmail);
+                            break;
 
-                    case EmailChangeVerificationType.Token:
-                        await _otpService.GenerateAndSendEmailChangeVerificationUrlAsync(user, newEmail);
-                        break;
+                        case EmailChangeVerificationType.Token:
+                            await _otpService.GenerateAndSendEmailChangeVerificationUrlAsync(user, newEmail);
+                            break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error sending email change verification: {UserId}", currentUserId.Value);
                 }
 
                 return OutputResult<bool>.Ok(true);

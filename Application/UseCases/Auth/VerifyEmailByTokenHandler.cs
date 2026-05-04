@@ -33,11 +33,21 @@ namespace Application.UseCases.Auth
                 var (isValid, userId) = await _otpService.VerifyTokenAsync(request.Token);
 
                 if (!isValid)
+                {
+                    _logger.LogWarning("Invalid or expired email verification token");
                     return OutputResult<bool>.Fail("Invalid or expired token", ErrorCodes.VerificationFailed);
+                }
 
                 var user = await _unitOfWork.Users.GetTrackingWithoutRolesAsync(u => u.Id == userId);
 
+                if (user.Result is null)
+                {
+                    _logger.LogWarning("User not found during email verification by token: {UserId}", userId?.Value);
+                    return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
+                }
+
                 user.Result.VerifyEmail();
+                _logger.LogDebug("Email verified successfully for user: {UserId}", user.Result.Id.Value);
 
                 await _unitOfWork.CommitAsync();
 

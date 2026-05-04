@@ -1,7 +1,7 @@
-﻿using BuildingBlocks.Shared.Core;
-using MediatR;
+﻿using MediatR;
 using Application.DTOs;
 using Application.Repositories;
+using BuildingBlocks.Shared.Core;
 using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases.Roles
@@ -29,7 +29,10 @@ namespace Application.UseCases.Roles
                 var rolesResult = await _unitOfWork.Roles.GetAllAsync();
 
                 if (!rolesResult.Success)
+                {
+                    _logger.LogWarning("Failed to fetch all roles");
                     return OutputResult<ICollection<RoleDto>>.Fail("Could not fetch roles");
+                }
 
                 var rolesDto = rolesResult.Result
                     .Select(r =>
@@ -41,6 +44,7 @@ namespace Application.UseCases.Roles
                         })
                     .ToList();
 
+                _logger.LogDebug("Retrieved {RoleCount} roles", rolesDto.Count);
                 return OutputResult<ICollection<RoleDto>>.Ok(rolesDto);
             });
         }

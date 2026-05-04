@@ -43,7 +43,10 @@ namespace Application.UseCases.Users
                     .GetUserWithRolesForRemoveAsync(userId);
 
                 if (!userResult.Success || userResult.Result == null)
+                {
+                    _logger.LogWarning("User not found for role removal: {UserId}", request.UserId);
                     return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
+                }
 
                 var user = userResult.Result;
 
@@ -53,9 +56,12 @@ namespace Application.UseCases.Users
                     .ToList();
 
                 if (rolesToRemove.Count != roleIds.Count)
+                {
+                    _logger.LogWarning("User does not have all specified roles for removal: {UserId}", request.UserId);
                     return OutputResult<bool>.Fail(
                         "User does not have one of the roles",
                         ErrorCodes.NotFound);
+                }
 
                 // 3️⃣ check level (🔥 FIX)
                 var maxTargetLevel = rolesToRemove
@@ -63,9 +69,13 @@ namespace Application.UseCases.Users
                     .Max();
 
                 if (currentUserRoleLevel <= maxTargetLevel)
+                {
+                    _logger.LogWarning("Insufficient role level to remove roles: AdminLevel={AdminLevel}, TargetLevel={TargetLevel}",
+                        currentUserRoleLevel.Value, maxTargetLevel.Value);
                     return OutputResult<bool>.Fail(
                         "You cannot remove role with equal or higher level",
                         ErrorCodes.Forbidden);
+                }
 
                 // 4️⃣ remove
                 foreach (var role in rolesToRemove)
@@ -78,6 +88,9 @@ namespace Application.UseCases.Users
 
                 // 4️⃣ تنظيف الكاش (🔥 مهم)
                 await _cache.RemoveAsync($"UserRoles:{request.UserId}");
+
+                _logger.LogInformation("Roles successfully removed from user: {UserId}, RolesRemoved={RoleCount}",
+                    request.UserId, roleIds.Count);
 
                 return OutputResult<bool>.Ok(true);
             });

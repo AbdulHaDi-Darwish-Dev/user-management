@@ -1,10 +1,10 @@
-﻿using Application.Common.Interfaces;
-using Application.Repositories;
-using Application.Services;
-using BuildingBlocks.Shared.Core;
+﻿using MediatR;
 using Domain.ValueObjects;
-using MediatR;
+using Application.Services;
+using Application.Repositories;
+using BuildingBlocks.Shared.Core;
 using Microsoft.Extensions.Logging;
+using Application.Common.Interfaces;
 
 namespace Application.UseCases.Users
 {
@@ -42,9 +42,12 @@ namespace Application.UseCases.Users
                     .GetUserForChangeEmailAsync(u => u.Id == currentUserId);
 
                 if (!userResult.Success || userResult.Result is null)
+                {
+                    _logger.LogWarning("User not found for email change confirmation: {UserId}", currentUserId.Value);
                     return OutputResult<bool>.Fail(
                         "User not found",
                         ErrorCodes.NotFound);
+                }
 
                 var user = userResult.Result;
 
@@ -76,24 +79,31 @@ namespace Application.UseCases.Users
                 }
 
                 if (!isValid)
+                {
+                    _logger.LogWarning("Invalid or expired email change verification for user: {UserId}", currentUserId.Value);
                     return OutputResult<bool>.Fail(
                         "Invalid or expired verification.",
                         ErrorCodes.InvalidInput);
+                }
 
                 // 🔐 تحقق إضافي لو صار الإيميل مستخدم خلال الوقت
                 var exists = await _unitOfWork.Users
                     .ExistsAsync(u => u.Email == newEmail && u.Id != user.Id);
 
                 if (exists.Success && exists.Result)
+                {
+                    _logger.LogWarning("Email already in use during confirmation: {NewEmail}", newEmail.Value);
                     return OutputResult<bool>.Fail(
                         "Email is already in use.",
                         ErrorCodes.Conflict);
+                }
 
                 // 🔥 التغيير الحقيقي
                 user.ChangeEmail(newEmail);
 
                 // لأن الإيميل الجديد verified عبر OTP/Token
                 user.VerifyEmail();
+                _logger.LogDebug("Email successfully changed for user: {UserId}", currentUserId.Value);
 
                 await _unitOfWork.CommitAsync();
 

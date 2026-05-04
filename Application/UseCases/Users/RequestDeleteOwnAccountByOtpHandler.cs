@@ -43,14 +43,27 @@ namespace Application.UseCases.Users
                 var userResult = await _unitOfWork.Users.GetWithoutRolesAsync(u => u.Id == currentUserId);
 
                 if (!userResult.Success || userResult.Result is null)
+                {
+                    _logger.LogWarning("User not found for account deletion request: {UserId}", currentUserId.Value);
                     return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
+                }
 
                 var user = userResult.Result;
 
                 if (user.IsDeleted)
+                {
+                    _logger.LogInformation("Account deletion requested for already deleted account: {UserId}", currentUserId.Value);
                     return OutputResult<bool>.Fail("Account already deleted", ErrorCodes.InactiveResource);
+                }
 
-                await _securityCodeService.GenerateAndSendDeleteAccountOtpAsync(user);
+                try
+                {
+                    await _securityCodeService.GenerateAndSendDeleteAccountOtpAsync(user);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error sending account deletion OTP: {UserId}", currentUserId.Value);
+                }
 
                 return OutputResult<bool>.Ok(true);
             });

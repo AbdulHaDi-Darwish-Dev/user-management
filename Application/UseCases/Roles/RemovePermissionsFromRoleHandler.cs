@@ -41,17 +41,24 @@ namespace Application.UseCases.Roles
                 // 1️⃣ جلب الـ Role مع RolePermissions
                 var roleResult = await _unitOfWork.Roles.GetForRemovePermissionAsync(r => r.Id == roleId);
                 if (!roleResult.Success)
+                {
+                    _logger.LogWarning("Role not found for permission removal: {RoleId}", request.RoleId);
                     return OutputResult<bool>.Fail(
                         "Role not found",
                         ErrorCodes.NotFound);
+                }
 
                 var role = roleResult.Result;
 
                 // 2️⃣ Authorization
                 if (currentUserRoleLevel <= role.RoleLevel)
+                {
+                    _logger.LogWarning("Insufficient role level to remove permissions: RoleId={RoleId}, TargetLevel={TargetLevel}", 
+                        request.RoleId, role.RoleLevel.Value);
                     return OutputResult<bool>.Fail(
                         "You cannot remove permission from role with equal or higher your level",
                         ErrorCodes.Forbidden);
+                }
 
                 // 3️⃣ حذف الـ permissions من الـ Role
                 var anyRemoved = false;
@@ -61,23 +68,33 @@ namespace Application.UseCases.Roles
 
                     var rolePermission = role.RolePermissions.FirstOrDefault(rp => rp.PermissionId == permId);
                     if (rolePermission == null)
+                    {
+                        _logger.LogWarning("Permission not assigned to role: PermissionId={PermissionId}, RoleId={RoleId}", 
+                            pid, request.RoleId);
                         return OutputResult<bool>.Fail(
                             $"Permission {pid} not assigned to role",
                             ErrorCodes.NotFound);
+                    }
 
                     role.RemovePermission(permId);
                     anyRemoved = true;
                 }
 
                 if (!anyRemoved)
-                    return OutputResult<bool>.Ok(true); // ما تم حذف أي شيء → لا حاجة للحفظ أو الكاش
+                {
+                    _logger.LogDebug("No permissions were removed from role: {RoleId}", request.RoleId);
+                    return OutputResult<bool>.Ok(true);
+                }
 
                 // 4️⃣ Commit مرة واحدة
                 await _unitOfWork.CommitAsync();
+                _logger.LogDebug("Permissions removed from role: {RoleId}, RemovedCount={Count}", 
+                    request.RoleId, request.PermissionIds.Count);
 
                 // 5️⃣ تحديث الـ Role version في الكاش
                 await _cache.IncrementRoleVersionAsync(roleId.Value);
 
+                _logger.LogInformation("Permissions successfully removed from role: {RoleId}", request.RoleId);
                 return OutputResult<bool>.Ok(true);
             });
         }

@@ -31,18 +31,28 @@ namespace Application.UseCases.Users
         {
             return await HandleWithErrorHandlingAsync(request, nameof(RegisterUserHandler), async c =>
             {
+                _logger.LogInformation("Registration attempt started for username: {Username} and email: {Email}", c.Username, c.Email);
+
                 // 1️⃣ التحقق من التكرار
                 var username = new Username(c.Username);
 
                 var exists = await _unitOfWork.Users.ExistsAsync(u => u.Username == username);
                 if (exists.Success && exists.Result)
+                {
+                    _logger.LogWarning("Registration failed: Username already exists - {Username}", c.Username);
                     return OutputResult<bool>.Fail("Username already exists", ErrorCodes.Conflict);
+                }
 
                 var email = new Email(c.Email);
 
                 var emailExists = await _unitOfWork.Users.ExistsAsync(u => u.Email == email);
                 if (emailExists.Success && emailExists.Result)
+                {
+                    _logger.LogWarning("Registration failed: Email already exists - {Email}", c.Email);
                     return OutputResult<bool>.Fail("Email already exists", ErrorCodes.Conflict);
+                }
+
+                _logger.LogDebug("Username and email validation passed for: {Username}", c.Username);
 
                 // 2️⃣ Hash password
                 var passwordHash = _passwordHasher.Hash(c.Password);
@@ -57,14 +67,19 @@ namespace Application.UseCases.Users
                     DateTime.UtcNow
                 );
 
+                _logger.LogDebug("User entity created with ID: {UserId}", user.Id.Value);
+
                 // 4️⃣ جلب أقل RoleLevel ديناميكيًا
                 var minRoleLevelResult = await _unitOfWork.Roles.GetMinRoleLevelAsync();
 
                 if (!minRoleLevelResult.Success)
+                {
+                    _logger.LogError("Failed to fetch default role level");
                     return OutputResult<bool>.Fail(
                         "Default role level not found",
                         ErrorCodes.NotFound
                     );
+                }
 
                 var minRoleLevel = minRoleLevelResult.Result;
 
@@ -73,20 +88,25 @@ namespace Application.UseCases.Users
                     .GetRoleAsync(r => r.RoleLevel == minRoleLevel);
 
                 if (!defaultRoleResult.Success)
+                {
+                    _logger.LogError("Failed to fetch default role for level: {RoleLevel}", minRoleLevel);
                     return OutputResult<bool>.Fail(
                         "Default role not found",
                         ErrorCodes.NotFound
                     );
+                }
 
                 var defaultRole = defaultRoleResult.Result;
 
                 // 6️⃣ تعيين الدور
                 user.AssignRole(defaultRole, minRoleLevel);
+                _logger.LogDebug("Default role assigned to user {UserId}: {RoleName}", user.Id.Value, defaultRole.RoleName.Value);
 
                 // 7️⃣ حفظ
                 await _unitOfWork.Users.AddAsync(user);
                 await _unitOfWork.CommitAsync();
 
+                _logger.LogInformation("User successfully registered: {UserId} with username: {Username}", user.Id.Value, c.Username);
                 return OutputResult<bool>.Ok(true, StatusCode.Created);
             });
         }
