@@ -1,8 +1,9 @@
 ﻿using Domain.ValueObjects;
+using BuildingBlocks.Auditing.Abstractions;
 
 namespace Domain.Entities
 {
-    public sealed class UserSecurityProfile
+    public sealed class UserSecurityProfile : IAuditableEntity
     {
         public ID UserId { get; private set; }
         public int FailedAttempts { get; private set; }

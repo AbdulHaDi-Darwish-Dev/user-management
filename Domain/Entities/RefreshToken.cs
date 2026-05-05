@@ -1,14 +1,22 @@
 ﻿using Domain.ValueObjects;
+using BuildingBlocks.Auditing.Attributes;
+using BuildingBlocks.Auditing.Abstractions;
 
 namespace Domain.Entities
 {
-    public sealed class RefreshToken
+    public sealed class RefreshToken : IAuditableEntity
     {
         public ID Id { get; private set; }
+        
         public ID UserId { get; private set; }
+
+        [SensitiveData]
         public Token Token { get; private set; }
+        
         public DateTime CreatedAt { get; private set; }
+        
         public bool IsRevoked { get; private set; }
+        
         public DateTime ExpiresAt { get; private set; }
 
         public User User { get; private set; }

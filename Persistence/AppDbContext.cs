@@ -1,5 +1,6 @@
 ﻿using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using BuildingBlocks.Auditing.Model;
 
 namespace Persistence
 {
@@ -14,6 +15,7 @@ namespace Persistence
         public DbSet<RolePermission> RolePermissions { get; set; }
         public DbSet<UserSecurityProfile> UserSecurityProfile { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
+        public DbSet<AuditLog> AuditLogs { get; set; }
 
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 

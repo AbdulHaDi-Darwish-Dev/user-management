@@ -1,8 +1,9 @@
 ﻿using Domain.ValueObjects;
+using BuildingBlocks.Auditing.Abstractions;
 
 namespace Domain.Entities
 {
-    public sealed class RolePermission
+    public sealed class RolePermission : IAuditableEntity
     {
         public ID Id { get; private set; }
 

@@ -1,17 +1,27 @@
 ﻿using Domain.ValueObjects;
 using BuildingBlocks.Shared.Core;
+using BuildingBlocks.Auditing.Abstractions;
+using BuildingBlocks.Auditing.Attributes;
 
 namespace Domain.Entities
 {
-    public sealed class User
+    public sealed class User : IAuditableEntity
     {
         public ID Id { get; private set; }
+
         public Username Username { get; private set; }
+
+        [SensitiveData]
         public PasswordHash PasswordHash { get; private set; }
+
         public Email Email { get; private set; }
+
         public bool IsEmailVerified { get; private set; }
+        
         public DateTime CreatedAt { get; private set; }
+        
         public bool IsDeleted { get; private set; }
+        
         public DateTime? DeletedAt { get; private set; }
 
 

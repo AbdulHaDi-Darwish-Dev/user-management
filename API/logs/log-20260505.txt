@@ -1,0 +1,60 @@
+2026-05-05 21:06:17.035 +03:00 [INF] HTTP POST /api/auth/login started | User: Anonymous
+2026-05-05 21:06:19.233 +03:00 [INF] LoginUserHandler started
+2026-05-05 21:06:19.238 +03:00 [INF] Login attempt started for identifier: hadi
+2026-05-05 21:06:20.777 +03:00 [INF] User found by username: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-05 21:06:21.767 +03:00 [INF] Successful login for user: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-05 21:06:21.770 +03:00 [INF] LoginUserHandler completed successfully
+2026-05-05 21:06:21.780 +03:00 [INF] HTTP POST /api/auth/login completed | Status: 200 | Duration: 4748.6498ms | User: Anonymous
+2026-05-05 21:06:43.723 +03:00 [INF] HTTP GET /api/users started | User: Anonymous
+2026-05-05 21:06:43.844 +03:00 [INF] GetAllUsersHandler started
+2026-05-05 21:06:43.867 +03:00 [INF] GetAllUsersHandler completed successfully
+2026-05-05 21:06:43.873 +03:00 [INF] HTTP GET /api/users completed | Status: 200 | Duration: 149.4528ms | User: Anonymous
+2026-05-05 21:07:04.597 +03:00 [INF] HTTP GET /api/roles/All started | User: Anonymous
+2026-05-05 21:07:04.644 +03:00 [INF] GetRolesHandler started
+2026-05-05 21:07:04.714 +03:00 [INF] GetRolesHandler completed successfully
+2026-05-05 21:07:04.717 +03:00 [INF] HTTP GET /api/roles/All completed | Status: 200 | Duration: 119.8531ms | User: Anonymous
+2026-05-05 21:08:40.995 +03:00 [INF] HTTP POST /api/users/01KNSRT00XX03B0ZZ8BCPBBS3G/roles started | User: Anonymous
+2026-05-05 21:08:41.017 +03:00 [INF] AssignRoleToUserHandler started
+2026-05-05 21:08:41.111 +03:00 [INF] AssignRoleToUser succeeded | UserId: 01KNSRT00XX03B0ZZ8BCPBBS3G | RolesAssigned: 1
+2026-05-05 21:08:41.113 +03:00 [INF] AssignRoleToUserHandler completed successfully
+2026-05-05 21:08:41.115 +03:00 [INF] HTTP POST /api/users/01KNSRT00XX03B0ZZ8BCPBBS3G/roles completed | Status: 200 | Duration: 120.5465ms | User: Anonymous
+2026-05-05 21:12:01.062 +03:00 [INF] HTTP DELETE /api/users/01KNSRT00XX03B0ZZ8BCPBBS3G/roles/01KNAE4F849CDJBJE2FPMGKJQ0 started | User: Anonymous
+2026-05-05 21:12:01.075 +03:00 [INF] RemoveRoleFromUserHandler started
+2026-05-05 21:14:16.031 +03:00 [INF] Roles successfully removed from user: 01KNSRT00XX03B0ZZ8BCPBBS3G, RolesRemoved=1
+2026-05-05 21:14:17.240 +03:00 [INF] RemoveRoleFromUserHandler completed successfully
+2026-05-05 21:14:19.594 +03:00 [INF] HTTP DELETE /api/users/01KNSRT00XX03B0ZZ8BCPBBS3G/roles/01KNAE4F849CDJBJE2FPMGKJQ0 completed | Status: 200 | Duration: 138532.2385ms | User: Anonymous
+2026-05-05 21:23:25.831 +03:00 [INF] HTTP POST /api/auth/login started | User: Anonymous
+2026-05-05 21:23:27.198 +03:00 [INF] LoginUserHandler started
+2026-05-05 21:23:27.204 +03:00 [INF] Login attempt started for identifier: hadi
+2026-05-05 21:23:30.220 +03:00 [INF] User found by username: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-05 21:23:31.647 +03:00 [INF] Successful login for user: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-05 21:23:31.650 +03:00 [INF] LoginUserHandler completed successfully
+2026-05-05 21:23:31.660 +03:00 [INF] HTTP POST /api/auth/login completed | Status: 200 | Duration: 5832.5739ms | User: Anonymous
+2026-05-05 21:24:21.842 +03:00 [INF] HTTP GET /api/roles/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-05 21:24:21.858 +03:00 [INF] GetRolesHandler started
+2026-05-05 21:24:21.886 +03:00 [INF] GetRolesHandler completed successfully
+2026-05-05 21:24:21.891 +03:00 [INF] HTTP GET /api/roles/All completed | Status: 200 | Duration: 48.528ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-05 21:24:41.311 +03:00 [INF] HTTP GET /api/users started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-05 21:24:41.319 +03:00 [INF] GetAllUsersHandler started
+2026-05-05 21:24:41.415 +03:00 [INF] GetAllUsersHandler completed successfully
+2026-05-05 21:24:41.421 +03:00 [INF] HTTP GET /api/users completed | Status: 200 | Duration: 110.2576ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-05 21:24:50.508 +03:00 [INF] HTTP POST /api/users/01KNSRT00XX03B0ZZ8BCPBBS3G/roles started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-05 21:24:50.550 +03:00 [INF] AssignRoleToUserHandler started
+2026-05-05 21:24:50.664 +03:00 [INF] AssignRoleToUser succeeded | UserId: 01KNSRT00XX03B0ZZ8BCPBBS3G | RolesAssigned: 1
+2026-05-05 21:24:50.666 +03:00 [INF] AssignRoleToUserHandler completed successfully
+2026-05-05 21:24:50.669 +03:00 [INF] HTTP POST /api/users/01KNSRT00XX03B0ZZ8BCPBBS3G/roles completed | Status: 200 | Duration: 160.866ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-05 21:26:41.366 +03:00 [INF] HTTP DELETE /api/users/01KNSRT00XX03B0ZZ8BCPBBS3G/roles started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-05 21:26:41.487 +03:00 [INF] RemoveRoleFromUserHandler started
+2026-05-05 21:26:41.602 +03:00 [INF] Roles successfully removed from user: 01KNSRT00XX03B0ZZ8BCPBBS3G, RolesRemoved=1
+2026-05-05 21:26:41.605 +03:00 [INF] RemoveRoleFromUserHandler completed successfully
+2026-05-05 21:26:41.606 +03:00 [INF] HTTP DELETE /api/users/01KNSRT00XX03B0ZZ8BCPBBS3G/roles completed | Status: 200 | Duration: 240.5439ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-05 21:27:21.342 +03:00 [INF] HTTP DELETE /api/users/01KNSRT00XX03B0ZZ8BCPBBS3G/roles started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-05 21:27:21.358 +03:00 [INF] RemoveRoleFromUserHandler started
+2026-05-05 21:27:21.387 +03:00 [WRN] User does not have all specified roles for removal: 01KNSRT00XX03B0ZZ8BCPBBS3G
+2026-05-05 21:27:21.389 +03:00 [INF] RemoveRoleFromUserHandler completed successfully
+2026-05-05 21:27:21.395 +03:00 [INF] HTTP DELETE /api/users/01KNSRT00XX03B0ZZ8BCPBBS3G/roles completed | Status: 404 | Duration: 52.8453ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-05 21:27:28.636 +03:00 [INF] HTTP POST /api/users/01KNSRT00XX03B0ZZ8BCPBBS3G/roles started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-05 21:27:28.642 +03:00 [INF] AssignRoleToUserHandler started
+2026-05-05 21:27:28.697 +03:00 [INF] AssignRoleToUser succeeded | UserId: 01KNSRT00XX03B0ZZ8BCPBBS3G | RolesAssigned: 1
+2026-05-05 21:27:28.699 +03:00 [INF] AssignRoleToUserHandler completed successfully
+2026-05-05 21:27:28.702 +03:00 [INF] HTTP POST /api/users/01KNSRT00XX03B0ZZ8BCPBBS3G/roles completed | Status: 200 | Duration: 65.4344ms | User: 01KP3HJ04YTF97TW246M7A9MTM

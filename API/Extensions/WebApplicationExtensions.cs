@@ -11,15 +11,14 @@ namespace API.Extensions
 
             app.UseCorsPolicy();
 
-            app.UseSharedLogging(); // 🔥 أول شيء (Correlation + Context)
+            app.UseSecurity();
 
+            app.UseSharedLogging(); // 🔥 أول شيء (Correlation + Context)
             app.UseMiddleware<RequestLoggingMiddleware>(); // 🔥 بعده مباشرة
 
             app.UseSlidingWindowRateLimiting();
-
             app.UseFixedWindowRateLimiting();
 
-            app.UseSecurity();
 
             app.MapControllers();
 
