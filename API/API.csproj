@@ -24,6 +24,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BuildingBlocks.Logging\BuildingBlocks.Logging.csproj" />
+    <ProjectReference Include="..\BuildingBlocks.Monitoring\BuildingBlocks.Monitoring.csproj" />
     <ProjectReference Include="..\BuildingBlocks.Shared.API\BuildingBlocks.Shared.API.csproj" />
     <ProjectReference Include="..\BuildingBlocks.Shared.Contracts\BuildingBlocks.Shared.Contracts.csproj" />
     <ProjectReference Include="..\BuildingBlocks.Shared.Core\BuildingBlocks.Shared.Core.csproj" />

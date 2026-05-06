@@ -19,6 +19,8 @@ namespace API.Extensions
             app.UseSlidingWindowRateLimiting();
             app.UseFixedWindowRateLimiting();
 
+            app.MapHealthChecks("/health");
+            app.MapPrometheusScrapingEndpoint("/metrics");
 
             app.MapControllers();
 
