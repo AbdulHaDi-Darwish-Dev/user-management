@@ -14,3 +14,494 @@
 2026-05-06 16:37:52.274 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.7705ms | User: Anonymous
 2026-05-06 16:38:52.263 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
 2026-05-06 16:38:52.267 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.4904ms | User: Anonymous
+2026-05-06 21:02:52.344 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:02:52.656 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 317.6301ms | User: Anonymous
+2026-05-06 21:02:55.874 +03:00 [INF] HTTP POST /api/auth/login started | User: Anonymous
+2026-05-06 21:02:56.706 +03:00 [INF] LoginUserHandler started
+2026-05-06 21:02:56.712 +03:00 [INF] Login attempt started for identifier: hadi
+2026-05-06 21:02:59.523 +03:00 [INF] User found by username: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:01.141 +03:00 [INF] Successful login for user: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:01.146 +03:00 [INF] LoginUserHandler completed successfully
+2026-05-06 21:03:01.165 +03:00 [INF] HTTP POST /api/auth/login completed | Status: 200 | Duration: 5290.8593ms | User: Anonymous
+2026-05-06 21:03:14.694 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:14.710 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:14.732 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:14.736 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 42.5124ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:16.378 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:16.381 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:16.445 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:16.447 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 68.6331ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:17.053 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:17.057 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:17.063 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:17.065 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 12.286ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:17.611 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:17.614 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:17.622 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:17.623 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 11.4532ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:18.220 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:18.222 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:18.227 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:18.230 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 10.1506ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:18.639 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:18.642 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:18.648 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:18.650 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 10.2964ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:18.810 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:18.813 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:18.818 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:18.819 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 9.267ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:18.978 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:18.981 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:18.984 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:18.985 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 7.3306ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:19.157 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:19.160 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:19.163 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:19.164 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 7.1114ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:19.300 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:19.303 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:19.306 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:19.307 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 6.6004ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:19.625 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:19.627 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:19.632 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:19.633 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 7.9975ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:19.782 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:19.788 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:19.791 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:19.793 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 11.175ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:19.937 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:19.938 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:19.943 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:19.946 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 9.2707ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:20.095 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:20.101 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:20.106 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:20.107 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 11.2774ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:20.256 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:20.258 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:20.262 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:20.264 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 7.5061ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:20.423 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:20.426 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:20.430 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:20.431 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 8.1647ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:20.593 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:20.597 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:20.600 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:20.601 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 7.8864ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:20.762 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:20.763 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:20.768 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:20.769 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 7.0624ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:20.945 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:20.948 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:20.951 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:20.952 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 7.0718ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:21.098 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:21.104 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:21.109 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:21.111 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 12.2752ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:21.282 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:21.284 +03:00 [INF] GetPermissionsHandler started
+2026-05-06 21:03:21.287 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-06 21:03:21.289 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 6.3312ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:24.989 +03:00 [INF] HTTP GET /api/roles/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:24.996 +03:00 [INF] GetRolesHandler started
+2026-05-06 21:03:25.019 +03:00 [INF] GetRolesHandler completed successfully
+2026-05-06 21:03:25.022 +03:00 [INF] HTTP GET /api/roles/All completed | Status: 200 | Duration: 33.4776ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:25.989 +03:00 [INF] HTTP GET /api/roles/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:25.994 +03:00 [INF] GetRolesHandler started
+2026-05-06 21:03:26.003 +03:00 [INF] GetRolesHandler completed successfully
+2026-05-06 21:03:26.004 +03:00 [INF] HTTP GET /api/roles/All completed | Status: 200 | Duration: 15.0025ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:26.680 +03:00 [INF] HTTP GET /api/roles/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:26.681 +03:00 [INF] GetRolesHandler started
+2026-05-06 21:03:26.686 +03:00 [INF] GetRolesHandler completed successfully
+2026-05-06 21:03:26.688 +03:00 [INF] HTTP GET /api/roles/All completed | Status: 200 | Duration: 8.4381ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:27.194 +03:00 [INF] HTTP GET /api/roles/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:27.196 +03:00 [INF] GetRolesHandler started
+2026-05-06 21:03:27.203 +03:00 [INF] GetRolesHandler completed successfully
+2026-05-06 21:03:27.204 +03:00 [INF] HTTP GET /api/roles/All completed | Status: 200 | Duration: 10.0999ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:27.538 +03:00 [INF] HTTP GET /api/roles/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:27.540 +03:00 [INF] GetRolesHandler started
+2026-05-06 21:03:27.545 +03:00 [INF] GetRolesHandler completed successfully
+2026-05-06 21:03:27.546 +03:00 [INF] HTTP GET /api/roles/All completed | Status: 200 | Duration: 8.832ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:27.657 +03:00 [INF] HTTP GET /api/roles/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:27.659 +03:00 [INF] GetRolesHandler started
+2026-05-06 21:03:27.665 +03:00 [INF] GetRolesHandler completed successfully
+2026-05-06 21:03:27.666 +03:00 [INF] HTTP GET /api/roles/All completed | Status: 200 | Duration: 9.2882ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:27.819 +03:00 [INF] HTTP GET /api/roles/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:27.821 +03:00 [INF] GetRolesHandler started
+2026-05-06 21:03:27.826 +03:00 [INF] GetRolesHandler completed successfully
+2026-05-06 21:03:27.827 +03:00 [INF] HTTP GET /api/roles/All completed | Status: 200 | Duration: 8.6196ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:27.959 +03:00 [INF] HTTP GET /api/roles/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:27.960 +03:00 [INF] GetRolesHandler started
+2026-05-06 21:03:27.982 +03:00 [INF] GetRolesHandler completed successfully
+2026-05-06 21:03:27.988 +03:00 [INF] HTTP GET /api/roles/All completed | Status: 200 | Duration: 29.6497ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:28.123 +03:00 [INF] HTTP GET /api/roles/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:28.126 +03:00 [INF] GetRolesHandler started
+2026-05-06 21:03:28.134 +03:00 [INF] GetRolesHandler completed successfully
+2026-05-06 21:03:28.135 +03:00 [INF] HTTP GET /api/roles/All completed | Status: 200 | Duration: 12.2374ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:28.277 +03:00 [INF] HTTP GET /api/roles/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:28.280 +03:00 [INF] GetRolesHandler started
+2026-05-06 21:03:28.287 +03:00 [INF] GetRolesHandler completed successfully
+2026-05-06 21:03:28.289 +03:00 [INF] HTTP GET /api/roles/All completed | Status: 200 | Duration: 11.9041ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:33.322 +03:00 [INF] HTTP GET /api/users started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:33.329 +03:00 [INF] GetAllUsersHandler started
+2026-05-06 21:03:33.352 +03:00 [INF] GetAllUsersHandler completed successfully
+2026-05-06 21:03:33.361 +03:00 [INF] HTTP GET /api/users completed | Status: 200 | Duration: 38.8548ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:34.315 +03:00 [INF] HTTP GET /api/users started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:34.318 +03:00 [INF] GetAllUsersHandler started
+2026-05-06 21:03:34.324 +03:00 [INF] GetAllUsersHandler completed successfully
+2026-05-06 21:03:34.326 +03:00 [INF] HTTP GET /api/users completed | Status: 200 | Duration: 10.7537ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:34.847 +03:00 [INF] HTTP GET /api/users started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:34.849 +03:00 [INF] GetAllUsersHandler started
+2026-05-06 21:03:34.853 +03:00 [INF] GetAllUsersHandler completed successfully
+2026-05-06 21:03:34.859 +03:00 [INF] HTTP GET /api/users completed | Status: 200 | Duration: 11.7725ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:35.343 +03:00 [INF] HTTP GET /api/users started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:35.344 +03:00 [INF] GetAllUsersHandler started
+2026-05-06 21:03:35.349 +03:00 [INF] GetAllUsersHandler completed successfully
+2026-05-06 21:03:35.350 +03:00 [INF] HTTP GET /api/users completed | Status: 200 | Duration: 7.6475ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:35.685 +03:00 [INF] HTTP GET /api/users started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:35.690 +03:00 [INF] GetAllUsersHandler started
+2026-05-06 21:03:35.695 +03:00 [INF] GetAllUsersHandler completed successfully
+2026-05-06 21:03:35.696 +03:00 [INF] HTTP GET /api/users completed | Status: 200 | Duration: 10.8437ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:35.838 +03:00 [INF] HTTP GET /api/users started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:35.840 +03:00 [INF] GetAllUsersHandler started
+2026-05-06 21:03:35.845 +03:00 [INF] GetAllUsersHandler completed successfully
+2026-05-06 21:03:35.846 +03:00 [INF] HTTP GET /api/users completed | Status: 200 | Duration: 7.7018ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:37.369 +03:00 [INF] HTTP GET /api/users started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:37.372 +03:00 [INF] GetAllUsersHandler started
+2026-05-06 21:03:37.379 +03:00 [INF] GetAllUsersHandler completed successfully
+2026-05-06 21:03:37.381 +03:00 [INF] HTTP GET /api/users completed | Status: 200 | Duration: 11.8617ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:37.530 +03:00 [INF] HTTP GET /api/users started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:37.531 +03:00 [INF] GetAllUsersHandler started
+2026-05-06 21:03:37.536 +03:00 [INF] GetAllUsersHandler completed successfully
+2026-05-06 21:03:37.538 +03:00 [INF] HTTP GET /api/users completed | Status: 200 | Duration: 8.6077ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:37.905 +03:00 [INF] HTTP GET /api/users started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:37.907 +03:00 [INF] GetAllUsersHandler started
+2026-05-06 21:03:37.912 +03:00 [INF] GetAllUsersHandler completed successfully
+2026-05-06 21:03:37.913 +03:00 [INF] HTTP GET /api/users completed | Status: 200 | Duration: 8.7023ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-06 21:03:52.230 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:03:52.235 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.7027ms | User: Anonymous
+2026-05-06 21:04:52.225 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:04:52.230 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.2574ms | User: Anonymous
+2026-05-06 21:05:52.222 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:05:52.225 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.088ms | User: Anonymous
+2026-05-06 21:06:52.219 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:06:52.231 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 9.3214ms | User: Anonymous
+2026-05-06 21:07:52.219 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:07:52.224 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.2232ms | User: Anonymous
+2026-05-06 21:08:52.212 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:08:52.233 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 20.8601ms | User: Anonymous
+2026-05-06 21:09:52.208 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:09:52.218 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 9.6938ms | User: Anonymous
+2026-05-06 21:10:52.201 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:10:52.206 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.5707ms | User: Anonymous
+2026-05-06 21:11:52.198 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:11:52.202 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.6306ms | User: Anonymous
+2026-05-06 21:12:52.194 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:12:52.199 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.6884ms | User: Anonymous
+2026-05-06 21:13:52.190 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:13:52.195 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.3257ms | User: Anonymous
+2026-05-06 21:14:52.186 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:14:52.192 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.7445ms | User: Anonymous
+2026-05-06 21:15:52.179 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:15:52.183 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.0415ms | User: Anonymous
+2026-05-06 21:16:52.174 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:16:52.178 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.3477ms | User: Anonymous
+2026-05-06 21:17:52.167 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:17:52.173 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.5797ms | User: Anonymous
+2026-05-06 21:18:52.164 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:18:52.169 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.7922ms | User: Anonymous
+2026-05-06 21:19:52.156 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:19:52.162 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.3293ms | User: Anonymous
+2026-05-06 21:20:52.154 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:20:52.159 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.5586ms | User: Anonymous
+2026-05-06 21:21:52.150 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:21:52.157 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.8559ms | User: Anonymous
+2026-05-06 21:22:52.145 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:22:52.153 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.3019ms | User: Anonymous
+2026-05-06 21:23:52.140 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:23:52.149 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 9.3294ms | User: Anonymous
+2026-05-06 21:24:52.137 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:24:52.148 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 11.4701ms | User: Anonymous
+2026-05-06 21:25:52.131 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:25:52.134 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.3014ms | User: Anonymous
+2026-05-06 21:26:52.126 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:26:52.130 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.6695ms | User: Anonymous
+2026-05-06 21:27:52.121 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:27:52.125 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.9326ms | User: Anonymous
+2026-05-06 21:28:52.119 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:28:52.131 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 12.3676ms | User: Anonymous
+2026-05-06 21:29:52.113 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:29:52.119 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.0019ms | User: Anonymous
+2026-05-06 21:30:52.107 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:30:52.111 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.0287ms | User: Anonymous
+2026-05-06 21:31:52.103 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:31:52.106 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.4011ms | User: Anonymous
+2026-05-06 21:32:52.101 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:32:52.110 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 9.0588ms | User: Anonymous
+2026-05-06 21:33:52.094 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:33:52.097 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.4553ms | User: Anonymous
+2026-05-06 21:34:52.091 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:34:52.098 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.5817ms | User: Anonymous
+2026-05-06 21:35:52.086 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:35:52.098 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 10.8599ms | User: Anonymous
+2026-05-06 21:36:52.081 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:36:52.089 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.7723ms | User: Anonymous
+2026-05-06 21:37:52.075 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:37:52.091 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 16.0595ms | User: Anonymous
+2026-05-06 21:38:52.074 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:38:52.083 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.7476ms | User: Anonymous
+2026-05-06 21:39:52.067 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:39:52.074 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.0109ms | User: Anonymous
+2026-05-06 21:40:52.066 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:40:52.073 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.1238ms | User: Anonymous
+2026-05-06 21:41:52.062 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:41:52.069 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.4163ms | User: Anonymous
+2026-05-06 21:42:52.056 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:42:52.059 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.3353ms | User: Anonymous
+2026-05-06 21:43:52.050 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:43:52.053 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.7998ms | User: Anonymous
+2026-05-06 21:44:52.044 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:44:52.050 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.6327ms | User: Anonymous
+2026-05-06 21:45:52.045 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:45:52.051 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.9571ms | User: Anonymous
+2026-05-06 21:46:52.037 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:46:52.044 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.1571ms | User: Anonymous
+2026-05-06 21:47:52.033 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:47:52.039 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.6092ms | User: Anonymous
+2026-05-06 21:48:52.024 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:48:52.033 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 8.7203ms | User: Anonymous
+2026-05-06 21:49:52.016 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:49:52.021 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.8908ms | User: Anonymous
+2026-05-06 21:50:52.010 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:50:52.016 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.1794ms | User: Anonymous
+2026-05-06 21:51:52.004 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:51:52.011 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.512ms | User: Anonymous
+2026-05-06 21:52:51.999 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:52:52.005 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.9692ms | User: Anonymous
+2026-05-06 21:53:51.993 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:53:52.002 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.6445ms | User: Anonymous
+2026-05-06 21:54:51.983 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:54:51.986 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.5185ms | User: Anonymous
+2026-05-06 21:55:51.982 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:55:51.996 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 13.5694ms | User: Anonymous
+2026-05-06 21:56:51.976 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:56:51.980 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.5813ms | User: Anonymous
+2026-05-06 21:57:51.971 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:57:51.983 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 11.9586ms | User: Anonymous
+2026-05-06 21:58:51.965 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:58:51.970 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.3645ms | User: Anonymous
+2026-05-06 21:59:51.958 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 21:59:51.965 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.891ms | User: Anonymous
+2026-05-06 22:00:51.952 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:00:51.959 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.5166ms | User: Anonymous
+2026-05-06 22:01:51.949 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:01:51.955 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.5399ms | User: Anonymous
+2026-05-06 22:02:51.946 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:02:51.964 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 18.6309ms | User: Anonymous
+2026-05-06 22:03:51.941 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:03:51.948 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.3143ms | User: Anonymous
+2026-05-06 22:04:51.935 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:04:51.942 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.7268ms | User: Anonymous
+2026-05-06 22:05:51.930 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:05:51.939 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 9.4823ms | User: Anonymous
+2026-05-06 22:06:51.925 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:06:51.933 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 8.729ms | User: Anonymous
+2026-05-06 22:07:51.918 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:07:51.925 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.4789ms | User: Anonymous
+2026-05-06 22:08:51.915 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:08:51.919 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.1057ms | User: Anonymous
+2026-05-06 22:09:51.911 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:09:51.919 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.4732ms | User: Anonymous
+2026-05-06 22:10:51.908 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:10:51.914 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.9847ms | User: Anonymous
+2026-05-06 22:11:51.901 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:11:51.907 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.8695ms | User: Anonymous
+2026-05-06 22:12:51.897 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:12:51.902 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.6242ms | User: Anonymous
+2026-05-06 22:13:51.893 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:13:51.900 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.7468ms | User: Anonymous
+2026-05-06 22:14:51.890 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:14:51.895 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.5878ms | User: Anonymous
+2026-05-06 22:15:51.887 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:15:51.892 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.7183ms | User: Anonymous
+2026-05-06 22:16:51.882 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:16:51.889 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.5269ms | User: Anonymous
+2026-05-06 22:17:51.877 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:17:51.891 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 13.6598ms | User: Anonymous
+2026-05-06 22:18:51.871 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:18:51.874 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.5744ms | User: Anonymous
+2026-05-06 22:19:51.868 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:19:51.879 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 11.2524ms | User: Anonymous
+2026-05-06 22:20:51.863 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:20:51.869 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.5275ms | User: Anonymous
+2026-05-06 22:21:51.858 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:21:51.863 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.6427ms | User: Anonymous
+2026-05-06 22:22:51.851 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:22:51.855 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.3473ms | User: Anonymous
+2026-05-06 22:23:51.845 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:23:51.850 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.4423ms | User: Anonymous
+2026-05-06 22:24:51.845 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:24:51.858 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 13.7125ms | User: Anonymous
+2026-05-06 22:25:51.840 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:25:51.846 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.6686ms | User: Anonymous
+2026-05-06 22:26:51.836 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:26:51.842 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.9671ms | User: Anonymous
+2026-05-06 22:27:51.833 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:27:51.844 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 11.0282ms | User: Anonymous
+2026-05-06 22:28:51.829 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:28:51.835 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.9715ms | User: Anonymous
+2026-05-06 22:29:51.822 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:29:51.828 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.9459ms | User: Anonymous
+2026-05-06 22:30:51.821 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:30:51.827 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.0027ms | User: Anonymous
+2026-05-06 22:31:51.817 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:31:51.824 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.3706ms | User: Anonymous
+2026-05-06 22:32:51.812 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:32:51.818 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.3978ms | User: Anonymous
+2026-05-06 22:33:51.809 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:33:51.814 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.2361ms | User: Anonymous
+2026-05-06 22:34:51.806 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:34:51.812 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.1907ms | User: Anonymous
+2026-05-06 22:35:51.802 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:35:51.808 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.4202ms | User: Anonymous
+2026-05-06 22:36:51.798 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:36:51.805 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.5086ms | User: Anonymous
+2026-05-06 22:37:51.795 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:37:51.799 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.0641ms | User: Anonymous
+2026-05-06 22:38:51.786 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:38:51.792 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.581ms | User: Anonymous
+2026-05-06 22:39:51.785 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:39:51.795 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 10.0784ms | User: Anonymous
+2026-05-06 22:40:51.782 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:40:51.791 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 9.7807ms | User: Anonymous
+2026-05-06 22:41:51.778 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:41:51.782 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.4022ms | User: Anonymous
+2026-05-06 22:42:51.774 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:42:51.779 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.3435ms | User: Anonymous
+2026-05-06 22:43:51.766 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:43:51.774 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.356ms | User: Anonymous
+2026-05-06 22:44:51.767 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:44:51.773 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.5082ms | User: Anonymous
+2026-05-06 22:45:51.763 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:45:51.770 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.2888ms | User: Anonymous
+2026-05-06 22:46:51.760 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:46:51.766 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.7078ms | User: Anonymous
+2026-05-06 22:47:51.755 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:47:51.762 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.5037ms | User: Anonymous
+2026-05-06 22:48:51.751 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:48:51.764 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 13.3866ms | User: Anonymous
+2026-05-06 22:49:51.748 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:49:51.763 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 14.4123ms | User: Anonymous
+2026-05-06 22:50:51.740 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:50:51.746 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.204ms | User: Anonymous
+2026-05-06 22:51:51.741 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:51:51.748 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.0308ms | User: Anonymous
+2026-05-06 22:52:51.737 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:52:51.745 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.8563ms | User: Anonymous
+2026-05-06 22:53:51.733 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:53:51.739 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.7047ms | User: Anonymous
+2026-05-06 22:54:51.731 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:54:51.739 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 8.0317ms | User: Anonymous
+2026-05-06 22:55:51.725 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:55:51.729 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.0063ms | User: Anonymous
+2026-05-06 22:56:51.722 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:56:51.727 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.1594ms | User: Anonymous
+2026-05-06 22:57:51.717 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:57:51.723 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.5824ms | User: Anonymous
+2026-05-06 22:58:51.713 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:58:51.718 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.4485ms | User: Anonymous
+2026-05-06 22:59:51.708 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 22:59:51.714 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.0979ms | User: Anonymous
+2026-05-06 23:00:51.707 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:00:51.713 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.1048ms | User: Anonymous
+2026-05-06 23:01:51.704 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:01:51.710 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.5674ms | User: Anonymous
+2026-05-06 23:02:51.700 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:02:51.707 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.1812ms | User: Anonymous
+2026-05-06 23:03:51.696 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:03:51.704 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.7723ms | User: Anonymous
+2026-05-06 23:04:51.691 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:04:51.697 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.8676ms | User: Anonymous
+2026-05-06 23:05:51.688 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:05:51.695 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.7081ms | User: Anonymous
+2026-05-06 23:06:51.683 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:06:51.688 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.5171ms | User: Anonymous
+2026-05-06 23:07:51.677 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:07:51.683 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.3742ms | User: Anonymous
+2026-05-06 23:08:51.711 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:08:51.721 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 9.7786ms | User: Anonymous
+2026-05-06 23:09:51.673 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:09:51.680 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.8744ms | User: Anonymous
+2026-05-06 23:10:51.670 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:10:51.677 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.6282ms | User: Anonymous
+2026-05-06 23:11:51.667 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:11:51.672 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.9692ms | User: Anonymous
+2026-05-06 23:12:51.663 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:12:51.669 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.0754ms | User: Anonymous
+2026-05-06 23:13:51.659 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:13:51.666 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.2729ms | User: Anonymous
+2026-05-06 23:14:51.655 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:14:51.658 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.275ms | User: Anonymous
+2026-05-06 23:15:51.652 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:15:51.656 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.4647ms | User: Anonymous
+2026-05-06 23:16:51.648 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:16:51.658 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 10.4083ms | User: Anonymous
+2026-05-06 23:17:51.644 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:17:51.650 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.3682ms | User: Anonymous
+2026-05-06 23:18:51.640 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:18:51.648 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.4472ms | User: Anonymous
+2026-05-06 23:19:51.633 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:19:51.639 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.4635ms | User: Anonymous
+2026-05-06 23:20:51.633 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:20:51.639 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.2561ms | User: Anonymous
+2026-05-06 23:21:51.630 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:21:51.636 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.991ms | User: Anonymous
+2026-05-06 23:22:51.625 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:22:51.630 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.3955ms | User: Anonymous
+2026-05-06 23:23:51.623 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:23:51.629 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.3437ms | User: Anonymous
+2026-05-06 23:24:51.615 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:24:51.618 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.1193ms | User: Anonymous
+2026-05-06 23:25:51.608 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:25:51.613 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.1679ms | User: Anonymous
+2026-05-06 23:26:51.609 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:26:51.613 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.6212ms | User: Anonymous
+2026-05-06 23:27:51.606 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:27:51.611 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.6316ms | User: Anonymous
+2026-05-06 23:28:51.601 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:28:51.604 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.3194ms | User: Anonymous
+2026-05-06 23:29:51.598 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:29:51.610 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 11.6508ms | User: Anonymous
+2026-05-06 23:30:51.594 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:30:51.599 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.1647ms | User: Anonymous
+2026-05-06 23:31:51.591 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:31:51.594 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.7821ms | User: Anonymous
+2026-05-06 23:32:51.587 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:32:51.593 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.9096ms | User: Anonymous
+2026-05-06 23:33:51.583 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:33:51.588 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.0063ms | User: Anonymous
+2026-05-06 23:34:51.578 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:34:51.581 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.7852ms | User: Anonymous
+2026-05-06 23:35:51.576 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:35:51.583 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.8569ms | User: Anonymous
+2026-05-06 23:36:51.572 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:36:51.578 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.4977ms | User: Anonymous
+2026-05-06 23:37:51.569 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:37:51.575 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.7208ms | User: Anonymous
+2026-05-06 23:38:51.563 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:38:51.568 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.1445ms | User: Anonymous
+2026-05-06 23:39:51.559 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:39:51.562 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.4562ms | User: Anonymous
+2026-05-06 23:40:51.556 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:40:51.562 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.7558ms | User: Anonymous
+2026-05-06 23:41:51.552 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:41:51.557 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.7648ms | User: Anonymous
+2026-05-06 23:42:51.548 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:42:51.556 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.7169ms | User: Anonymous
+2026-05-06 23:43:51.544 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-06 23:43:51.549 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.7008ms | User: Anonymous
