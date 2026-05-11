@@ -6,6 +6,7 @@ using Application.Authorization;
 using BuildingBlocks.Shared.Core;
 using Application.Common.Interfaces;
 using Microsoft.Extensions.Logging;
+using Application.Common.ErrorsAndExceptionsHandler;
 
 namespace Application.UseCases.Users
 {

@@ -1,25 +1,15 @@
-services:
-  prometheus:
-    image: prom/prometheus
-    container_name: prometheus
-    ports:
-      - "9090:9090"
-    volumes:
-      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
-      - prometheus-data:/prometheus
-    command:
-      - "--config.file=/etc/prometheus/prometheus.yml"
-    restart: always
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 
-  grafana:
-    image: grafana/grafana
-    container_name: grafana
-    ports:
-      - "3000:3000"
-    volumes:
-      - grafana-data:/var/lib/grafana
-    restart: always
+<div id="g_id_onload"
+     data-client_id="1053746652040-oksnmakkhe6pk44oh9ndvktbu87rqtgh.apps.googleusercontent.com"
+     data-callback="handleCredentialResponse">
+</div>
 
-volumes:
-  prometheus-data:
-  grafana-data:
+<div class="g_id_signin"></div>
+
+<script>
+  function handleCredentialResponse(response) {
+    alert(response.credential);
+    console.log(response.credential);
+  }
+</script>

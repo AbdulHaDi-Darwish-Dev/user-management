@@ -9,11 +9,14 @@ namespace Application.UseCases.Users
         public string Password { get; set; }
         public string Email { get; set; }
 
-        public RegisterUserCommand(string username, string password, string email)
+        public bool IsExternalUser { get; set; } = false;
+
+        public RegisterUserCommand(string username, string password, string email, bool isExternalUser = false)
         {
+            Email = email;
             Username = username;
             Password = password;
-            Email = email;
+            IsExternalUser = isExternalUser;
         }
     }
 }

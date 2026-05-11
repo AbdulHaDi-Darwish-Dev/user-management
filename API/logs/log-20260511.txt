@@ -1,0 +1,524 @@
+2026-05-11 15:20:53.658 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:20:53.995 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 339.2305ms | User: Anonymous
+2026-05-11 15:21:52.283 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:21:52.296 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 12.4032ms | User: Anonymous
+2026-05-11 15:22:52.282 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:22:52.287 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.8294ms | User: Anonymous
+2026-05-11 15:23:52.274 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:23:52.277 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.8302ms | User: Anonymous
+2026-05-11 15:24:52.268 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:24:52.273 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.9143ms | User: Anonymous
+2026-05-11 15:25:52.271 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:25:52.277 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.4055ms | User: Anonymous
+2026-05-11 15:26:52.263 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:26:52.266 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.9903ms | User: Anonymous
+2026-05-11 15:27:52.260 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:27:52.263 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.8874ms | User: Anonymous
+2026-05-11 15:28:52.260 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:28:52.274 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 13.5614ms | User: Anonymous
+2026-05-11 15:29:52.252 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:29:52.257 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.4638ms | User: Anonymous
+2026-05-11 15:30:52.246 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:30:52.252 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.7643ms | User: Anonymous
+2026-05-11 15:31:52.243 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:31:52.246 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.9763ms | User: Anonymous
+2026-05-11 15:32:52.241 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:32:52.245 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.3153ms | User: Anonymous
+2026-05-11 15:33:52.235 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:33:52.239 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.4514ms | User: Anonymous
+2026-05-11 15:34:52.232 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:34:52.237 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.0746ms | User: Anonymous
+2026-05-11 15:35:52.228 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:35:52.231 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.6624ms | User: Anonymous
+2026-05-11 15:36:52.224 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:36:52.227 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.1173ms | User: Anonymous
+2026-05-11 15:37:52.219 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:37:52.226 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.1138ms | User: Anonymous
+2026-05-11 15:38:52.216 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:38:52.219 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.6794ms | User: Anonymous
+2026-05-11 15:39:52.213 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:39:52.216 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.9812ms | User: Anonymous
+2026-05-11 15:40:52.209 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:40:52.212 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.1028ms | User: Anonymous
+2026-05-11 15:41:52.204 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:41:52.208 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.8177ms | User: Anonymous
+2026-05-11 15:42:52.203 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:42:52.206 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.5883ms | User: Anonymous
+2026-05-11 15:43:52.199 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:43:52.203 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.1998ms | User: Anonymous
+2026-05-11 15:44:52.197 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:44:52.201 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.1773ms | User: Anonymous
+2026-05-11 15:45:52.194 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:45:52.201 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.1528ms | User: Anonymous
+2026-05-11 15:46:52.188 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:46:52.193 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.1683ms | User: Anonymous
+2026-05-11 15:47:52.185 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:47:52.188 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.161ms | User: Anonymous
+2026-05-11 15:48:52.181 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:48:52.184 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.727ms | User: Anonymous
+2026-05-11 15:49:52.179 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:49:52.183 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.1163ms | User: Anonymous
+2026-05-11 15:50:52.175 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:50:52.179 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.0934ms | User: Anonymous
+2026-05-11 15:51:52.172 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:51:52.175 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.3039ms | User: Anonymous
+2026-05-11 15:52:52.166 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:52:52.170 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.0727ms | User: Anonymous
+2026-05-11 15:53:52.166 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:53:52.169 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.9063ms | User: Anonymous
+2026-05-11 15:54:52.163 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:54:52.166 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.6889ms | User: Anonymous
+2026-05-11 15:55:52.161 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:55:52.163 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.6999ms | User: Anonymous
+2026-05-11 15:56:52.157 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:56:52.160 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.1877ms | User: Anonymous
+2026-05-11 15:57:52.154 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:57:52.158 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.0527ms | User: Anonymous
+2026-05-11 15:58:52.147 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:58:52.150 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.1596ms | User: Anonymous
+2026-05-11 15:59:52.148 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 15:59:52.152 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.5082ms | User: Anonymous
+2026-05-11 16:00:52.144 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:00:52.148 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.797ms | User: Anonymous
+2026-05-11 16:01:52.141 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:01:52.144 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.4148ms | User: Anonymous
+2026-05-11 16:02:52.138 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:02:52.141 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.1462ms | User: Anonymous
+2026-05-11 16:03:52.134 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:03:52.138 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.5302ms | User: Anonymous
+2026-05-11 16:04:52.131 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:04:52.135 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.2697ms | User: Anonymous
+2026-05-11 16:05:52.130 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:05:52.133 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.6864ms | User: Anonymous
+2026-05-11 16:06:52.127 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:06:52.131 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.5808ms | User: Anonymous
+2026-05-11 16:07:52.123 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:07:52.126 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.1923ms | User: Anonymous
+2026-05-11 16:08:52.117 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:08:52.121 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.4769ms | User: Anonymous
+2026-05-11 16:09:52.119 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:09:52.123 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.4116ms | User: Anonymous
+2026-05-11 16:10:52.112 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:10:52.115 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.9401ms | User: Anonymous
+2026-05-11 16:11:52.109 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:11:52.113 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.6097ms | User: Anonymous
+2026-05-11 16:12:52.107 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:12:52.113 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.2784ms | User: Anonymous
+2026-05-11 16:13:52.104 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:13:52.108 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.0127ms | User: Anonymous
+2026-05-11 16:14:52.097 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:14:52.103 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.6866ms | User: Anonymous
+2026-05-11 16:15:52.096 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:15:52.100 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.0567ms | User: Anonymous
+2026-05-11 16:16:16.538 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 16:16:17.396 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 16:16:17.400 +03:00 [INF] Initiating Google login process
+2026-05-11 16:16:17.402 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 16:16:17.719 +03:00 [ERR] ExternalAuthHandler failed unexpectedly
+System.InvalidOperationException: Google ClientId is not configured.
+   at BuildingBlocks.Identity.Providers.GoogleAuthProvider.VerifyTokenAsync(String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Providers\GoogleAuthProvider.cs:line 23
+   at BuildingBlocks.Identity.Services.ExternalAuthManager.GetExternalUserInfoAsync(String providerName, String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Services\ExternalAuthManager.cs:line 23
+   at Application.UseCases.Services.ExternalAuthHandler.<>c__DisplayClass5_0.<<Handle>b__0>d.MoveNext() in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\UseCases\Services\ExternalAuthHandler.cs:line 41
+--- End of stack trace from previous location ---
+   at Application.Common.ErrorsAndExceptionsHandler.BaseHandler`2.HandleWithErrorHandlingAsync(TRequest request, String operationName, Func`2 action) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\Common\ErrorsAndExceptionsHandler\BaseHandler.cs:line 26
+2026-05-11 16:16:17.770 +03:00 [WRN] Google external authentication failed. Success: false, Result is null: true
+2026-05-11 16:16:17.771 +03:00 [INF] LoginWithGoogleHandler completed successfully
+2026-05-11 16:16:17.781 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 500 | Duration: 1242.2035ms | User: Anonymous
+2026-05-11 16:16:47.341 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 16:16:47.357 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 16:16:47.358 +03:00 [INF] Initiating Google login process
+2026-05-11 16:16:52.649 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:16:53.325 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 675.2225ms | User: Anonymous
+2026-05-11 16:17:03.880 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 16:17:54.001 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:17:56.781 +03:00 [ERR] ExternalAuthHandler failed unexpectedly
+System.InvalidOperationException: Google ClientId is not configured.
+   at BuildingBlocks.Identity.Providers.GoogleAuthProvider.VerifyTokenAsync(String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Providers\GoogleAuthProvider.cs:line 23
+   at BuildingBlocks.Identity.Services.ExternalAuthManager.GetExternalUserInfoAsync(String providerName, String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Services\ExternalAuthManager.cs:line 23
+   at Application.UseCases.Services.ExternalAuthHandler.<>c__DisplayClass5_0.<<Handle>b__0>d.MoveNext() in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\UseCases\Services\ExternalAuthHandler.cs:line 41
+--- End of stack trace from previous location ---
+   at Application.Common.ErrorsAndExceptionsHandler.BaseHandler`2.HandleWithErrorHandlingAsync(TRequest request, String operationName, Func`2 action) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\Common\ErrorsAndExceptionsHandler\BaseHandler.cs:line 26
+2026-05-11 16:17:56.782 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2781.3335ms | User: Anonymous
+2026-05-11 16:18:03.996 +03:00 [WRN] Google external authentication failed. Success: false, Result is null: true
+2026-05-11 16:18:04.966 +03:00 [INF] LoginWithGoogleHandler completed successfully
+2026-05-11 16:18:09.032 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 500 | Duration: 81690.4789ms | User: Anonymous
+2026-05-11 16:20:05.948 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 16:20:06.510 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 16:20:06.515 +03:00 [INF] Initiating Google login process
+2026-05-11 16:20:06.519 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 16:20:07.189 +03:00 [ERR] ExternalAuthHandler failed unexpectedly
+Google.Apis.Auth.InvalidJwtException: JWT contains untrusted 'aud' claim.
+   at Google.Apis.Auth.SignedTokenVerification.VerifySignedTokenAsync[TJswHeader,TJswPayload](SignedToken`2 signedToken, SignedTokenVerificationOptions options, CancellationToken cancellationToken)
+   at Google.Apis.Auth.GoogleJsonWebSignature.ValidateInternalAsync(String jwt, ValidationSettings validationSettings)
+   at BuildingBlocks.Identity.Providers.GoogleAuthProvider.VerifyTokenAsync(String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Providers\GoogleAuthProvider.cs:line 30
+   at BuildingBlocks.Identity.Services.ExternalAuthManager.GetExternalUserInfoAsync(String providerName, String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Services\ExternalAuthManager.cs:line 23
+   at Application.UseCases.Services.ExternalAuthHandler.<>c__DisplayClass5_0.<<Handle>b__0>d.MoveNext() in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\UseCases\Services\ExternalAuthHandler.cs:line 41
+--- End of stack trace from previous location ---
+   at Application.Common.ErrorsAndExceptionsHandler.BaseHandler`2.HandleWithErrorHandlingAsync(TRequest request, String operationName, Func`2 action) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\Common\ErrorsAndExceptionsHandler\BaseHandler.cs:line 26
+2026-05-11 16:20:07.222 +03:00 [WRN] Google external authentication failed. Success: false, Result is null: true
+2026-05-11 16:20:07.224 +03:00 [INF] LoginWithGoogleHandler completed successfully
+2026-05-11 16:20:07.235 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 500 | Duration: 1291.4009ms | User: Anonymous
+2026-05-11 16:20:19.225 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 16:20:44.800 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 16:20:47.027 +03:00 [INF] Initiating Google login process
+2026-05-11 16:20:57.076 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:21:03.473 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 16:23:40.971 +03:00 [ERR] ExternalAuthHandler failed unexpectedly
+Google.Apis.Auth.InvalidJwtException: JWT contains untrusted 'aud' claim.
+   at Google.Apis.Auth.SignedTokenVerification.VerifySignedTokenAsync[TJswHeader,TJswPayload](SignedToken`2 signedToken, SignedTokenVerificationOptions options, CancellationToken cancellationToken)
+   at Google.Apis.Auth.GoogleJsonWebSignature.ValidateInternalAsync(String jwt, ValidationSettings validationSettings)
+   at BuildingBlocks.Identity.Providers.GoogleAuthProvider.VerifyTokenAsync(String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Providers\GoogleAuthProvider.cs:line 30
+   at BuildingBlocks.Identity.Services.ExternalAuthManager.GetExternalUserInfoAsync(String providerName, String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Services\ExternalAuthManager.cs:line 23
+   at Application.UseCases.Services.ExternalAuthHandler.<>c__DisplayClass5_0.<<Handle>b__0>d.MoveNext() in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\UseCases\Services\ExternalAuthHandler.cs:line 41
+--- End of stack trace from previous location ---
+   at Application.Common.ErrorsAndExceptionsHandler.BaseHandler`2.HandleWithErrorHandlingAsync(TRequest request, String operationName, Func`2 action) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\Common\ErrorsAndExceptionsHandler\BaseHandler.cs:line 26
+2026-05-11 16:23:41.028 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:23:43.595 +03:00 [WRN] Google external authentication failed. Success: false, Result is null: true
+2026-05-11 16:23:43.597 +03:00 [INF] LoginWithGoogleHandler completed successfully
+2026-05-11 16:23:43.601 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 500 | Duration: 204375.426ms | User: Anonymous
+2026-05-11 16:23:43.611 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2583.5224ms | User: Anonymous
+2026-05-11 16:23:43.611 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 166534.9223ms | User: Anonymous
+2026-05-11 16:23:51.424 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 16:23:51.451 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 16:23:51.464 +03:00 [INF] Initiating Google login process
+2026-05-11 16:23:51.467 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 16:23:51.610 +03:00 [ERR] ExternalAuthHandler failed unexpectedly
+Google.Apis.Auth.InvalidJwtException: JWT contains untrusted 'aud' claim.
+   at Google.Apis.Auth.SignedTokenVerification.VerifySignedTokenAsync[TJswHeader,TJswPayload](SignedToken`2 signedToken, SignedTokenVerificationOptions options, CancellationToken cancellationToken)
+   at Google.Apis.Auth.GoogleJsonWebSignature.ValidateInternalAsync(String jwt, ValidationSettings validationSettings)
+   at BuildingBlocks.Identity.Providers.GoogleAuthProvider.VerifyTokenAsync(String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Providers\GoogleAuthProvider.cs:line 30
+   at BuildingBlocks.Identity.Services.ExternalAuthManager.GetExternalUserInfoAsync(String providerName, String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Services\ExternalAuthManager.cs:line 23
+   at Application.UseCases.Services.ExternalAuthHandler.<>c__DisplayClass5_0.<<Handle>b__0>d.MoveNext() in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\UseCases\Services\ExternalAuthHandler.cs:line 41
+--- End of stack trace from previous location ---
+   at Application.Common.ErrorsAndExceptionsHandler.BaseHandler`2.HandleWithErrorHandlingAsync(TRequest request, String operationName, Func`2 action) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\Common\ErrorsAndExceptionsHandler\BaseHandler.cs:line 26
+2026-05-11 16:23:51.616 +03:00 [WRN] Google external authentication failed. Success: false, Result is null: true
+2026-05-11 16:23:51.617 +03:00 [INF] LoginWithGoogleHandler completed successfully
+2026-05-11 16:23:51.619 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 500 | Duration: 195.1676ms | User: Anonymous
+2026-05-11 16:23:52.077 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:23:52.086 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 8.7695ms | User: Anonymous
+2026-05-11 16:24:52.405 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:24:52.751 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 352.0158ms | User: Anonymous
+2026-05-11 16:25:46.331 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 16:25:46.736 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 16:25:46.741 +03:00 [INF] Initiating Google login process
+2026-05-11 16:25:46.745 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 16:25:47.045 +03:00 [ERR] ExternalAuthHandler failed unexpectedly
+Google.Apis.Auth.InvalidJwtException: JWT contains untrusted 'aud' claim.
+   at Google.Apis.Auth.SignedTokenVerification.VerifySignedTokenAsync[TJswHeader,TJswPayload](SignedToken`2 signedToken, SignedTokenVerificationOptions options, CancellationToken cancellationToken)
+   at Google.Apis.Auth.GoogleJsonWebSignature.ValidateInternalAsync(String jwt, ValidationSettings validationSettings)
+   at BuildingBlocks.Identity.Providers.GoogleAuthProvider.VerifyTokenAsync(String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Providers\GoogleAuthProvider.cs:line 30
+   at BuildingBlocks.Identity.Services.ExternalAuthManager.GetExternalUserInfoAsync(String providerName, String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Services\ExternalAuthManager.cs:line 23
+   at Application.UseCases.Services.ExternalAuthHandler.<>c__DisplayClass5_0.<<Handle>b__0>d.MoveNext() in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\UseCases\Services\ExternalAuthHandler.cs:line 41
+--- End of stack trace from previous location ---
+   at Application.Common.ErrorsAndExceptionsHandler.BaseHandler`2.HandleWithErrorHandlingAsync(TRequest request, String operationName, Func`2 action) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\Common\ErrorsAndExceptionsHandler\BaseHandler.cs:line 26
+2026-05-11 16:25:47.085 +03:00 [WRN] Google external authentication failed. Success: false, Result is null: true
+2026-05-11 16:25:47.087 +03:00 [INF] LoginWithGoogleHandler completed successfully
+2026-05-11 16:25:47.095 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 500 | Duration: 763.8478ms | User: Anonymous
+2026-05-11 16:25:52.064 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:25:52.070 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.6356ms | User: Anonymous
+2026-05-11 16:26:52.062 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:26:52.146 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 83.7212ms | User: Anonymous
+2026-05-11 16:27:52.139 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:27:52.346 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 210.7885ms | User: Anonymous
+2026-05-11 16:28:23.761 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 16:28:23.989 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 16:28:23.992 +03:00 [INF] Initiating Google login process
+2026-05-11 16:28:23.994 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 16:28:24.249 +03:00 [ERR] ExternalAuthHandler failed unexpectedly
+Google.Apis.Auth.InvalidJwtException: JWT contains untrusted 'aud' claim.
+   at Google.Apis.Auth.SignedTokenVerification.VerifySignedTokenAsync[TJswHeader,TJswPayload](SignedToken`2 signedToken, SignedTokenVerificationOptions options, CancellationToken cancellationToken)
+   at Google.Apis.Auth.GoogleJsonWebSignature.ValidateInternalAsync(String jwt, ValidationSettings validationSettings)
+   at BuildingBlocks.Identity.Providers.GoogleAuthProvider.VerifyTokenAsync(String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Providers\GoogleAuthProvider.cs:line 30
+   at BuildingBlocks.Identity.Services.ExternalAuthManager.GetExternalUserInfoAsync(String providerName, String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Services\ExternalAuthManager.cs:line 23
+   at Application.UseCases.Services.ExternalAuthHandler.<>c__DisplayClass5_0.<<Handle>b__0>d.MoveNext() in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\UseCases\Services\ExternalAuthHandler.cs:line 41
+--- End of stack trace from previous location ---
+   at Application.Common.ErrorsAndExceptionsHandler.BaseHandler`2.HandleWithErrorHandlingAsync(TRequest request, String operationName, Func`2 action) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\Common\ErrorsAndExceptionsHandler\BaseHandler.cs:line 26
+2026-05-11 16:28:24.274 +03:00 [WRN] Google external authentication failed. Success: false, Result is null: true
+2026-05-11 16:28:24.275 +03:00 [INF] LoginWithGoogleHandler completed successfully
+2026-05-11 16:28:24.282 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 500 | Duration: 520.9279ms | User: Anonymous
+2026-05-11 16:28:52.052 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:28:52.057 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.8993ms | User: Anonymous
+2026-05-11 16:29:52.048 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:29:52.058 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 9.6198ms | User: Anonymous
+2026-05-11 16:30:22.843 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 16:30:22.859 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 16:30:22.861 +03:00 [INF] Initiating Google login process
+2026-05-11 16:30:22.865 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 16:49:52.233 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:49:52.502 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 273.3307ms | User: Anonymous
+2026-05-11 16:50:51.957 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:50:51.964 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.752ms | User: Anonymous
+2026-05-11 16:51:51.951 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:51:51.955 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.8435ms | User: Anonymous
+2026-05-11 16:52:51.954 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:52:51.960 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.3419ms | User: Anonymous
+2026-05-11 16:53:22.989 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 16:53:23.385 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 16:53:23.388 +03:00 [INF] Initiating Google login process
+2026-05-11 16:53:23.393 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 16:53:23.531 +03:00 [ERR] ExternalAuthHandler failed unexpectedly
+Google.Apis.Auth.InvalidJwtException: JWT must consist of Header, Payload, and Signature
+   at Google.Apis.Auth.SignedToken`2.FromSignedToken(String signedToken)
+   at Google.Apis.Auth.GoogleJsonWebSignature.ValidateInternalAsync(String jwt, ValidationSettings validationSettings)
+   at BuildingBlocks.Identity.Providers.GoogleAuthProvider.VerifyTokenAsync(String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Providers\GoogleAuthProvider.cs:line 30
+   at BuildingBlocks.Identity.Services.ExternalAuthManager.GetExternalUserInfoAsync(String providerName, String token, CancellationToken cancellationToken) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\BuildingBlocks.Identity\Services\ExternalAuthManager.cs:line 23
+   at Application.UseCases.Services.ExternalAuthHandler.<>c__DisplayClass5_0.<<Handle>b__0>d.MoveNext() in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\UseCases\Services\ExternalAuthHandler.cs:line 41
+--- End of stack trace from previous location ---
+   at Application.Common.ErrorsAndExceptionsHandler.BaseHandler`2.HandleWithErrorHandlingAsync(TRequest request, String operationName, Func`2 action) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\Common\ErrorsAndExceptionsHandler\BaseHandler.cs:line 26
+2026-05-11 16:53:23.635 +03:00 [WRN] Google external authentication failed. Success: false, Result is null: true
+2026-05-11 16:53:23.637 +03:00 [INF] LoginWithGoogleHandler completed successfully
+2026-05-11 16:53:23.647 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 500 | Duration: 658.0579ms | User: Anonymous
+2026-05-11 16:53:51.942 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:53:51.948 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.6591ms | User: Anonymous
+2026-05-11 16:54:51.942 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:54:51.948 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.4482ms | User: Anonymous
+2026-05-11 16:55:51.933 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:55:51.949 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 16.0421ms | User: Anonymous
+2026-05-11 16:56:51.933 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:56:51.938 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.4181ms | User: Anonymous
+2026-05-11 16:57:51.931 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:57:51.941 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 10.7235ms | User: Anonymous
+2026-05-11 16:58:51.926 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:58:51.931 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.3656ms | User: Anonymous
+2026-05-11 16:59:51.919 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 16:59:51.923 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.7153ms | User: Anonymous
+2026-05-11 17:00:51.920 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:00:51.923 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.3802ms | User: Anonymous
+2026-05-11 17:01:51.913 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:01:51.917 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.9858ms | User: Anonymous
+2026-05-11 17:02:51.914 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:02:51.919 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.503ms | User: Anonymous
+2026-05-11 17:03:51.911 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:03:51.917 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.7632ms | User: Anonymous
+2026-05-11 17:04:51.908 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:04:51.914 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.6566ms | User: Anonymous
+2026-05-11 17:05:51.904 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:05:51.909 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.8362ms | User: Anonymous
+2026-05-11 17:06:51.900 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:06:51.905 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.0079ms | User: Anonymous
+2026-05-11 17:07:51.897 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:07:51.902 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.915ms | User: Anonymous
+2026-05-11 17:08:51.896 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:08:51.919 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 23.2218ms | User: Anonymous
+2026-05-11 17:09:51.892 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:09:51.922 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 29.4548ms | User: Anonymous
+2026-05-11 17:10:51.905 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:10:51.911 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.9515ms | User: Anonymous
+2026-05-11 17:11:51.883 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:11:51.888 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.2884ms | User: Anonymous
+2026-05-11 17:12:51.881 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:12:51.886 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.6815ms | User: Anonymous
+2026-05-11 17:13:51.877 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:13:51.881 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.7112ms | User: Anonymous
+2026-05-11 17:14:08.607 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:14:08.633 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 17:14:08.634 +03:00 [INF] Initiating Google login process
+2026-05-11 17:14:08.636 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 17:14:12.047 +03:00 [INF] RegisterUserHandler started
+2026-05-11 17:14:12.053 +03:00 [INF] Registration attempt started for username: bdalhadyd43 and email: bdalhadyd43@gmail.com
+2026-05-11 17:14:13.625 +03:00 [INF] User successfully registered: 01KRBP6VW9F0TAN5F1M7310PZY with username: bdalhadyd43
+2026-05-11 17:14:13.628 +03:00 [INF] RegisterUserHandler completed successfully
+2026-05-11 17:14:13.672 +03:00 [INF] ExternalAuthHandler completed successfully
+2026-05-11 17:14:13.675 +03:00 [INF] Google authentication succeeded for user ID: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:14:13.676 +03:00 [INF] Generating login response for user: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:14:13.682 +03:00 [INF] GenerateLoginResponseHandler started
+2026-05-11 17:14:13.797 +03:00 [ERR] GenerateLoginResponseHandler failed unexpectedly
+System.ArgumentNullException: Value cannot be null. (Parameter 'logger')
+   at System.ArgumentNullException.Throw(String paramName)
+   at Microsoft.Extensions.Logging.LoggerExtensions.Log(ILogger logger, LogLevel logLevel, EventId eventId, Exception exception, String message, Object[] args)
+   at Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(ILogger logger, String message, Object[] args)
+   at Application.Common.Authentication.Services.GenerateLoginResponseHandler.<>c__DisplayClass6_0.<<Handle>b__0>d.MoveNext() in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\Common\Authentication\Services\GenerateLoginResponseHandler.cs:line 43
+--- End of stack trace from previous location ---
+   at Application.Common.ErrorsAndExceptionsHandler.BaseHandler`2.HandleWithErrorHandlingAsync(TRequest request, String operationName, Func`2 action) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\Common\ErrorsAndExceptionsHandler\BaseHandler.cs:line 26
+2026-05-11 17:14:13.804 +03:00 [ERR] Failed to generate login response for user ID: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:14:13.805 +03:00 [INF] LoginWithGoogleHandler completed successfully
+2026-05-11 17:14:13.808 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 500 | Duration: 5200.3948ms | User: Anonymous
+2026-05-11 17:14:51.876 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:14:51.887 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 11.4505ms | User: Anonymous
+2026-05-11 17:15:51.873 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:15:51.877 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 3.462ms | User: Anonymous
+2026-05-11 17:16:51.869 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:16:51.874 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.2736ms | User: Anonymous
+2026-05-11 17:17:51.867 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:17:51.873 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 5.8118ms | User: Anonymous
+2026-05-11 17:18:51.861 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:18:51.864 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2.9017ms | User: Anonymous
+2026-05-11 17:19:51.860 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:19:51.866 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.19ms | User: Anonymous
+2026-05-11 17:20:51.855 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:20:51.866 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 11.1153ms | User: Anonymous
+2026-05-11 17:21:51.854 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:21:51.858 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 4.3391ms | User: Anonymous
+2026-05-11 17:22:19.433 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:22:22.902 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 17:22:22.904 +03:00 [INF] Initiating Google login process
+2026-05-11 17:22:22.908 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 17:22:22.949 +03:00 [INF] ExternalAuthHandler completed successfully
+2026-05-11 17:22:22.951 +03:00 [INF] Google authentication succeeded for user ID: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:22:22.952 +03:00 [INF] Generating login response for user: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:22:22.954 +03:00 [INF] GenerateLoginResponseHandler started
+2026-05-11 17:22:23.018 +03:00 [ERR] GenerateLoginResponseHandler failed unexpectedly
+System.ArgumentNullException: Value cannot be null. (Parameter 'logger')
+   at System.ArgumentNullException.Throw(String paramName)
+   at Microsoft.Extensions.Logging.LoggerExtensions.Log(ILogger logger, LogLevel logLevel, EventId eventId, Exception exception, String message, Object[] args)
+   at Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(ILogger logger, String message, Object[] args)
+   at Application.Common.Authentication.Services.GenerateLoginResponseHandler.<>c__DisplayClass6_0.<<Handle>b__0>d.MoveNext() in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\Common\Authentication\Services\GenerateLoginResponseHandler.cs:line 43
+--- End of stack trace from previous location ---
+   at Application.Common.ErrorsAndExceptionsHandler.BaseHandler`2.HandleWithErrorHandlingAsync(TRequest request, String operationName, Func`2 action) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\Common\ErrorsAndExceptionsHandler\BaseHandler.cs:line 26
+2026-05-11 17:22:23.022 +03:00 [ERR] Failed to generate login response for user ID: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:22:23.023 +03:00 [INF] LoginWithGoogleHandler completed successfully
+2026-05-11 17:22:23.023 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 500 | Duration: 3590.7321ms | User: Anonymous
+2026-05-11 17:22:43.827 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:22:43.834 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 17:22:43.834 +03:00 [INF] Initiating Google login process
+2026-05-11 17:22:52.334 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:22:55.187 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2853.9052ms | User: Anonymous
+2026-05-11 17:22:57.731 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 17:24:06.568 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:24:07.056 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 487.4199ms | User: Anonymous
+2026-05-11 17:24:19.061 +03:00 [INF] ExternalAuthHandler completed successfully
+2026-05-11 17:24:26.432 +03:00 [INF] Google authentication succeeded for user ID: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:24:30.675 +03:00 [INF] Generating login response for user: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:24:44.151 +03:00 [INF] GenerateLoginResponseHandler started
+2026-05-11 17:25:05.770 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:25:08.760 +03:00 [ERR] GenerateLoginResponseHandler failed unexpectedly
+System.ArgumentNullException: Value cannot be null. (Parameter 'logger')
+   at System.ArgumentNullException.Throw(String paramName)
+   at Microsoft.Extensions.Logging.LoggerExtensions.Log(ILogger logger, LogLevel logLevel, EventId eventId, Exception exception, String message, Object[] args)
+   at Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(ILogger logger, String message, Object[] args)
+   at Application.Common.Authentication.Services.GenerateLoginResponseHandler.<>c__DisplayClass6_0.<<Handle>b__0>d.MoveNext() in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\Common\Authentication\Services\GenerateLoginResponseHandler.cs:line 43
+--- End of stack trace from previous location ---
+   at Application.Common.ErrorsAndExceptionsHandler.BaseHandler`2.HandleWithErrorHandlingAsync(TRequest request, String operationName, Func`2 action) in E:\Hard Disk E\خارطة التأسيس البرمجي\RESTful APIs\User Management\Application\Common\ErrorsAndExceptionsHandler\BaseHandler.cs:line 26
+2026-05-11 17:25:08.762 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 2991.7388ms | User: Anonymous
+2026-05-11 17:28:17.948 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:28:18.465 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 400 | Duration: 520.6551ms | User: Anonymous
+2026-05-11 17:28:44.895 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:28:44.906 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 400 | Duration: 11.7811ms | User: Anonymous
+2026-05-11 17:28:50.755 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:28:50.794 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 400 | Duration: 38.7763ms | User: Anonymous
+2026-05-11 17:28:51.843 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:28:51.868 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 25.7494ms | User: Anonymous
+2026-05-11 17:29:51.831 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:29:51.838 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 7.498ms | User: Anonymous
+2026-05-11 17:29:54.687 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:30:51.898 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:30:52.156 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 260.9572ms | User: Anonymous
+2026-05-11 17:30:52.461 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:30:52.586 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 400 | Duration: 125.6098ms | User: Anonymous
+2026-05-11 17:30:59.098 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:30:59.749 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 17:30:59.751 +03:00 [INF] Initiating Google login process
+2026-05-11 17:30:59.755 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 17:31:49.572 +03:00 [INF] ExternalAuthHandler completed successfully
+2026-05-11 17:31:51.892 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:31:52.878 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 985.7123ms | User: Anonymous
+2026-05-11 17:31:56.072 +03:00 [INF] Google authentication succeeded for user ID: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:31:57.518 +03:00 [INF] Generating login response for user: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:32:04.406 +03:00 [INF] GenerateLoginResponseHandler started
+2026-05-11 17:32:51.897 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:32:52.166 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 272.8686ms | User: Anonymous
+2026-05-11 17:32:55.669 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:32:56.022 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 17:32:56.026 +03:00 [INF] Initiating Google login process
+2026-05-11 17:32:56.032 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 17:32:58.477 +03:00 [INF] ExternalAuthHandler completed successfully
+2026-05-11 17:32:58.480 +03:00 [INF] Google authentication succeeded for user ID: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:32:58.481 +03:00 [INF] Generating login response for user: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:33:46.478 +03:00 [INF] GenerateLoginResponseHandler started
+2026-05-11 17:39:52.074 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:39:52.431 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 362.1051ms | User: Anonymous
+2026-05-11 17:40:18.077 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:40:18.207 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 400 | Duration: 129.8034ms | User: Anonymous
+2026-05-11 17:40:23.953 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:40:24.194 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 17:40:24.198 +03:00 [INF] Initiating Google login process
+2026-05-11 17:40:24.204 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 17:40:24.208 +03:00 [INF] Processing external authentication via provider: Google
+2026-05-11 17:40:27.059 +03:00 [INF] Existing user found for external provider: 01KRBP6VW9F0TAN5F1M7310PZY, Provider: Google
+2026-05-11 17:40:27.063 +03:00 [INF] External authentication completed successfully for provider: Google
+2026-05-11 17:40:27.065 +03:00 [INF] ExternalAuthHandler completed successfully
+2026-05-11 17:40:27.066 +03:00 [INF] Google authentication succeeded for user ID: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:40:27.067 +03:00 [INF] Generating login response for user: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:40:34.215 +03:00 [INF] GenerateLoginResponseHandler started
+2026-05-11 17:40:34.220 +03:00 [INF] Processing login response for user with ID: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:40:34.253 +03:00 [INF] User permissions cached successfully with key: UserPermissions:01KRBP6VW9F0TAN5F1M7310PZY:v7
+2026-05-11 17:40:34.321 +03:00 [INF] Access token generated successfully for user ID: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:40:34.423 +03:00 [INF] Refresh token persisted for user ID: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:40:34.426 +03:00 [INF] Login response generated successfully for user ID: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:40:34.428 +03:00 [INF] GenerateLoginResponseHandler completed successfully
+2026-05-11 17:40:34.704 +03:00 [INF] Google login process completed successfully for user ID: 01KRBP6VW9F0TAN5F1M7310PZY
+2026-05-11 17:40:34.705 +03:00 [INF] LoginWithGoogleHandler completed successfully
+2026-05-11 17:40:34.711 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 200 | Duration: 10758.2373ms | User: Anonymous
+2026-05-11 17:40:51.794 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:40:51.800 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.5496ms | User: Anonymous
+2026-05-11 17:41:32.381 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:41:32.402 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 17:41:32.404 +03:00 [INF] Initiating Google login process
+2026-05-11 17:41:32.407 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 17:41:32.409 +03:00 [INF] Processing external authentication via provider: Google
+2026-05-11 17:41:32.443 +03:00 [INF] New external user detected from provider: Google, attempting registration
+2026-05-11 17:41:32.544 +03:00 [INF] RegisterUserHandler started
+2026-05-11 17:41:32.547 +03:00 [INF] Registration attempt started for username: bdalhadyd43 and email: bdalhadyd43@gmail.com
+2026-05-11 17:41:33.824 +03:00 [INF] User successfully registered: 01KRBQRXXYW4M59R49V3J2M928 with username: bdalhadyd43
+2026-05-11 17:41:33.827 +03:00 [INF] RegisterUserHandler completed successfully
+2026-05-11 17:41:33.839 +03:00 [INF] New external user successfully created: 01KRBQRXXYW4M59R49V3J2M928, Provider: Google
+2026-05-11 17:41:33.841 +03:00 [INF] External authentication completed successfully for provider: Google
+2026-05-11 17:41:33.842 +03:00 [INF] ExternalAuthHandler completed successfully
+2026-05-11 17:41:33.842 +03:00 [INF] Google authentication succeeded for user ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:33.843 +03:00 [INF] Generating login response for user: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:33.844 +03:00 [INF] GenerateLoginResponseHandler started
+2026-05-11 17:41:33.845 +03:00 [INF] Processing login response for user with ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:33.848 +03:00 [INF] User permissions cached successfully with key: UserPermissions:01KRBQRXXYW4M59R49V3J2M928:v7
+2026-05-11 17:41:33.849 +03:00 [INF] Access token generated successfully for user ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:33.852 +03:00 [INF] Refresh token persisted for user ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:33.853 +03:00 [INF] Login response generated successfully for user ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:33.854 +03:00 [INF] GenerateLoginResponseHandler completed successfully
+2026-05-11 17:41:33.862 +03:00 [INF] Google login process completed successfully for user ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:33.863 +03:00 [INF] LoginWithGoogleHandler completed successfully
+2026-05-11 17:41:33.864 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 200 | Duration: 1482.5264ms | User: Anonymous
+2026-05-11 17:41:51.788 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:41:51.798 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 9.8931ms | User: Anonymous
+2026-05-11 17:41:53.471 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:41:53.483 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 17:41:53.488 +03:00 [INF] Initiating Google login process
+2026-05-11 17:41:53.493 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 17:41:53.496 +03:00 [INF] Processing external authentication via provider: Google
+2026-05-11 17:41:53.583 +03:00 [INF] Existing user found for external provider: 01KRBQRXXYW4M59R49V3J2M928, Provider: Google
+2026-05-11 17:41:53.584 +03:00 [INF] External authentication completed successfully for provider: Google
+2026-05-11 17:41:53.585 +03:00 [INF] ExternalAuthHandler completed successfully
+2026-05-11 17:41:53.586 +03:00 [INF] Google authentication succeeded for user ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:53.587 +03:00 [INF] Generating login response for user: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:53.588 +03:00 [INF] GenerateLoginResponseHandler started
+2026-05-11 17:41:53.589 +03:00 [INF] Processing login response for user with ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:53.592 +03:00 [INF] User permissions cached successfully with key: UserPermissions:01KRBQRXXYW4M59R49V3J2M928:v7
+2026-05-11 17:41:53.593 +03:00 [INF] Access token generated successfully for user ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:53.594 +03:00 [INF] Refresh token persisted for user ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:53.595 +03:00 [INF] Login response generated successfully for user ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:53.595 +03:00 [INF] GenerateLoginResponseHandler completed successfully
+2026-05-11 17:41:53.606 +03:00 [INF] Google login process completed successfully for user ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:53.607 +03:00 [INF] LoginWithGoogleHandler completed successfully
+2026-05-11 17:41:53.608 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 200 | Duration: 137.6267ms | User: Anonymous
+2026-05-11 17:41:56.122 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:41:56.133 +03:00 [INF] LoginWithGoogleHandler started
+2026-05-11 17:41:56.135 +03:00 [INF] Initiating Google login process
+2026-05-11 17:41:56.136 +03:00 [INF] ExternalAuthHandler started
+2026-05-11 17:41:56.138 +03:00 [INF] Processing external authentication via provider: Google
+2026-05-11 17:41:56.147 +03:00 [INF] Existing user found for external provider: 01KRBQRXXYW4M59R49V3J2M928, Provider: Google
+2026-05-11 17:41:56.149 +03:00 [INF] External authentication completed successfully for provider: Google
+2026-05-11 17:41:56.150 +03:00 [INF] ExternalAuthHandler completed successfully
+2026-05-11 17:41:56.152 +03:00 [INF] Google authentication succeeded for user ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:56.153 +03:00 [INF] Generating login response for user: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:56.153 +03:00 [INF] GenerateLoginResponseHandler started
+2026-05-11 17:41:56.154 +03:00 [INF] Processing login response for user with ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:56.157 +03:00 [INF] User permissions cached successfully with key: UserPermissions:01KRBQRXXYW4M59R49V3J2M928:v7
+2026-05-11 17:41:56.158 +03:00 [INF] Access token generated successfully for user ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:56.159 +03:00 [INF] Refresh token persisted for user ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:56.160 +03:00 [INF] Login response generated successfully for user ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:56.161 +03:00 [INF] GenerateLoginResponseHandler completed successfully
+2026-05-11 17:41:56.165 +03:00 [INF] Google login process completed successfully for user ID: 01KRBQRXXYW4M59R49V3J2M928
+2026-05-11 17:41:56.167 +03:00 [INF] LoginWithGoogleHandler completed successfully
+2026-05-11 17:41:56.168 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 200 | Duration: 46.2305ms | User: Anonymous
+2026-05-11 17:41:56.698 +03:00 [INF] HTTP POST /api/auth/login/google started | User: Anonymous
+2026-05-11 17:41:56.708 +03:00 [INF] HTTP POST /api/auth/login/google completed | Status: 429 | Duration: 9.608ms | User: Anonymous
+2026-05-11 17:42:51.787 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-11 17:42:51.793 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 6.2797ms | User: Anonymous

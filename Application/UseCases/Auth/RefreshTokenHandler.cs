@@ -1,11 +1,12 @@
 ﻿using MediatR;
-using Domain.Entities;
 using Application.DTOs;
 using Domain.ValueObjects;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
-using Application.Services.Security;
 using Microsoft.Extensions.Logging;
+using Application.Services.Security;
+using Application.Common.Authentication.Services;
+using Application.Common.ErrorsAndExceptionsHandler;
 
 namespace Application.UseCases.Auth
 {
@@ -15,20 +16,21 @@ namespace Application.UseCases.Auth
     {
         private readonly ITokenHasher _hasher;
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IJwtTokenService _jwtService;
+
+        private readonly IMediator _mediator;
 
         private readonly ILogger<RefreshTokenHandler> _logger;
 
         public RefreshTokenHandler(
             ITokenHasher hasher,
             IUnitOfWork unitOfWork,
-            IJwtTokenService jwtService,
+            IMediator mediator,
             ILogger<RefreshTokenHandler> logger) : base(logger)
         {
             _hasher = hasher;
             _logger = logger;
+            _mediator = mediator;
             _unitOfWork = unitOfWork;
-            _jwtService = jwtService;
         }
 
         public async Task<OutputResult<RefreshTokenDto>> Handle(RefreshTokenCommand request, CancellationToken cancellationToken)
@@ -37,88 +39,79 @@ namespace Application.UseCases.Auth
             {
                 _logger.LogInformation("Token refresh attempt started");
 
-                var tokenHash = _hasher.Hash(c.RefreshToken);
-                var token = new Token(tokenHash);
-
-                // 1️⃣ جلب التوكن من DB
-                var storedTokenResult = await _unitOfWork.RefreshTokens
-                    .GetAsync(t => t.Token == token);
-
-                if (!storedTokenResult.Success)
+                try
                 {
-                    _logger.LogWarning("Invalid refresh token provided");
-                    return OutputResult<RefreshTokenDto>.Fail(
-                        "Invalid refresh token",
-                        ErrorCodes.InvalidToken
-                    );
+                    var tokenHash = _hasher.Hash(c.RefreshToken);
+                    var token = new Token(tokenHash);
+
+                    _logger.LogDebug("Validating refresh token from request");
+
+                    // 1️⃣ جلب التوكن من DB
+                    var storedTokenResult = await _unitOfWork.RefreshTokens
+                        .GetAsync(t => t.Token == token);
+
+                    if (!storedTokenResult.Success)
+                    {
+                        _logger.LogWarning("Invalid refresh token provided");
+                        return OutputResult<RefreshTokenDto>.Fail(
+                            "Invalid refresh token",
+                            ErrorCodes.InvalidToken
+                        );
+                    }
+
+                    var storedToken = storedTokenResult.Result;
+                    _logger.LogDebug("Refresh token found for user: {UserId}", storedToken.UserId.Value);
+
+                    // تحقق من الصلاحية
+                    if (storedToken.IsRevoked)
+                    {
+                        _logger.LogWarning("Refresh token is revoked for user: {UserId}", storedToken.UserId.Value);
+                        return OutputResult<RefreshTokenDto>.Fail(
+                            "Refresh token revoked",
+                            ErrorCodes.InvalidToken
+                        );
+                    }
+
+                    if (storedToken.ExpiresAt < DateTime.UtcNow)
+                    {
+                        _logger.LogWarning("Refresh token expired for user: {UserId}, ExpiresAt: {ExpiresAt}",
+                            storedToken.UserId.Value, storedToken.ExpiresAt);
+                        return OutputResult<RefreshTokenDto>.Fail(
+                            "Refresh token expired",
+                            ErrorCodes.TokenExpired
+                        );
+                    }
+
+                    _logger.LogDebug("Refresh token validated successfully for user: {UserId}", storedToken.UserId.Value);
+
+                    await _unitOfWork.RefreshTokens.RevokeAsync(storedToken);
+                    _logger.LogDebug("Old token revoked during token rotation for user: {UserId}", storedToken.UserId.Value);
+
+                    _logger.LogInformation("Generating new session via GenerateLoginResponseHandler for user: {UserId}", storedToken.UserId.Value);
+
+                    var generateLoginResponseCommand = new GenerateLoginResponseCommand(storedToken.User);
+                    var loginResponseResult = await _mediator.Send(generateLoginResponseCommand, cancellationToken);
+
+                    if (!loginResponseResult.Success)
+                    {
+                        _logger.LogError("Failed to generate new login response for user: {UserId}, Error: {ErrorMessage}",
+                            storedToken.UserId.Value, loginResponseResult.ErrorMessage);
+                        return OutputResult<RefreshTokenDto>.Fail(loginResponseResult.ErrorMessage, loginResponseResult.ErrorCode);
+                    }
+
+                    await _unitOfWork.CommitAsync();
+
+                    _logger.LogInformation("Token refresh completed successfully for user: {UserId}", storedToken.UserId.Value);
+
+                    return OutputResult<RefreshTokenDto>.Ok(new RefreshTokenDto(
+                        loginResponseResult.Result.AccessToken,
+                        loginResponseResult.Result.RefreshToken));
                 }
-
-                var storedToken = storedTokenResult.Result;
-
-                // تحقق من الصلاحية
-                if (storedToken.IsRevoked)
+                catch (Exception ex)
                 {
-                    _logger.LogWarning("Refresh token is revoked for user: {UserId}", storedToken.UserId.Value);
-                    return OutputResult<RefreshTokenDto>.Fail(
-                        "Refresh token revoked",
-                        ErrorCodes.InvalidToken
-                    );
+                    _logger.LogError(ex, "An error occurred during token refresh process");
+                    throw;
                 }
-
-                if (storedToken.ExpiresAt < DateTime.UtcNow)
-                {
-                    _logger.LogWarning("Refresh token expired for user: {UserId}", storedToken.UserId.Value);
-                    return OutputResult<RefreshTokenDto>.Fail(
-                        "Refresh token expired",
-                        ErrorCodes.TokenExpired
-                    );
-                }
-
-                _logger.LogDebug("Refresh token validated successfully for user: {UserId}", storedToken.UserId.Value);
-
-                // 2️⃣ Rotation → إلغاء القديم
-                storedToken.Revoke();
-
-                // 3️⃣ إنشاء Refresh Token جديد
-                var newRefreshTokenValue = _jwtService.GenerateRefreshToken();
-                var newRefreshToken = RefreshToken.Create(
-                    ID.New(),
-                    storedToken.UserId,
-                    new Token(_hasher.Hash(newRefreshTokenValue)),
-                    DateTime.UtcNow,
-                    false,
-                    DateTime.UtcNow.AddDays(7)
-                );
-
-                await _unitOfWork.RefreshTokens.RevokeAsync(storedToken);
-                await _unitOfWork.RefreshTokens.AddAsync(newRefreshToken);
-                _logger.LogDebug("Token rotation completed for user: {UserId}", storedToken.UserId.Value);
-
-                // 4️⃣ جلب بيانات User + Roles + Permissions مباشرة
-                var user = storedToken.User;
-
-                var permissions = user.UserRoles
-                    .SelectMany(ur => ur.Role.RolePermissions)
-                    .Select(rp => rp.Permission.PermissionName.Value)
-                    .Distinct()
-                    .ToArray();
-
-                _logger.LogDebug("Permissions loaded for user: {UserId}, count: {PermissionCount}", user.Id.Value, permissions.Length);
-
-                // 5️⃣ إنشاء Access Token
-                var roleLevel = user.UserRoles.Select(ur => ur.Role.RoleLevel.Value).Max();
-                var tokenRequest = new TokenRequest(user.Id.Value, roleLevel);
-                var accessToken = _jwtService.GenerateAccessToken(tokenRequest);
-
-                // 6️⃣ حفظ التغييرات في DB
-                await _unitOfWork.CommitAsync();
-
-                _logger.LogInformation("Token successfully refreshed for user: {UserId}", user.Id.Value);
-
-                // 7️⃣ إرجاع النتيجة
-                return OutputResult<RefreshTokenDto>.Ok(
-                    new RefreshTokenDto(accessToken, newRefreshTokenValue)
-                );
             });
         }
     }

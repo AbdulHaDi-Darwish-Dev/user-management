@@ -1,4 +1,5 @@
-﻿using Application.Common.Interfaces;
+﻿using Application.Common.ErrorsAndExceptionsHandler;
+using Application.Common.Interfaces;
 using Application.Repositories;
 using Application.Services;
 using BuildingBlocks.Shared.Core;

@@ -4,6 +4,7 @@ using Application.Repositories;
 using BuildingBlocks.Shared.Core;
 using Microsoft.Extensions.Logging;
 using Application.Services.Security;
+using Application.Common.ErrorsAndExceptionsHandler;
 
 namespace Application.UseCases.Auth
 {
@@ -34,34 +35,45 @@ namespace Application.UseCases.Auth
             {
                 _logger.LogInformation("Logout attempt started");
 
-                var tokenHash = _hasher.Hash(c.RefreshToken);
-                var token = new Token(tokenHash);
-
-                var storedTokenResult = await _unitOfWork.RefreshTokens
-                    .GetForLogoutAsync(t => t.Token == token);
-
-                if (!storedTokenResult.Success)
+                try
                 {
-                    _logger.LogWarning("Invalid refresh token provided during logout");
-                    return OutputResult<bool>.Fail("Invalid refresh token", ErrorCodes.InvalidToken);
+                    var tokenHash = _hasher.Hash(c.RefreshToken);
+                    var token = new Token(tokenHash);
+
+                    _logger.LogDebug("Validating refresh token for logout");
+
+                    var storedTokenResult = await _unitOfWork.RefreshTokens
+                        .GetForLogoutAsync(t => t.Token == token);
+
+                    if (!storedTokenResult.Success)
+                    {
+                        _logger.LogWarning("Invalid refresh token provided during logout");
+                        return OutputResult<bool>.Fail("Invalid refresh token", ErrorCodes.InvalidToken);
+                    }
+
+                    var storedToken = storedTokenResult.Result;
+                    _logger.LogDebug("Refresh token found for user: {UserId}", storedToken.UserId.Value);
+
+                    if (!storedToken.IsRevoked)
+                    {
+                        storedToken.Revoke();
+                        await _unitOfWork.RefreshTokens.RevokeAsync(storedToken);
+                        await _unitOfWork.CommitAsync();
+                        _logger.LogInformation("Token revoked successfully for user: {UserId}", storedToken.UserId.Value);
+                    }
+                    else
+                    {
+                        _logger.LogDebug("Token was already revoked for user: {UserId}", storedToken.UserId.Value);
+                    }
+
+                    _logger.LogInformation("User successfully logged out: {UserId}", storedToken.UserId.Value);
+                    return OutputResult<bool>.Ok(true);
                 }
-
-                var storedToken = storedTokenResult.Result;
-
-                if (!storedToken.IsRevoked)
+                catch (Exception ex)
                 {
-                    storedToken.Revoke();
-                    await _unitOfWork.RefreshTokens.RevokeAsync(storedToken);
-                    await _unitOfWork.CommitAsync();
-                    _logger.LogDebug("Token revoked for user: {UserId}", storedToken.UserId.Value);
+                    _logger.LogError(ex, "An error occurred during logout process");
+                    throw;
                 }
-                else
-                {
-                    _logger.LogDebug("Token was already revoked for user: {UserId}", storedToken.UserId.Value);
-                }
-
-                _logger.LogInformation("User successfully logged out: {UserId}", storedToken.UserId.Value);
-                return OutputResult<bool>.Ok(true);
             });
         }
     }

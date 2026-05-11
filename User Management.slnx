@@ -2,6 +2,7 @@
   <Project Path="API/API.csproj" Id="93266143-f900-4604-9d0b-aceda0e0cb28" />
   <Project Path="Application/Application.csproj" Id="09754bab-4f20-478f-b5e1-2b2f14b9ad3a" />
   <Project Path="BuildingBlocks.Auditing/BuildingBlocks.Auditing.csproj" Id="8b1abbe8-6389-4207-89e2-5cee2dcf89fa" />
+  <Project Path="BuildingBlocks.Identity/BuildingBlocks.Identity.csproj" Id="ee104fd2-5873-42cf-86de-b7407e8edbee" />
   <Project Path="BuildingBlocks.Logging/BuildingBlocks.Logging.csproj" />
   <Project Path="BuildingBlocks.Monitoring/BuildingBlocks.Monitoring.csproj" Id="2ba46a4a-7a9f-437b-b502-2641ee8a154a" />
   <Project Path="BuildingBlocks.Shared.API/BuildingBlocks.Shared.API.csproj" />

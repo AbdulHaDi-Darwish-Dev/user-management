@@ -5,6 +5,7 @@ using Application.Repositories;
 using BuildingBlocks.Shared.Core;
 using Microsoft.Extensions.Logging;
 using System.Reflection.Metadata.Ecma335;
+using Application.Common.ErrorsAndExceptionsHandler;
 
 namespace Application.UseCases.Users
 {

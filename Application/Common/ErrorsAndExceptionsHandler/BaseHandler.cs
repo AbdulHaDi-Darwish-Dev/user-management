@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Shared.Core;
 using Microsoft.Extensions.Logging;
 
-namespace Application.UseCases
+namespace Application.Common.ErrorsAndExceptionsHandler
 {
     public abstract class BaseHandler<TRequest, TResult>
     {

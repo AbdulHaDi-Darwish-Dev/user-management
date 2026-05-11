@@ -2,6 +2,7 @@ using Application;
 using Persistence;
 using API.Extensions;
 using Infrastructure;
+using BuildingBlocks.Identity;
 using BuildingBlocks.Monitoring;
 using Infrastructure.Authentication.Jwt;
 using BuildingBlocks.Logging.Extensions;
@@ -20,6 +21,8 @@ builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddJwtAuthentication(builder.Configuration);
 builder.Services.AddAuthorizationPolicies();
+
+builder.Services.AddExternalAuthentication(builder.Configuration);
 
 // Layers
 builder.Services

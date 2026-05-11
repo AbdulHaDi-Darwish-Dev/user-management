@@ -3,6 +3,7 @@ using Application.Services;
 using Application.Repositories;
 using BuildingBlocks.Shared.Core;
 using Microsoft.Extensions.Logging;
+using Application.Common.ErrorsAndExceptionsHandler;
 
 namespace Application.UseCases.Auth
 {

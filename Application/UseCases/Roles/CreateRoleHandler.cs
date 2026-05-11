@@ -5,6 +5,7 @@ using Application.Repositories;
 using BuildingBlocks.Shared.Core;
 using Microsoft.Extensions.Logging;
 using Application.Common.Interfaces;
+using Application.Common.ErrorsAndExceptionsHandler;
 
 namespace Application.UseCases.Roles
 {

@@ -25,6 +25,21 @@ namespace API.Controllers
         [SlidingWindowRateLimit(3, "1m")]
         public async Task<IActionResult> Login([FromBody] LoginUserCommand command)
         {
+            if (string.IsNullOrWhiteSpace(command.Identifier) || string.IsNullOrWhiteSpace(command.Password))
+                return BadRequest("Identifier or password are required.");
+
+            var result = await _mediator.Send(command);
+
+            return result.ToActionResult();
+        }
+
+        [HttpPost("login/google")]
+        [SlidingWindowRateLimit(3, "1m")]
+        public async Task<IActionResult> LoginWithGoogle([FromBody] LoginWithGoogleCommand command)
+        {
+            if (string.IsNullOrWhiteSpace(command.Token) || command.Token == null)
+                return BadRequest("Google token is required.");
+
             var result = await _mediator.Send(command);
 
             return result.ToActionResult();
@@ -35,6 +50,9 @@ namespace API.Controllers
         [Authorize]
         public async Task<IActionResult> Refresh([FromBody] RefreshTokenCommand command)
         {
+            if (string.IsNullOrWhiteSpace(command.RefreshToken) || command.RefreshToken == null)
+                return BadRequest("Refresh token is required.");
+
             var result = await _mediator.Send(command);
 
             return result.ToActionResult();
@@ -44,6 +62,9 @@ namespace API.Controllers
         [EnableRateLimiting(RateLimitPolicies.PublicApi_60)]
         public async Task<IActionResult> Logout([FromBody] LogoutUserCommand command)
         {
+            if (string.IsNullOrWhiteSpace(command.RefreshToken) || command.RefreshToken == null)
+                return BadRequest("Refresh token is required.");
+
             var result = await _mediator.Send(command);
 
             return result.ToActionResult();
@@ -63,6 +84,9 @@ namespace API.Controllers
         [SlidingWindowRateLimit(3, "10m")]
         public async Task<IActionResult> VerifyEmailByOtp([FromBody] VerifyEmailOtpDto dto)
         {
+            if (string.IsNullOrWhiteSpace(dto.Email) || string.IsNullOrWhiteSpace(dto.Code))
+                return BadRequest("Email or code are required.");
+
             var result = await _mediator.Send(
                 new VerifyEmailByOtpCommand(dto.Email, dto.Code));
 
@@ -73,6 +97,9 @@ namespace API.Controllers
         [SlidingWindowRateLimit(5, "10m")]
         public async Task<IActionResult> ResendVerificationByToken([FromBody] ResendEmailDto dto)
         {
+            if (string.IsNullOrWhiteSpace(dto.Email))
+                return BadRequest("Email is required.");
+
             var result = await _mediator.Send(
                 new ResendEmailVerificationCommand(dto.Email, ResendType.Token));
 
@@ -83,6 +110,9 @@ namespace API.Controllers
         [SlidingWindowRateLimit(3, "10m")]
         public async Task<IActionResult> ResendVerificationByOtp([FromBody] ResendEmailDto dto)
         {
+            if (string.IsNullOrWhiteSpace(dto.Email))
+                return BadRequest("Email is required.");
+
             var result = await _mediator.Send(
                 new ResendEmailVerificationCommand(dto.Email, ResendType.Otp));
 

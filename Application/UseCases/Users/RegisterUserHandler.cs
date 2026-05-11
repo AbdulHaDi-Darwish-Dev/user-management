@@ -5,6 +5,7 @@ using Application.Repositories;
 using BuildingBlocks.Shared.Core;
 using Microsoft.Extensions.Logging;
 using Application.Services.Security;
+using Application.Common.ErrorsAndExceptionsHandler;
 
 namespace Application.UseCases.Users
 {
@@ -63,7 +64,7 @@ namespace Application.UseCases.Users
                     username,
                     new PasswordHash(passwordHash),
                     email,
-                    isEmailVerified: false,
+                    isEmailVerified: request.IsExternalUser,
                     DateTime.UtcNow
                 );
 
