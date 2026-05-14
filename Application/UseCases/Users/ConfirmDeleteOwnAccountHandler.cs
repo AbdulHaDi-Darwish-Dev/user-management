@@ -40,42 +40,54 @@ namespace Application.UseCases.Users
         {
             return await HandleWithErrorHandlingAsync(request, nameof(ConfirmDeleteOwnAccountHandler), async _ =>
             {
-                var userId = ID.From(_currentUser.UserId);
-                _logger.LogInformation("Account deletion confirmation started for user: {UserId}", userId.Value);
-
-                var userResult = await _unitOfWork.Users.GetTrackingWithoutRolesAsync(u => u.Id == userId);
-
-                if (!userResult.Success || userResult.Result is null)
+                try
                 {
-                    _logger.LogWarning("User not found during account deletion: {UserId}", userId.Value);
-                    return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
-                }
+                    var userId = ID.From(_currentUser.UserId);
+                    _logger.LogInformation("Account deletion confirmation initiated for user: {UserId}", userId.Value);
 
-                var user = userResult.Result;
+                    var userResult = await _unitOfWork.Users.GetTrackingWithoutRolesAsync(u => u.Id == userId);
 
-                if (user.IsDeleted)
-                {
-                    _logger.LogInformation("User account already deleted: {UserId}", userId.Value);
+                    if (!userResult.Success || userResult.Result is null)
+                    {
+                        _logger.LogWarning("User not found during account deletion: {UserId}", userId.Value);
+                        return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
+                    }
+
+                    var user = userResult.Result;
+                    _logger.LogDebug("User found for deletion confirmation: {UserId}", userId.Value);
+
+                    if (user.IsDeleted)
+                    {
+                        _logger.LogInformation("User account already deleted: {UserId}", userId.Value);
+                        return OutputResult<bool>.Ok(true);
+                    }
+
+                    _logger.LogDebug("Verifying account deletion OTP for user: {UserId}", userId.Value);
+                    var isValid = await _securityCodeService.VerifyDeleteAccountOtpAsync(user.Email.Value, request.Otp);
+
+                    if (!isValid)
+                    {
+                        _logger.LogWarning("Invalid OTP for account deletion: {UserId}", userId.Value);
+                        return OutputResult<bool>.Fail("Invalid OTP", ErrorCodes.VerificationFailed);
+                    }
+
+                    _logger.LogDebug("OTP verified successfully for account deletion: {UserId}", userId.Value);
+
+                    user.Delete();
+                    _logger.LogDebug("User account marked as deleted in domain: {UserId}", userId.Value);
+
+                    await _unitOfWork.CommitAsync();
+                    _logger.LogInformation("Database changes committed for account deletion - user: {UserId}", userId.Value);
+
+                    _logger.LogInformation("User account successfully deleted: {UserId}", userId.Value);
                     return OutputResult<bool>.Ok(true);
                 }
-
-                var isValid = await _securityCodeService.VerifyDeleteAccountOtpAsync(user.Email.Value, request.Otp);
-
-                if (!isValid)
+                catch (Exception ex)
                 {
-                    _logger.LogWarning("Invalid OTP for account deletion: {UserId}", userId.Value);
-                    return OutputResult<bool>.Fail("Invalid OTP", ErrorCodes.VerificationFailed);
+                    var userId = ID.From(_currentUser.UserId);
+                    _logger.LogError(ex, "An error occurred during account deletion confirmation for user: {UserId}", userId.Value);
+                    throw;
                 }
-
-                _logger.LogDebug("OTP verified for account deletion: {UserId}", userId.Value);
-
-                user.Delete();
-                _logger.LogDebug("User account marked as deleted: {UserId}", userId.Value);
-
-                await _unitOfWork.CommitAsync();
-
-                _logger.LogInformation("User account successfully deleted: {UserId}", userId.Value);
-                return OutputResult<bool>.Ok(true);
             });
         }
     }

@@ -31,28 +31,46 @@ namespace Application.UseCases.Auth
         {
             return await HandleWithErrorHandlingAsync(request, nameof(VerifyEmailByTokenHandler), async _ =>
             {
-                var (isValid, userId) = await _otpService.VerifyTokenAsync(request.Token);
-
-                if (!isValid)
+                try
                 {
-                    _logger.LogWarning("Invalid or expired email verification token");
-                    return OutputResult<bool>.Fail("Invalid or expired token", ErrorCodes.VerificationFailed);
+                    _logger.LogInformation("Email verification by token initiated");
+
+                    _logger.LogDebug("Verifying email verification token");
+                    var (isValid, userId) = await _otpService.VerifyTokenAsync(request.Token);
+
+                    if (!isValid)
+                    {
+                        _logger.LogWarning("Invalid or expired email verification token");
+                        return OutputResult<bool>.Fail("Invalid or expired token", ErrorCodes.VerificationFailed);
+                    }
+
+                    _logger.LogDebug("Token verified successfully. User ID: {UserId}", userId?.Value);
+
+                    var user = await _unitOfWork.Users.GetTrackingWithoutRolesAsync(u => u.Id == userId);
+
+                    if (user.Result is null)
+                    {
+                        _logger.LogWarning("User not found during email verification by token: {UserId}", userId?.Value);
+                        return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
+                    }
+
+                    var userData = user.Result;
+                    _logger.LogDebug("User found for email verification: {UserId}", userData.Id.Value);
+
+                    userData.VerifyEmail();
+                    _logger.LogDebug("Email marked as verified for user: {UserId}", userData.Id.Value);
+
+                    await _unitOfWork.CommitAsync();
+                    _logger.LogInformation("Database changes committed for email verification - user: {UserId}", userData.Id.Value);
+
+                    _logger.LogInformation("Email successfully verified by token for user: {UserId}", userData.Id.Value);
+                    return OutputResult<bool>.Ok(true);
                 }
-
-                var user = await _unitOfWork.Users.GetTrackingWithoutRolesAsync(u => u.Id == userId);
-
-                if (user.Result is null)
+                catch (Exception ex)
                 {
-                    _logger.LogWarning("User not found during email verification by token: {UserId}", userId?.Value);
-                    return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
+                    _logger.LogError(ex, "An error occurred during email verification by token");
+                    throw;
                 }
-
-                user.Result.VerifyEmail();
-                _logger.LogDebug("Email verified successfully for user: {UserId}", user.Result.Id.Value);
-
-                await _unitOfWork.CommitAsync();
-
-                return OutputResult<bool>.Ok(true);
             });
         }
     }

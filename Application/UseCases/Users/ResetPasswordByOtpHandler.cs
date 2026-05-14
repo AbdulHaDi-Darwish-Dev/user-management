@@ -35,48 +35,70 @@ namespace Application.UseCases.Users
         {
             return await HandleWithErrorHandlingAsync(request, nameof(ResetPasswordByOtpHandler), async _ =>
             {
-                var email = new Email(request.Email);
-
-                var isValid = await _otpService.VerifyOtpAsync(email.Value, request.Otp);
-
-                if (!isValid)
+                try
                 {
-                    _logger.LogWarning("Invalid or expired OTP for password reset: {Email}", request.Email);
-                    return OutputResult<bool>.Fail("Invalid or expired OTP", ErrorCodes.InvalidToken);
-                }
+                    _logger.LogInformation("Password reset by OTP initiated for email: {Email}", request.Email);
 
-                var userResult = await _unitOfWork.Users
-                    .GetUserForResetPasswordAsync(u => u.Email == email);
+                    var email = new Email(request.Email);
 
-                if (!userResult.Success || userResult.Result == null)
-                {
-                    _logger.LogWarning("User not found for password reset: {Email}", request.Email);
-                    return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
-                }
+                    _logger.LogDebug("Verifying OTP for password reset: {Email}", request.Email);
+                    var isValid = await _otpService.VerifyOtpAsync(email.Value, request.Otp);
 
-                var user = userResult.Result;
-
-                var passwordHash = new PasswordHash(
-                    _passwordHasher.Hash(request.NewPassword));
-
-                user.ChangePassword(passwordHash);
-
-                var refreshTokensResult = await _unitOfWork.RefreshTokens
-                    .GetActiveTokensAsync(r => r.UserId == user.Id && !r.IsRevoked);
-
-                if (refreshTokensResult.Success && refreshTokensResult.Result != null)
-                {
-                    var tokenCount = refreshTokensResult.Result.Count();
-                    foreach (var token in refreshTokensResult.Result)
+                    if (!isValid)
                     {
-                        token.Revoke();
+                        _logger.LogWarning("Invalid or expired OTP for password reset: {Email}", request.Email);
+                        return OutputResult<bool>.Fail("Invalid or expired OTP", ErrorCodes.InvalidToken);
                     }
-                    _logger.LogDebug("{TokenCount} active sessions revoked during password reset for user: {UserId}", tokenCount, user.Id.Value);
+
+                    _logger.LogDebug("OTP verified successfully for password reset: {Email}", request.Email);
+
+                    var userResult = await _unitOfWork.Users
+                        .GetUserForResetPasswordAsync(u => u.Email == email);
+
+                    if (!userResult.Success || userResult.Result == null)
+                    {
+                        _logger.LogWarning("User not found for password reset: {Email}", request.Email);
+                        return OutputResult<bool>.Fail("User not found", ErrorCodes.NotFound);
+                    }
+
+                    var user = userResult.Result;
+                    _logger.LogDebug("User found for password reset: {UserId}", user.Id.Value);
+
+                    var passwordHash = new PasswordHash(
+                        _passwordHasher.Hash(request.NewPassword));
+
+                    user.ChangePassword(passwordHash);
+                    _logger.LogDebug("Password hash updated for user: {UserId}", user.Id.Value);
+
+                    var refreshTokensResult = await _unitOfWork.RefreshTokens
+                        .GetActiveTokensAsync(r => r.UserId == user.Id && !r.IsRevoked);
+
+                    if (refreshTokensResult.Success && refreshTokensResult.Result != null)
+                    {
+                        var tokenCount = refreshTokensResult.Result.Count();
+                        foreach (var token in refreshTokensResult.Result)
+                        {
+                            token.Revoke();
+                        }
+                        _logger.LogInformation("{TokenCount} active sessions revoked during password reset for user: {UserId}", 
+                            tokenCount, user.Id.Value);
+                    }
+                    else
+                    {
+                        _logger.LogDebug("No active sessions found to revoke for user: {UserId}", user.Id.Value);
+                    }
+
+                    await _unitOfWork.CommitAsync();
+                    _logger.LogInformation("Database changes committed for password reset - user: {UserId}", user.Id.Value);
+
+                    _logger.LogInformation("Password successfully reset by OTP for user: {UserId}", user.Id.Value);
+                    return OutputResult<bool>.Ok(true);
                 }
-
-                await _unitOfWork.CommitAsync();
-
-                return OutputResult<bool>.Ok(true);
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "An error occurred during password reset by OTP for email: {Email}", request.Email);
+                    throw;
+                }
             });
         }
     }

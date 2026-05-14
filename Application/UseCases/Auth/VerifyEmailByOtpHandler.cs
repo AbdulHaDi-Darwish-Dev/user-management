@@ -32,35 +32,48 @@ namespace Application.UseCases.Auth
         {
             return await HandleWithErrorHandlingAsync(request, nameof(VerifyEmailByOtpHandler), async _ =>
             {
-                _logger.LogInformation("Email verification attempt started for: {Email}", request.Email);
-
-                var isValid = await _otpService.VerifyOtpAsync(request.Email, request.Code);
-
-                if (!isValid)
+                try
                 {
-                    _logger.LogWarning("Invalid or expired OTP for email: {Email}", request.Email);
-                    return OutputResult<bool>.Fail("Invalid or expired code", ErrorCodes.VerificationFailed);
+                    _logger.LogInformation("Email verification by OTP initiated for: {Email}", request.Email);
+
+                    _logger.LogDebug("Verifying OTP for email: {Email}", request.Email);
+                    var isValid = await _otpService.VerifyOtpAsync(request.Email, request.Code);
+
+                    if (!isValid)
+                    {
+                        _logger.LogWarning("Invalid or expired OTP for email: {Email}", request.Email);
+                        return OutputResult<bool>.Fail("Invalid or expired code", ErrorCodes.VerificationFailed);
+                    }
+
+                    _logger.LogDebug("OTP verified successfully for email: {Email}", request.Email);
+
+                    var email = new Email(request.Email);
+
+                    var user = await _unitOfWork.Users.GetTrackingWithoutRolesAsync(u => u.Email == email);
+
+                    if (!user.Success || user.Result == null)
+                    {
+                        _logger.LogWarning("User not found during email verification for: {Email}", request.Email);
+                        return OutputResult<bool>.Fail("Email not Found", ErrorCodes.NotFound);
+                    }
+
+                    var userData = user.Result;
+                    _logger.LogDebug("User found for email verification: {UserId}", userData.Id.Value);
+
+                    userData.VerifyEmail();
+                    _logger.LogDebug("Email marked as verified for user: {UserId}", userData.Id.Value);
+
+                    await _unitOfWork.CommitAsync();
+                    _logger.LogInformation("Database changes committed for email verification - user: {UserId}", userData.Id.Value);
+
+                    _logger.LogInformation("Email successfully verified for user: {UserId}", userData.Id.Value);
+                    return OutputResult<bool>.Ok(true);
                 }
-
-                _logger.LogDebug("OTP verified successfully for: {Email}", request.Email);
-
-                var email = new Email(request.Email);
-
-                var user = await _unitOfWork.Users.GetTrackingWithoutRolesAsync(u => u.Email == email);
-
-                if (!user.Success || user.Result == null)
+                catch (Exception ex)
                 {
-                    _logger.LogWarning("User not found during email verification for: {Email}", request.Email);
-                    return OutputResult<bool>.Fail("Email not Found", ErrorCodes.NotFound);
+                    _logger.LogError(ex, "An error occurred during email verification by OTP for: {Email}", request.Email);
+                    throw;
                 }
-
-                user.Result.VerifyEmail();
-                _logger.LogDebug("Email marked as verified for user: {UserId}", user.Result.Id.Value);
-
-                await _unitOfWork.CommitAsync();
-
-                _logger.LogInformation("Email successfully verified for user: {UserId}", user.Result.Id.Value);
-                return OutputResult<bool>.Ok(true);
             });
         }
     }

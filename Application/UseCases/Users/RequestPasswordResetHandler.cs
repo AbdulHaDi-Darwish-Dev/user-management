@@ -34,38 +34,59 @@ namespace Application.UseCases.Users
         {
             return await HandleWithErrorHandlingAsync(request, nameof(RequestPasswordResetHandler), async _ =>
             {
-                var email = new Email(request.Email);
-
-                var user = await _unitOfWork.Users
-                    .GetWithoutRolesAsync(u => u.Email == email);
-
-                // 🔥 لا نكشف إذا المستخدم موجود
-                if (!user.Success || user.Result == null)
-                {
-                    _logger.LogWarning("Password reset requested for non-existent email: {Email}", request.Email);
-                    return OutputResult<bool>.Ok(true);
-                }
-
                 try
                 {
-                    switch (request.TypeVerification)
-                    {
-                        case TypeVerification.Otp:
-                            await _otpService.GenerateAndSendEmailVerificationOtpAsync(user.Result);
-                            break;
+                    _logger.LogInformation("Password reset request initiated for email: {Email}", request.Email);
 
-                        case TypeVerification.Token:
-                            await _otpService.GenerateAndSendEmailVerificationUrlAsync(user.Result);
-                            break;
+                    var email = new Email(request.Email);
+
+                    var user = await _unitOfWork.Users
+                        .GetWithoutRolesAsync(u => u.Email == email);
+
+                    // 🔥 لا نكشف إذا المستخدم موجود
+                    if (!user.Success || user.Result == null)
+                    {
+                        _logger.LogInformation("Password reset requested for non-existent email: {Email} - returning success for security", request.Email);
+                        return OutputResult<bool>.Ok(true);
                     }
+
+                    _logger.LogDebug("User found for password reset request: {UserId}", user.Result.Id.Value);
+
+                    try
+                    {
+                        switch (request.TypeVerification)
+                        {
+                            case TypeVerification.Otp:
+                                _logger.LogDebug("Generating and sending OTP for password reset: {Email}", request.Email);
+                                await _otpService.GenerateAndSendEmailVerificationOtpAsync(user.Result);
+                                _logger.LogInformation("OTP sent successfully for password reset: {Email}", request.Email);
+                                break;
+
+                            case TypeVerification.Token:
+                                _logger.LogDebug("Generating and sending password reset token: {Email}", request.Email);
+                                await _otpService.GenerateAndSendEmailVerificationUrlAsync(user.Result);
+                                _logger.LogInformation("Password reset token sent successfully: {Email}", request.Email);
+                                break;
+
+                            default:
+                                _logger.LogWarning("Unknown verification type requested: {VerificationType}", request.TypeVerification);
+                                break;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogError(ex, "Error sending password reset verification to email: {Email}", request.Email);
+                        return OutputResult<bool>.Ok(true);
+                    }
+
+                    _logger.LogInformation("Password reset request completed successfully for email: {Email}", request.Email);
+                    return OutputResult<bool>.Ok(true);
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "Error sending password reset verification to email: {Email}", request.Email);
-                    return OutputResult<bool>.Ok(true);
+                    _logger.LogError(ex, "An unexpected error occurred during password reset request");
+                    throw;
                 }
-
-                return OutputResult<bool>.Ok(true);
             });
         }
     }
