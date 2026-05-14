@@ -178,7 +178,7 @@ scrape_configs:
 
 ## 👨‍💻 Author
 
-Built by **[Your Name]** — Focused on building scalable backend systems using .NET.
+Built by **[AbdulHaDi Darwish]** — Focused on building scalable backend systems using .NET.
 
 ---
 
