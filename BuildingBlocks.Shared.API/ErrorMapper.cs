@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Shared.Core;
+﻿using Microsoft.AspNetCore.Http;
+using BuildingBlocks.Shared.Core;
 
 namespace BuildingBlocks.Shared.API
 {

@@ -1,0 +1,26 @@
+2026-05-14 15:49:13.834 +03:00 [INF] HTTP POST /api/auth/login started | User: Anonymous
+2026-05-14 15:49:15.370 +03:00 [INF] LoginUserHandler started
+2026-05-14 15:49:15.375 +03:00 [INF] Login attempt started for identifier: hadi
+2026-05-14 15:49:18.348 +03:00 [INF] User found by username: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-14 15:49:19.369 +03:00 [INF] Generating login response for user: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-14 15:49:19.376 +03:00 [INF] GenerateLoginResponseHandler started
+2026-05-14 15:49:19.383 +03:00 [INF] Processing login response for user with ID: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-14 15:49:19.419 +03:00 [INF] User permissions cached successfully with key: UserPermissions:01KP3HJ04YTF97TW246M7A9MTM:v3_5
+2026-05-14 15:49:19.492 +03:00 [INF] Access token generated successfully for user ID: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-14 15:49:19.577 +03:00 [INF] Refresh token persisted for user ID: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-14 15:49:19.579 +03:00 [INF] Login response generated successfully for user ID: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-14 15:49:19.581 +03:00 [INF] GenerateLoginResponseHandler completed successfully
+2026-05-14 15:49:19.791 +03:00 [INF] LoginUserHandler completed successfully
+2026-05-14 15:49:19.813 +03:00 [INF] HTTP POST /api/auth/login completed | Status: 200 | Duration: 5983.3761ms | User: Anonymous
+2026-05-14 15:49:34.373 +03:00 [INF] HTTP GET /api/permissions/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-14 15:49:34.385 +03:00 [INF] GetPermissionsHandler started
+2026-05-14 15:49:34.399 +03:00 [INF] GetPermissionsHandler completed successfully
+2026-05-14 15:49:34.404 +03:00 [INF] HTTP GET /api/permissions/All completed | Status: 200 | Duration: 31.5908ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-14 15:49:39.540 +03:00 [INF] HTTP GET /api/roles/All started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-14 15:49:39.558 +03:00 [INF] GetRolesHandler started
+2026-05-14 15:49:39.639 +03:00 [INF] GetRolesHandler completed successfully
+2026-05-14 15:49:39.643 +03:00 [INF] HTTP GET /api/roles/All completed | Status: 200 | Duration: 103.0658ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-14 15:49:44.280 +03:00 [INF] HTTP GET /api/users started | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-14 15:49:44.287 +03:00 [INF] GetAllUsersHandler started
+2026-05-14 15:49:44.318 +03:00 [INF] GetAllUsersHandler completed successfully
+2026-05-14 15:49:44.324 +03:00 [INF] HTTP GET /api/users completed | Status: 200 | Duration: 43.308ms | User: 01KP3HJ04YTF97TW246M7A9MTM
