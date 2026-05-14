@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Authorization;
 namespace API.Controllers;
 
 [ApiController]
-[Route("api/roles")]
+[Route("api/v1/roles")]
 public class RolesController : ControllerBase
 {
     private readonly IMediator _mediator;
@@ -21,7 +21,7 @@ public class RolesController : ControllerBase
         _mediator = mediator;
     }
 
-    [HttpGet("All")]
+    [HttpGet]
     [Authorize(Policy = Permissions.Roles_Read_All)]
     [EnableRateLimiting(RateLimitPolicies.Default_150)]
     public async Task<IActionResult> GetAll()
@@ -36,9 +36,6 @@ public class RolesController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.General_40)]
     public async Task<IActionResult> CreateRole([FromBody] CreateRoleDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new CreateRoleCommand(dto.Name, dto.Level);
         var result = await _mediator.Send(command);
 
@@ -50,9 +47,6 @@ public class RolesController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.General_40)]
     public async Task<IActionResult> AssignPermission([FromRoute] string roleId, [FromBody] AssignPermissionDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new AssignPermissionsToRoleCommand(roleId, dto.PermissionId);
 
         var result = await _mediator.Send(command);
@@ -65,9 +59,6 @@ public class RolesController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.General_40)]
     public async Task<IActionResult> AssignPermissions([FromRoute] string roleId, [FromBody] AssignPermissionsDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new AssignPermissionsToRoleCommand(roleId, dto.PermissionIds);
 
         var result = await _mediator.Send(command);
@@ -80,9 +71,6 @@ public class RolesController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.General_40)]
     public async Task<IActionResult> RemovePermission([FromRoute] string roleId, [FromBody] RemovePermissionDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new RemovePermissionsFromRoleCommand(roleId, dto.PermissionId);
 
         var result = await _mediator.Send(command);
@@ -95,9 +83,6 @@ public class RolesController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.General_40)]
     public async Task<IActionResult> RemovePermissions([FromRoute] string roleId, [FromBody] RemovePermissionsDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new RemovePermissionsFromRoleCommand(roleId, dto.PermissionIds);
 
         var result = await _mediator.Send(command);

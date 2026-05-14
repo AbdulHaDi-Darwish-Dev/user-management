@@ -11,7 +11,7 @@ namespace API.Controllers;
 
 
 [ApiController]
-[Route("api/permissions")]
+[Route("api/v1/permissions")]
 public class PermissionsController : ControllerBase
 {
     private readonly IMediator _mediator;
@@ -21,7 +21,7 @@ public class PermissionsController : ControllerBase
         _mediator = mediator;
     }
 
-    [HttpGet("All")]
+    [HttpGet]
     [Authorize(Policy = Permissions.Permissions_Read_All)]
     [EnableRateLimiting(RateLimitPolicies.Default_150)]
     public async Task<IActionResult> GetAll()

@@ -35,3 +35,9 @@
 2026-05-14 16:29:14.176 +03:00 [WRN] Failed login attempt for identifier: hadi
 2026-05-14 16:29:14.179 +03:00 [INF] LoginUserHandler completed successfully
 2026-05-14 16:29:14.195 +03:00 [INF] HTTP POST /api/auth/login completed | Status: 401 | Duration: 3247.1875ms | User: Anonymous
+2026-05-14 17:14:19.186 +03:00 [INF] HTTP POST /api/v1/auth/login started | User: Anonymous
+2026-05-14 17:14:19.801 +03:00 [INF] HTTP POST /api/v1/auth/login completed | Status: 400 | Duration: 617.8ms | User: Anonymous
+2026-05-14 17:14:51.438 +03:00 [INF] HTTP POST /api/v1/auth/login started | User: Anonymous
+2026-05-14 17:14:51.457 +03:00 [INF] HTTP POST /api/v1/auth/login completed | Status: 400 | Duration: 18.8ms | User: Anonymous
+2026-05-14 17:14:52.229 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-14 17:14:52.270 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 40.2618ms | User: Anonymous

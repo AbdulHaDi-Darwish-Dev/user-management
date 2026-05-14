@@ -26,9 +26,6 @@ public class UsersController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.Register_3)]
     public async Task<IActionResult> Register([FromBody] RegisterUserDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new RegisterUserCommand(dto.UserName, dto.Password, dto.Email);
 
         var result = await _mediator.Send(command);
@@ -63,9 +60,6 @@ public class UsersController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.General_40)]
     public async Task<IActionResult> UpdateProfile([FromBody] UpdateProfileDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var data = new UpdateProfileData
         {
             Username = dto.Username
@@ -93,9 +87,6 @@ public class UsersController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.General_40)]
     public async Task<IActionResult> ConfirmDeleteOwnAccount([FromBody] ConfirmDeleteOwnAccountDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new ConfirmDeleteOwnAccountCommand(dto.Otp);
 
         var result = await _mediator.Send(command);
@@ -120,9 +111,6 @@ public class UsersController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.General_40)]
     public async Task<IActionResult> AssignRole([FromRoute] string userId, [FromBody] AssignRoleDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new AssignRoleToUserCommand(userId, dto.RoleId);
 
         var result = await _mediator.Send(command);
@@ -135,9 +123,6 @@ public class UsersController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.General_40)]
     public async Task<IActionResult> AssignRoles([FromRoute] string userId, [FromBody] AssignRolesDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new AssignRoleToUserCommand(userId, dto.RoleIds);
 
         var result = await _mediator.Send(command);
@@ -162,9 +147,6 @@ public class UsersController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.General_40)]
     public async Task<IActionResult> RemoveRoles([FromRoute] string userId, [FromBody] RemoveRolesFromUserDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new RemoveRoleFromUserCommand(userId, dto.RoleIds);
 
         var result = await _mediator.Send(command);
@@ -176,9 +158,6 @@ public class UsersController : ControllerBase
     [SlidingWindowRateLimit(3, "10m")]
     public async Task<IActionResult> RequestPasswordResetByOtp([FromBody] ForgotPasswordDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new RequestPasswordResetCommand(dto.Email, TypeVerification.Otp);
 
         var result = await _mediator.Send(command);
@@ -190,9 +169,6 @@ public class UsersController : ControllerBase
     [SlidingWindowRateLimit(3, "10m")]
     public async Task<IActionResult> RequestPasswordResetByToken([FromBody] ForgotPasswordDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new RequestPasswordResetCommand(dto.Email, TypeVerification.Token);
 
         var result = await _mediator.Send(command);
@@ -204,9 +180,6 @@ public class UsersController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.General_40)]
     public async Task<IActionResult> ResetPasswordByOtp([FromBody] ResetPasswordOtpDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new ResetPasswordByOtpCommand(dto.Email, dto.Otp, dto.NewPassword);
 
         var result = await _mediator.Send(command);
@@ -218,9 +191,6 @@ public class UsersController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.General_40)]
     public async Task<IActionResult> ResetPasswordByToken([FromBody] ResetPasswordTokenDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new ResetPasswordByTokenCommand(dto.Token, dto.NewPassword);
 
         var result = await _mediator.Send(command);
@@ -233,9 +203,6 @@ public class UsersController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.General_40)]
     public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new ChangePasswordCommand(dto.CurrentPassword, dto.NewPassword);
 
         var result = await _mediator.Send(command);
@@ -248,9 +215,6 @@ public class UsersController : ControllerBase
     [SlidingWindowRateLimit(3, "10m")]
     public async Task<IActionResult> RequestEmailChangeByOtp([FromBody] RequestEmailChangeDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new RequestEmailChangeCommand(dto.CurrentPassword, dto.NewEmail, EmailChangeVerificationType.Otp);
 
         var result = await _mediator.Send(command);
@@ -263,9 +227,6 @@ public class UsersController : ControllerBase
     [SlidingWindowRateLimit(3, "10m")]
     public async Task<IActionResult> RequestEmailChangeByToken([FromBody] RequestEmailChangeDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new RequestEmailChangeCommand(dto.CurrentPassword, dto.NewEmail, EmailChangeVerificationType.Token);
 
         var result = await _mediator.Send(command);
@@ -278,9 +239,6 @@ public class UsersController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.General_40)]
     public async Task<IActionResult> ConfirmEmailChangeByOtp([FromBody] ConfirmEmailChangeOtpDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new ConfirmEmailChangeCommand(
             EmailChangeVerificationType.Otp,
             dto.Otp);

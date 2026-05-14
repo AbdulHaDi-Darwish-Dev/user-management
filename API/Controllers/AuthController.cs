@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Authorization;
 namespace API.Controllers;
 
 [ApiController]
-[Route("api/auth")]
+[Route("api/v1/auth")]
 public class AuthController : ControllerBase
 {
     private readonly IMediator _mediator;
@@ -25,21 +25,15 @@ public class AuthController : ControllerBase
     [SlidingWindowRateLimit(3, "1m")]
     public async Task<IActionResult> Login([FromBody] LoginUserCommand command)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var result = await _mediator.Send(command);
 
         return result.ToActionResult();
     }
 
-    [HttpPost("login/google")]
+    [HttpPost("google/login")]
     [SlidingWindowRateLimit(3, "1m")]
     public async Task<IActionResult> LoginWithGoogle([FromBody] LoginWithGoogleDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var command = new LoginWithGoogleCommand(dto.Token);
 
         var result = await _mediator.Send(command);
@@ -52,9 +46,6 @@ public class AuthController : ControllerBase
     [Authorize]
     public async Task<IActionResult> Refresh([FromBody] RefreshTokenCommand command)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var result = await _mediator.Send(command);
 
         return result.ToActionResult();
@@ -64,15 +55,12 @@ public class AuthController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.PublicApi_60)]
     public async Task<IActionResult> Logout([FromBody] LogoutUserCommand command)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var result = await _mediator.Send(command);
 
         return result.ToActionResult();
     }
 
-    [HttpGet("verify-email/token")]
+    [HttpGet("email/verify/token")]
     [SlidingWindowRateLimit(5, "10m")]
     public async Task<IActionResult> VerifyEmailByToken([FromQuery] string token)
     {
@@ -82,39 +70,30 @@ public class AuthController : ControllerBase
         return result.ToActionResult();
     }
 
-    [HttpPost("verify-email/otp")]
+    [HttpPost("email/verify/otp")]
     [SlidingWindowRateLimit(3, "10m")]
     public async Task<IActionResult> VerifyEmailByOtp([FromBody] VerifyEmailOtpDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var result = await _mediator.Send(
             new VerifyEmailByOtpCommand(dto.Email, dto.Code));
 
         return result.ToActionResult();
     }
 
-    [HttpPost("resend-verification/token")]
+    [HttpPost("email/resend/token")]
     [SlidingWindowRateLimit(5, "10m")]
     public async Task<IActionResult> ResendVerificationByToken([FromBody] ResendEmailDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var result = await _mediator.Send(
             new ResendEmailVerificationCommand(dto.Email, ResendType.Token));
 
         return result.ToActionResult();
     }
 
-    [HttpPost("resend-verification/otp")]
+    [HttpPost("email/resend/otp")]
     [SlidingWindowRateLimit(3, "10m")]
     public async Task<IActionResult> ResendVerificationByOtp([FromBody] ResendEmailDto dto)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(ModelState);
-
         var result = await _mediator.Send(
             new ResendEmailVerificationCommand(dto.Email, ResendType.Otp));
 
