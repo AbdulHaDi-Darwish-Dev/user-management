@@ -8,8 +8,6 @@ namespace Application.Repositories
     {
         Task<OutputResult<ICollection<Permission>>> GetAllAsync();
 
-        Task<OutputResult<bool>> AddPermissionAsync(Permission permission);
-
         Task<OutputResult<ICollection<Permission>>> GetAllAsync(Expression<Func<Permission, bool>> filter);
 
         Task<OutputResult<bool>> ExistsAsync(Expression<Func<Permission, bool>> filter);

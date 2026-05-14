@@ -97,28 +97,5 @@ namespace Persistence.Repositories
                 throw new PersistenceException("Error fetching all permissions: " + ex.Message);
             }
         }
-
-        public async Task<OutputResult<bool>> AddPermissionAsync(Permission permission)
-        {
-            try
-            {
-                if (permission == null)
-                    throw new PersistenceException("Permission object can not to be null");
-
-                await _context.Permissions.AddAsync(permission);
-
-                return OutputResult<bool>.Ok(true);
-            }
-
-            catch (AppException appEx)
-            {
-                throw new PersistenceException($"Error adding permission: {appEx.Message}", appEx.ErrorCode);
-            }
-
-            catch (Exception ex)
-            {
-                throw new PersistenceException($"Error adding permission: {ex.Message}");
-            }
-        }
     }
 }

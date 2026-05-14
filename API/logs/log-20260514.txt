@@ -24,3 +24,14 @@
 2026-05-14 15:49:44.287 +03:00 [INF] GetAllUsersHandler started
 2026-05-14 15:49:44.318 +03:00 [INF] GetAllUsersHandler completed successfully
 2026-05-14 15:49:44.324 +03:00 [INF] HTTP GET /api/users completed | Status: 200 | Duration: 43.308ms | User: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-14 16:28:41.822 +03:00 [INF] HTTP POST /api/auth/login started | User: Anonymous
+2026-05-14 16:28:42.324 +03:00 [INF] HTTP POST /api/auth/login completed | Status: 400 | Duration: 505.1717ms | User: Anonymous
+2026-05-14 16:28:51.806 +03:00 [INF] HTTP GET /metrics started | User: Anonymous
+2026-05-14 16:28:51.840 +03:00 [INF] HTTP GET /metrics completed | Status: 200 | Duration: 34.3539ms | User: Anonymous
+2026-05-14 16:29:10.948 +03:00 [INF] HTTP POST /api/auth/login started | User: Anonymous
+2026-05-14 16:29:11.184 +03:00 [INF] LoginUserHandler started
+2026-05-14 16:29:11.187 +03:00 [INF] Login attempt started for identifier: hadi
+2026-05-14 16:29:13.153 +03:00 [INF] User found by username: 01KP3HJ04YTF97TW246M7A9MTM
+2026-05-14 16:29:14.176 +03:00 [WRN] Failed login attempt for identifier: hadi
+2026-05-14 16:29:14.179 +03:00 [INF] LoginUserHandler completed successfully
+2026-05-14 16:29:14.195 +03:00 [INF] HTTP POST /api/auth/login completed | Status: 401 | Duration: 3247.1875ms | User: Anonymous
