@@ -73,7 +73,7 @@ namespace Application.UseCases.Users
                         DateTime.UtcNow
                     );
 
-                    _logger.LogDebug("User entity created with ID: {UserId}, Username: {Username}, IsExternal: {IsExternal}", 
+                    _logger.LogDebug("User entity created with ID: {UserId}, Username: {Username}, IsExternal: {IsExternal}",
                         user.Id.Value, c.Username, request.IsExternalUser);
 
                     // 4️⃣ جلب أقل RoleLevel ديناميكيًا

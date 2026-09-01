@@ -11,8 +11,6 @@ namespace Application.UseCases.Auth
         string Identifier,
 
         [Required(ErrorMessage = "Password is required.")]
-        [StringLength(100, MinimumLength = 6, ErrorMessage = "Password must be between 6 and 100 characters.")]
-        [RegularExpression(ValidationPatterns.StrongPassword, ErrorMessage = ValidationMessages.StrongPassword)]
         string Password)
         : IRequest<OutputResult<LoginResponseDto>>;
 }
